@@ -51,17 +51,17 @@ docker build -f docker/algorithms/wbp/Dockerfile -t et-dflow/wbp:latest .
 
 #### 步骤2：使用配置文件启动
 
-使用 `configs/local_dflow_test.yaml` 或 `configs/dflow_benchmark_example.yaml`：
+使用 `configs/examples/local_dflow_test.yaml` 或 `configs/examples/dflow_benchmark_example.yaml`：
 
 ```bash
 # 使用本地测试配置
-et-dflow benchmark configs/local_dflow_test.yaml
+et-dflow benchmark configs/examples/local_dflow_test.yaml
 
 # 或使用示例配置
-et-dflow benchmark configs/dflow_benchmark_example.yaml
+et-dflow benchmark configs/examples/dflow_benchmark_example.yaml
 ```
 
-**配置文件内容** (`configs/local_dflow_test.yaml`):
+**配置文件内容** (`configs/examples/local_dflow_test.yaml`):
 ```yaml
 datasets:
   test_dataset_v1:
@@ -121,7 +121,7 @@ et-dflow benchmark test_config.yaml
 
 ```bash
 # 1. 复制模板
-cp configs/local_dflow_test.yaml my_config.yaml
+cp configs/examples/local_dflow_test.yaml my_config.yaml
 
 # 2. 编辑配置文件（可选）
 # 修改算法参数、资源限制等
@@ -177,20 +177,20 @@ docker images | grep et-dflow/wbp
 运行benchmark命令时，系统会自动验证Docker镜像：
 
 ```bash
-et-dflow benchmark configs/local_dflow_test.yaml
+et-dflow benchmark configs/examples/local_dflow_test.yaml
 ```
 
 如果镜像验证失败，会显示错误信息。可以跳过验证（不推荐）：
 
 ```bash
-et-dflow benchmark configs/local_dflow_test.yaml --skip-image-validation
+et-dflow benchmark configs/examples/local_dflow_test.yaml --skip-image-validation
 ```
 
 #### 步骤3：运行基准测试
 
 ```bash
 # 使用预配置的配置文件
-et-dflow benchmark configs/local_dflow_test.yaml \
+et-dflow benchmark configs/examples/local_dflow_test.yaml \
   --output-dir ./results/test_run \
   --verbose
 ```
@@ -335,10 +335,10 @@ ls -la data/datasets/simulated/test_dataset_v1/raw/tilt_series.hspy
 
 ```bash
 # 验证配置文件
-et-dflow validate configs/local_dflow_test.yaml
+et-dflow validate configs/examples/local_dflow_test.yaml
 
 # 如果验证通过，运行基准测试
-et-dflow benchmark configs/local_dflow_test.yaml --verbose
+et-dflow benchmark configs/examples/local_dflow_test.yaml --verbose
 ```
 
 ## 预期输出

@@ -1,0 +1,312 @@
+# CeO2 S5 hybrid benchmark (experimental, no ground truth)
+# -------------------------------------------------------------------------
+# Dataset (already converted):
+#   data/datasets/experimental/private/ceo2_s5_v1
+#   tilt (70, 1024, 1024), angles linspace(-70, 68.8, 70)
+#
+# Protocol role: experimental / no-GT nanoparticle track (discrete priors OK).
+# Algorithms: same usable set as SM70 hybrid, scaled to 1024³.
+# RESIRE left disabled (native Bohrium image not wired).
+# No output_to_gt (no GT). evaluation.metrics stays empty until no-GT
+# handlers (reprojection / directional FSC) are registered.
+#
+# Usage:
+#   et-dflow benchmark configs/hybrid/ceo2_s5.yaml --output-dir ./results
+#
+# Cost note: 1024³ + full WUCON y-sweep is heavy; prefer L20 for TVM/DL.
+
+datasets:
+  ceo2_s5:
+    path: "./data/datasets/experimental/private/ceo2_s5_v1/raw/tilt_series.hspy"
+    format: "hyperspy"
+    # Experimental: intentionally omit ground_truth_path
+    metadata:
+      dataset_id: "ceo2_s5_v1"
+      type: "experimental"
+      has_ground_truth: false
+      sample_type: "nanoparticle"
+      material: "CeO2"
+      tilt_range: [-70.0, 68.8]
+      missing_wedge_angle: 70.0
+      missing_wedge_deg: 41.2
+      angular_step_deg: 2.011594
+      num_projections: 70
+      projection_shape: [70, 1024, 1024]
+      protocol_task: "experimental_no_gt"
+      source: "CeO2S5_-70_+68.8_1024_aligned.tiff"
+
+algorithms:
+  wbp:
+    enabled: true
+    docker_image: "registry.dp.tech/dptech/dp/native/prod-23359/wbp:20261019v1"
+    parameters:
+      filter_type: "ramp"
+      filter_cutoff: 1.0
+      Nrecon: 1024
+      tilt_range: [-70.0, 68.8]
+    resources:
+      cpu: 8
+      memory: "32Gi"
+      gpu: false
+      # 1024³ float32 ~4Gi + FFT workspace; avoid c8_m32.
+      scass_type: "c16_m64_cpu"
+
+  astra_fbp:
+    enabled: true
+    docker_image: "registry.dp.tech/dptech/dp/native/prod-23359/astra:20261017"
+    parameters:
+      use_native: true
+      allow_placeholder: false
+      # Parallel3d has no FBP3D_CUDA. FBP_CUDA = Ram-Lak + BP3D_CUDA.
+      astra_algorithm: "FBP_CUDA"
+      filter_type: "ram-lak"
+      tilt_range: [-70.0, 68.8]
+    resources:
+      cpu: 8
+      memory: "32Gi"
+      gpu: 1
+      scass_type: "c16_m62_1 * NVIDIA T4"
+
+  astra_sirt:
+    enabled: true
+    docker_image: "registry.dp.tech/dptech/dp/native/prod-23359/astra:20261017"
+    parameters:
+      use_native: true
+      allow_placeholder: false
+      astra_algorithm: "SIRT3D_CUDA"
+      astra_algorithm_fallbacks: []
+      # 50 matches SM70 board; CeO2 nanomaterials often look cleaner at 80–100.
+      astra_niter: 100
+      astra_vol_shape: [1024, 1024, 1024]
+      tilt_range: [-70.0, 68.8]
+    resources:
+      cpu: 8
+      memory: "48Gi"
+      gpu: 1
+      # Full 1024³ SIRT buffers may OOM on T4 → bump to L20 if needed.
+      scass_type: "c16_m62_1 * NVIDIA T4"
+
+  tigre_sirt:
+    enabled: true
+    docker_image: "registry.dp.tech/dptech/dp/native/prod-23359/tigre:20261027"
+    parameters:
+      use_native: true
+      allow_placeholder: false
+      tigre_algorithm: "sirt"
+      tigre_niter: 100
+      nVoxel: [1024, 1024, 1024]
+      tilt_range: [-70.0, 68.8]
+    resources:
+      cpu: 8
+      memory: "48Gi"
+      gpu: 1
+      scass_type: "c16_m62_1 * NVIDIA T4"
+
+  # ASD-POCS. CeO2 no-GT tuning (repo PPT): prefer 80/25/0.005 over 100/40/0.01
+  # (latter over-smoothed edges). Proxy: reprojection corr + mid-slice |∇|.
+  tvm:
+    enabled: true
+    docker_image: "registry.dp.tech/dptech/dp/native/prod-23359/tvm:20261107"
+    parameters:
+      use_native: true
+      allow_placeholder: false
+      tvm_niter: 80
+      tvm_tviter: 25
+      tvm_alpha: 0.005
+      nVoxel: [1024, 1024, 1024]
+      tilt_range: [-70.0, 68.8]
+    resources:
+      cpu: 8
+      memory: "64Gi"
+      gpu: 1
+      scass_type: "1 * NVIDIA L20_48g"
+
+  # CeO2 nanoparticle ≈ vacuum + solid → 2 grey levels. Absolute ρ must come from
+  # a SIRT mid-slice histogram (replace [0, 1] before trusting DART).
+  dart:
+    enabled: true
+    docker_image: "registry.dp.tech/dptech/dp/native/prod-23359/discrete:20261107"
+    parameters:
+      use_native: true
+      allow_placeholder: false
+      discrete_method: "dart"
+      # PLACEHOLDER — calibrate from coarse SIRT histogram (bg≈0, solid=main peak).
+      dart_gray_levels: [0.0, 1.0]
+      dart_algebraic: "SIRT_CUDA"
+      dart_init_iters: 80
+      dart_outer_iters: 30
+      dart_inner_iters: 5
+      dart_connectivity: 8
+      dart_random: 0.1
+      dart_seed: 0
+      dart_smooth_sigma: 0.5
+      tilt_range: [-70.0, 68.8]
+    resources:
+      cpu: 8
+      memory: "48Gi"
+      gpu: 1
+      scass_type: "c16_m62_1 * NVIDIA T4"
+
+  # Prefer when phase count is known but absolute grey levels are not.
+  tvr_dart:
+    enabled: true
+    docker_image: "registry.dp.tech/dptech/dp/native/prod-23359/discrete:20261107"
+    parameters:
+      use_native: true
+      allow_placeholder: false
+      discrete_method: "tvr_dart"
+      tvr_n_gray: 2
+      tvr_lambda: 5
+      tvr_huber_epsilon: 1.0e-4
+      tvr_init_sirt_iters: 80
+      tvr_estimate_iters: 30
+      tvr_niter: 80
+      tvr_sharpness: 2
+      tilt_range: [-70.0, 68.8]
+    resources:
+      cpu: 8
+      memory: "48Gi"
+      gpu: 1
+      scass_type: "c16_m62_1 * NVIDIA T4"
+
+  # CPU FFT only. ratio>1 on 1024³ will OOM; even ratio=1 may need >96Gi.
+  genfire:
+    enabled: true
+    docker_image: "registry.dp.tech/dptech/dp/native/prod-23359/genfire:20261111"
+    parameters:
+      use_native: true
+      allow_placeholder: false
+      genfire_num_iterations: 100
+      genfire_oversampling_ratio: 1
+      genfire_gridding_method: "FFT"
+      tilt_range: [-70.0, 68.8]
+    resources:
+      cpu: 16
+      memory: "96Gi"
+      gpu: false
+      scass_type: "c24_m96_cpu"
+
+  # Even/odd ramp FBP + ddw prepare/fit/refine in one GPU pod.
+  # mw_angle is derived as 180-(α_max-α_min); do not copy missing_wedge_angle: 70.
+  deepdewedge:
+    enabled: true
+    docker_image: "registry.dp.tech/dptech/dp/native/prod-23359/deepdewedge:20261124"
+    parameters:
+      use_native: true
+      allow_placeholder: false
+      ddw_pipeline: true
+      ddw_num_epochs: 1000
+      ddw_subtomo_size: 64
+      tilt_range: [-70.0, 68.8]
+    resources:
+      cpu: 8
+      memory: "64Gi"
+      gpu: 1
+      scass_type: "1 * NVIDIA L20_48g"
+
+  # isonet_pixel_size is Å/pixel — 10.0 is IsoNet's cryo default, not a CeO2 claim.
+  # Override with the real sampling once known.
+  isonet:
+    enabled: true
+    docker_image: "registry.dp.tech/dptech/dp/native/prod-23359/isonet:20261111"
+    parameters:
+      use_native: true
+      allow_placeholder: false
+      isonet_pipeline: true
+      isonet_pixel_size: 10.0
+      isonet_iterations: 5
+      isonet_number_subtomos: 100
+      tilt_range: [-70.0, 68.8]
+    resources:
+      cpu: 8
+      memory: "64Gi"
+      gpu: 1
+      scass_type: "1 * NVIDIA L20_48g"
+
+  # Full y-sweep on 1024 slices is long-running on L20; subset=true is smoke-only.
+  wucon:
+    enabled: true
+    docker_image: "registry.dp.tech/dptech/dp/native/prod-23359/wucon:20261124"
+    parameters:
+      use_native: true
+      allow_placeholder: false
+      wucon_pipeline: true
+      wucon_recon_subset: false
+      wucon_n_epochs_mid: 50
+      wucon_n_epochs_all: 20
+      wucon_case_id: 90
+      tilt_range: [-70.0, 68.8]
+    resources:
+      cpu: 8
+      memory: "64Gi"
+      gpu: 1
+      scass_type: "1 * NVIDIA L20_48g"
+
+  # Native RESIREAlgorithm / Bohrium image not wired yet.
+  resire:
+    enabled: false
+    docker_image: "registry.dp.tech/dptech/dp/native/prod-23359/resire:latest"
+    parameters:
+      use_native: true
+      allow_placeholder: false
+      iterations: 50
+      tilt_range: [-70.0, 68.8]
+    resources:
+      cpu: 8
+      memory: "48Gi"
+      gpu: 1
+      scass_type: "c16_m62_1 * NVIDIA T4"
+
+evaluation:
+  # Experimental / no GT: drop GT-only metrics. Protocol-intended (not wired):
+  # held-out high-tilt reprojection error, directional resolution, GS-FSC.
+  metrics: []
+  align_reconstruction: false
+
+workflow:
+  name: "ceo2-s5-hybrid"
+  type: "baseline_benchmark"
+  output_dir: "./results"
+  execution_mode: "hybrid"
+  # 11 enabled algorithms (resire off).
+  parallelism: 11
+  continue_on_algorithm_failure: true
+
+runtime_profiles:
+  cpu_sirt_default:
+    backend: "cpu_sirt"
+    threads: 16
+    iterations: 50
+    dtype: "float32"
+
+dataset_profiles:
+  S:
+    runtime_profile: "cpu_sirt_default"
+  M:
+    runtime_profile: "cpu_sirt_default"
+  L:
+    runtime_profile: "cpu_sirt_default"
+
+policy:
+  default_runtime_profile: "cpu_sirt_default"
+  execution_policy:
+    max_retries: 0
+
+dflow:
+  mode: "remote"
+  host: "https://workflows.deepmodeling.com"
+  k8s_api_server: "https://workflows.deepmodeling.com"
+  namespace: "argo"
+  token: ""
+  s3_repo_key: "oss-bohrium"
+  s3_repo_type: "oss"
+  s3_repo:
+    oss: {}
+  s3_storage_client: "dflow.plugins.bohrium.TiefblueClient"
+  bohrium_username: ""
+  bohrium_password: ""
+  bohrium_project_id: "3407188"
+  s3_access_key: ""
+  bohrium_job_group: true
+  force_scass_for_all_algorithms: true
+  default_scass_type: "c16_m32_cpu"

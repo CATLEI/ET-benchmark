@@ -99,5 +99,5 @@ python docker/algorithms/genfire/run_algorithm.py \
 
 - Adapter script: `run_algorithm.py`
 - Integration guide: `docs/EXTERNAL_DOCKER_IMAGES_INTEGRATION.md`
-- Example config: `configs/benchmark_external.yaml`
+- Example config: `configs/examples/benchmark_external.yaml`
 

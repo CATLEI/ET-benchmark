@@ -695,36 +695,40 @@ def _pick_algorithm_pod_step(candidates: List[Any]) -> Any:
 
 def _derive_reconstruction_npy_tif_from_hspy(alg_dir: Path) -> None:
     """
-    After hybrid download, ensure .npy and .tif exist beside reconstruction.hspy.
+    After hybrid download, ensure .tif (and optionally .npy) beside reconstruction.hspy.
 
-    Artifact pull may omit reconstruction_npy on some gateways; HyperSpy is used for
-    a consistent array. TIFF: 2D → single page; 3D+ → multi-page / ImageJ hyperstack
-    (Z,Y,X) for visualization in Fiji/ImageJ.
+    ``WRITE_RECONSTRUCTION_NPY`` defaults False — keep .hspy + .tif only.
+    TIFF: 2D → single page; 3D+ → ImageJ hyperstack (Z,Y,X) for Fiji/ImageJ.
     """
+    from et_dflow.infrastructure.utils.reconstruction_naming import WRITE_RECONSTRUCTION_NPY
+
     hspy_path = alg_dir / "reconstruction.hspy"
     if not hspy_path.is_file():
         return
     npy_path = alg_dir / "reconstruction.npy"
     tif_path = alg_dir / "reconstruction.tif"
-    if npy_path.is_file() and tif_path.is_file():
+    need_npy = WRITE_RECONSTRUCTION_NPY and not npy_path.is_file()
+    need_tif = not tif_path.is_file()
+    if not need_npy and not need_tif:
         return
     try:
         import numpy as np
         import tifffile
 
-        if npy_path.is_file():
+        if npy_path.is_file() and WRITE_RECONSTRUCTION_NPY:
             data = np.load(str(npy_path))
         else:
             import hyperspy.api as hs
 
             sig = hs.load(str(hspy_path))
             data = np.asarray(sig.data, dtype=np.float32)
-            np.save(str(npy_path), data)
-            print(
-                f"[et-dflow] Wrote {npy_path.name} from {hspy_path.name} "
-                "(derived locally; use artifact copy when available)."
-            )
-        if not tif_path.is_file():
+            if need_npy:
+                np.save(str(npy_path), data)
+                print(
+                    f"[et-dflow] Wrote {npy_path.name} from {hspy_path.name} "
+                    "(derived locally; use artifact copy when available)."
+                )
+        if need_tif:
             if data.ndim == 2:
                 tifffile.imwrite(str(tif_path), data)
                 print(f"[et-dflow] Wrote {tif_path.name} (2D, shape={data.shape}).")
@@ -744,7 +748,21 @@ def _derive_reconstruction_npy_tif_from_hspy(alg_dir: Path) -> None:
             else:
                 print("[et-dflow] Skip reconstruction.tif: unsupported array ndim.")
     except Exception as e:
-        print(f"[et-dflow] Could not derive .npy/.tif from reconstruction.hspy: {e}")
+        print(f"[et-dflow] Could not derive .tif/.npy from reconstruction.hspy: {e}")
+
+
+def _write_descriptive_reconstruction_aliases(alg_dir: Path) -> None:
+    """Copy reconstruction.tif to sample_marker_size_alg_params.tif for browsing."""
+    try:
+        from et_dflow.infrastructure.utils.reconstruction_naming import (
+            write_descriptive_reconstruction_aliases,
+        )
+
+        stem = write_descriptive_reconstruction_aliases(alg_dir)
+        if stem:
+            print(f"[et-dflow] Descriptive TIFF alias: {stem}.tif")
+    except Exception as exc:
+        print(f"[et-dflow] Could not write descriptive TIFF name: {exc!r}")
 
 
 class BaselineBenchmarkWorkflow:
@@ -1764,6 +1782,11 @@ class BaselineBenchmarkWorkflow:
 
         alg_dir = _hybrid_dataset_alg_dir(self._run_output_dir, ds_key, alg_name)
         alg_dir.mkdir(parents=True, exist_ok=True)
+        from et_dflow.infrastructure.utils.reconstruction_naming import (
+            NPY_SKIP_MARKER_NAME,
+            WRITE_RECONSTRUCTION_NPY,
+        )
+
         for key, target_name in (
             ("reconstruction", "reconstruction.hspy"),
             ("reconstruction_npy", "reconstruction.npy"),
@@ -1771,6 +1794,9 @@ class BaselineBenchmarkWorkflow:
             ("algorithm_log", "algorithm.log"),
         ):
             if key not in step.outputs.artifacts:
+                continue
+            # Npy paused: do not materialize reconstruction.npy from the legacy slot.
+            if key == "reconstruction_npy" and not WRITE_RECONSTRUCTION_NPY:
                 continue
             with TemporaryDirectory() as tmp:
                 downloaded = download_artifact(step.outputs.artifacts[key], path=tmp)
@@ -1782,6 +1808,8 @@ class BaselineBenchmarkWorkflow:
                     continue
                 path = Path(downloaded[0])
                 if path.is_file():
+                    if key == "reconstruction_npy" and path.name == NPY_SKIP_MARKER_NAME:
+                        continue
                     shutil.copy2(path, alg_dir / target_name)
                 elif path.is_dir():
                     want_suffixes: Tuple[str, ...]
@@ -1807,6 +1835,7 @@ class BaselineBenchmarkWorkflow:
 
         _derive_reconstruction_npy_tif_from_hspy(alg_dir)
         self._apply_output_to_gt_if_configured(ds_key, alg_name, alg_dir)
+        _write_descriptive_reconstruction_aliases(alg_dir)
         _echo_container_log(alg_dir, ds_key, alg_name)
 
     def _apply_output_to_gt_if_configured(
@@ -1845,6 +1874,7 @@ class BaselineBenchmarkWorkflow:
             )
             if meta.get("applied"):
                 _derive_reconstruction_npy_tif_from_hspy(alg_dir)
+                _write_descriptive_reconstruction_aliases(alg_dir)
         except Exception as exc:
             print(
                 f"[et-dflow] output_to_gt failed for {ds_key}/{alg_name}: {exc!r}"
@@ -1881,6 +1911,7 @@ class BaselineBenchmarkWorkflow:
         for ds_key, alg_name in list(self._hybrid_downloaded_pairs):
             alg_dir = _hybrid_dataset_alg_dir(self._run_output_dir, ds_key, alg_name)
             self._apply_output_to_gt_if_configured(ds_key, alg_name, alg_dir)
+            _write_descriptive_reconstruction_aliases(alg_dir)
 
         print(
             "[et-dflow] Hybrid: running local evaluation and comparison "

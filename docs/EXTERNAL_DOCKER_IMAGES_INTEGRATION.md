@@ -42,7 +42,7 @@ algorithms:
 ### 2. 运行基准测试
 
 ```bash
-et-dflow benchmark configs/benchmark_external.yaml
+et-dflow benchmark configs/examples/benchmark_external.yaml
 ```
 
 ## 接口兼容性
@@ -237,7 +237,7 @@ docker run --rm registry.dp.tech/davinci/genfire-python:20260110195114 \
 ET-dflow会在提交工作流前自动验证镜像：
 
 ```bash
-et-dflow benchmark configs/benchmark_external.yaml
+et-dflow benchmark configs/examples/benchmark_external.yaml
 # 系统会自动：
 # 1. 检查Docker是否可用
 # 2. 检查镜像是否存在
@@ -250,7 +250,7 @@ et-dflow benchmark configs/benchmark_external.yaml
 ### 完整配置示例
 
 ```yaml
-# configs/benchmark_external.yaml
+# configs/examples/benchmark_external.yaml
 datasets:
   test_dataset_v1:
     path: "./data/datasets/simulated/test_dataset_v1"
@@ -363,7 +363,7 @@ docker login registry.dp.tech
 ## 相关文件
 
 - 外部算法配置: `configs/external_algorithms.yaml`
-- 示例配置: `configs/benchmark_external.yaml`
+- 示例配置: `configs/examples/benchmark_external.yaml`
 - 算法执行OP: `et_dflow/infrastructure/workflows/ops/algorithm_execution_op.py`
 - Docker验证器: `et_dflow/infrastructure/utils/docker_validator.py`
 

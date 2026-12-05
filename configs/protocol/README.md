@@ -4,7 +4,7 @@ Generate / refresh:
 
 ```bash
 PYTHONPATH=. python scripts/generate_protocol_configs.py \
-  --base configs/wbp_sirt_hybrid_aligned_model_sm70.yaml
+  --base configs/hybrid/aligned_model_sm70.yaml
 ```
 
 This **removes** old single-condition `axis_w_sm*.yaml` / `axis_s_sm70_step*.yaml` /

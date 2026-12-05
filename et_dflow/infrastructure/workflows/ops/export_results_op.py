@@ -149,10 +149,52 @@ class ExportResultsOP(OP):
             alg_dir = bundle_root / rel
             alg_dir.mkdir(parents=True, exist_ok=True)
             shutil.copy2(str(reconstruction), str(alg_dir / "reconstruction.hspy"))
-            shutil.copy2(str(reconstruction_npy), str(alg_dir / "reconstruction.npy"))
+            from et_dflow.infrastructure.utils.reconstruction_naming import (
+                NPY_SKIP_MARKER_NAME,
+                WRITE_RECONSTRUCTION_NPY,
+                write_descriptive_reconstruction_aliases,
+            )
+
+            npy_src = Path(str(reconstruction_npy))
+            if (
+                WRITE_RECONSTRUCTION_NPY
+                and npy_src.is_file()
+                and npy_src.suffix.lower() == ".npy"
+                and npy_src.name != NPY_SKIP_MARKER_NAME
+            ):
+                shutil.copy2(str(npy_src), str(alg_dir / "reconstruction.npy"))
+            # Prefer deriving .tif here so export bundles match hybrid results.
+            try:
+                import numpy as np
+                import tifffile
+                import hyperspy.api as hs
+
+                tif_path = alg_dir / "reconstruction.tif"
+                if not tif_path.is_file():
+                    if (alg_dir / "reconstruction.npy").is_file():
+                        data = np.load(str(alg_dir / "reconstruction.npy"))
+                    else:
+                        sig = hs.load(str(alg_dir / "reconstruction.hspy"))
+                        data = np.asarray(sig.data, dtype=np.float32)
+                    if data.ndim == 2:
+                        tifffile.imwrite(str(tif_path), data)
+                    elif data.ndim >= 3:
+                        tifffile.imwrite(str(tif_path), data, imagej=True)
+            except Exception as tif_exc:
+                print(
+                    f"[et-dflow] Could not write reconstruction.tif for "
+                    f"{ds_k}/{alg_name}: {tif_exc!r}"
+                )
             shutil.copy2(str(metrics_file), str(alg_dir / "evaluation.json"))
             if idx < len(execution_metadata_files) and execution_metadata_files[idx]:
                 shutil.copy2(str(execution_metadata_files[idx]), str(alg_dir / "execution_metadata.json"))
+            try:
+                write_descriptive_reconstruction_aliases(alg_dir)
+            except Exception as exc:
+                print(
+                    "[et-dflow] Could not write descriptive reconstruction names "
+                    f"for {ds_k}/{alg_name}: {exc!r}"
+                )
 
         comparison_report = Path(op_in["comparison_report"])
         comparison_json = Path(op_in["comparison_json"])

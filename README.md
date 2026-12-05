@@ -48,7 +48,7 @@ pip install -e .
 ### Remote and Hybrid Modes
 
 - **Remote mode**: All steps (data prep, algorithm, evaluation, comparison, export) run in remote containers. Requires `workflow.runner_image` and algorithm `docker_image`.
-- **Hybrid mode**: Set `workflow.execution_mode: "hybrid"`. Data preparation and evaluation run on the master node; only the algorithm step runs in a remote container. **No `runner_image` needed** — only the algorithm image (e.g. WBP) must be in a cluster-accessible registry. Use `configs/wbp_hybrid_benchmark.yaml` as a template.
+- **Hybrid mode**: Set `workflow.execution_mode: "hybrid"`. Data preparation and evaluation run on the master node; only the algorithm step runs in a remote container. **No `runner_image` needed** — only the algorithm image (e.g. WBP) must be in a cluster-accessible registry. Use `configs/hybrid/aligned_model_sm70.yaml` as a template (see `configs/README.md`).
 
 Minimal benchmark config:
 
@@ -636,8 +636,9 @@ python --version
 
 如果你已经完成 `wbp` 镜像构建，并且希望从主节点提交任务、由远端 worker 拉起该镜像执行，再把结果导回主节点，可直接参考：
 
-- `configs/wbp_remote_benchmark.yaml`
+- `configs/hybrid/aligned_model_sm70.yaml`（或 `configs/examples/` 下的 smoke 配置）
 - `docs/WBP_MASTER_NODE_RUN.md`
+- `configs/README.md`
 
 DeepDeWedge、TIGRE、IsoNet、WUCon、ASTRA 等使用外部镜像，无需本仓库构建；见 configs/algorithms.yaml 与 [External Docker Images](docs/EXTERNAL_DOCKER_IMAGES_INTEGRATION.md)。
 

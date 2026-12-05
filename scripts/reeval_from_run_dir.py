@@ -8,7 +8,7 @@ Example::
 
     python scripts/reeval_from_run_dir.py \\
       --run-dir results/20260421_103015 \\
-      --config configs/wbp_sirt_hybrid_aligned_model_sm70.yaml
+      --config configs/hybrid/aligned_model_sm70.yaml
 
 With ``algorithms.*.parameters.output_to_gt`` set, the script backups native
 volumes once and replays the GT-frame transform before metrics. Prefer

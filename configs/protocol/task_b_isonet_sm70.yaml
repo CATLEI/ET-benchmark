@@ -45,22 +45,6 @@ algorithms:
       memory: 16Gi
       gpu: false
       scass_type: c8_m32_cpu
-  sirt:
-    enabled: false
-    docker_image: registry.dp.tech/dptech/dp/native/prod-23359/sirt:20261019
-    parameters:
-      backend: cpu_sirt
-      iterations: 50
-      relaxation_factor: 0.5
-      update_method: landweber
-      dtype: float32
-      output_to_gt:
-        enabled: false
-    resources:
-      cpu: 16
-      memory: 64Gi
-      gpu: false
-      scass_type: c32_m64_cpu
   astra_fbp:
     enabled: false
     docker_image: registry.dp.tech/dptech/dp/native/prod-23359/astra:20261017
@@ -227,7 +211,7 @@ algorithms:
       scass_type: c16_m62_1 * NVIDIA T4
   genfire:
     enabled: false
-    docker_image: registry.dp.tech/dptech/dp/native/prod-23359/genfire:20261106
+    docker_image: registry.dp.tech/dptech/dp/native/prod-23359/genfire:20261111
     parameters:
       use_native: true
       allow_placeholder: false
@@ -244,7 +228,7 @@ algorithms:
       scass_type: c24_m96_cpu
   deepdewedge:
     enabled: false
-    docker_image: registry.dp.tech/dptech/dp/native/prod-23359/deepdewedge:20261104
+    docker_image: registry.dp.tech/dptech/dp/native/prod-23359/deepdewedge:20261124
     parameters:
       use_native: true
       allow_placeholder: false
@@ -284,7 +268,6 @@ algorithms:
       tilt_range:
       - -70.0
       - 70.0
-      # Calibrated on aligned-model-sm70-20261111/isonet (NCC≈0.316 vs GT).
       output_to_gt:
         axes_order:
         - 0
@@ -305,7 +288,7 @@ algorithms:
       scass_type: 1 * NVIDIA L20_48g
   wucon:
     enabled: false
-    docker_image: registry.dp.tech/dptech/dp/native/prod-23359/wucon:20261111
+    docker_image: registry.dp.tech/dptech/dp/native/prod-23359/wucon:20261124
     parameters:
       use_native: true
       allow_placeholder: false

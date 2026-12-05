@@ -113,6 +113,9 @@ _ALGO_CANON = {
     "tvr_dart": "tvr-dart",
 }
 
+# Native CPU SIRT is not shown on the public board (ASTRA/TIGRE SIRT remain).
+_EXCLUDED_ALGORITHMS = frozenset({"sirt"})
+
 
 def _json_safe(obj: Any) -> Any:
     """Replace NaN/Inf so browser ``JSON.parse`` accepts the file."""
@@ -358,6 +361,8 @@ def build_cohorts(
                 status = "failed"
 
             algo_name = _canonical_algo_name(name.split("/")[-1])
+            if algo_name.lower() in _EXCLUDED_ALGORITHMS:
+                continue
             dataset_id = dataset_id_from_tilt(int(cond["tilt_abs"]))
             conditions[cid]["dataset"] = dataset_id
             rows_out.append(

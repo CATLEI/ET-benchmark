@@ -100,7 +100,7 @@ zeros is marked “non-discriminative” and excluded from “best” tags.
 
 ## 5. Algorithm parameter budgets (protocol configs)
 
-Smoke configs in `configs/wbp_sirt_hybrid_aligned_model_sm70.yaml` remain
+Smoke configs in `configs/hybrid/aligned_model_sm70.yaml` remain
 unchanged. Protocol runs use **copied** YAMLs under `configs/protocol/` with:
 
 - Track A algorithms: same parameters as the sm70 hybrid config that already
@@ -117,7 +117,7 @@ Do not modify for protocol work:
 - `et_dflow/infrastructure/workflows/baseline_workflow.py` and shared OPs
 - Scoring adapters for WBP / ASTRA / TIGRE / TVM / GENFIRE / DeepDeWedge
 - Formulas behind existing metric **names** in `chain.py`
-- Algorithm blocks inside `configs/wbp_sirt_hybrid_aligned_model_sm70.yaml`
+- Algorithm blocks inside `configs/hybrid/aligned_model_sm70.yaml`
 
 Allowed: new YAMLs, `scripts/prepare_tilt_conditions.py`, bypass metric module +
 CLI, track report CLI, IsoNet/WUCON-only adapter/Dockerfile fixes.

@@ -2,14 +2,14 @@
 """Clone the frozen sm70 hybrid YAML into protocol batch configs.
 
 Writes multi-dataset YAMLs under ``configs/protocol/`` (Axis W / S / WS).
-Does not edit ``configs/wbp_sirt_hybrid_aligned_model_sm70.yaml``.
+Does not edit ``configs/hybrid/aligned_model_sm70.yaml``.
 Algorithm blocks are copied verbatim; tilt angles at runtime come from each
 dataset's HyperSpy ``TEM.tilt_series`` metadata.
 
 Example::
 
     PYTHONPATH=. python scripts/generate_protocol_configs.py \\
-      --base configs/wbp_sirt_hybrid_aligned_model_sm70.yaml
+      --base configs/hybrid/aligned_model_sm70.yaml
 """
 
 from __future__ import annotations
@@ -255,7 +255,7 @@ def main() -> int:
     parser.add_argument(
         "--base",
         type=Path,
-        default=Path("configs/wbp_sirt_hybrid_aligned_model_sm70.yaml"),
+        default=Path("configs/hybrid/aligned_model_sm70.yaml"),
     )
     parser.add_argument(
         "--out-dir",

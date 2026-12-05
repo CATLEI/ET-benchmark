@@ -7,7 +7,7 @@
 algorithms:
   wbp:
     name: "Weighted Back-Projection"
-    docker_image: "${DOCKER_REGISTRY}/et-dflow/wbp:latest"
+    docker_image: "registry.dp.tech/dptech/dp/native/prod-23359/wbp:20261019v1"
     category: "classic"
     parameters:
       filter_type: "ramp"
@@ -17,17 +17,6 @@ algorithms:
       memory: "4Gi"
       gpu: false
   
-  sirt:
-    name: "Simultaneous Iterative Reconstruction Technique"
-    docker_image: "${DOCKER_REGISTRY}/et-dflow/sirt:latest"
-    category: "iterative"
-    parameters:
-      iterations: 30
-      relaxation_factor: 0.5
-    resources:
-      cpu: 4
-      memory: "8Gi"
-      gpu: false
   
   resire:
     name: "RESIRE"
@@ -43,7 +32,7 @@ algorithms:
   
   genfire:
     name: "GENFIRE"
-    docker_image: "registry.dp.tech/davinci/genfire-python:20260110195114"
+    docker_image: "registry.dp.tech/dptech/dp/native/prod-23359/genfire:20261111"
     category: "iterative"
     description: "GENFIRE reconstruction algorithm"
     parameters:
@@ -59,7 +48,7 @@ algorithms:
   
   deepdewedge:
     name: "DeepDeWedge"
-    docker_image: "registry.dp.tech/davinci/deepdewedge:20260113145259"
+    docker_image: "registry.dp.tech/dptech/dp/native/prod-23359/deepdewedge:20261124"
     category: "deep_learning"
     description: "Deep learning-based missing wedge recovery"
     parameters:
@@ -74,7 +63,7 @@ algorithms:
   
   tigre:
     name: "TIGRE"
-    docker_image: "registry.dp.tech/davinci/tigre:20260113153441"
+    docker_image: "registry.dp.tech/dptech/dp/native/prod-23359/tigre:20261027"
     category: "iterative"
     description: "Tomographic Iterative GPU-based Reconstruction Engine"
     parameters:
@@ -88,7 +77,7 @@ algorithms:
   
   isonet:
     name: "IsoNet"
-    docker_image: "registry.dp.tech/davinci/isonet:20260113153511"
+    docker_image: "registry.dp.tech/dptech/dp/native/prod-23359/isonet:20261111"
     category: "deep_learning"
     description: "IsoNet for cryo-ET reconstruction"
     parameters:
@@ -102,7 +91,7 @@ algorithms:
   
   wucon:
     name: "WUCon"
-    docker_image: "registry.dp.tech/davinci/wucon:20260113160259"
+    docker_image: "registry.dp.tech/dptech/dp/native/prod-23359/wucon:20261124"
     category: "iterative"
     description: "WUCon reconstruction algorithm"
     parameters:
@@ -116,7 +105,7 @@ algorithms:
   
   astra:
     name: "ASTRA Toolbox"
-    docker_image: "registry.dp.tech/davinci/astra-toolbox:20260113161211"
+    docker_image: "registry.dp.tech/dptech/dp/native/prod-23359/astra:20261017"
     category: "iterative"
     description: "ASTRA Toolbox for tomographic reconstruction"
     parameters:

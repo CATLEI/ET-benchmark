@@ -1110,27 +1110,6 @@
       }
     },
     {
-      "run": "aligned-model-sm70",
-      "algorithm": "sirt",
-      "method_group": "classical",
-      "dataset": "SM_70",
-      "condition_id": "sm70_step1",
-      "angular_step_deg": 1.0,
-      "tilt_abs": 70,
-      "dataset_key": "aligned_model_sm70",
-      "status": "legacy",
-      "metrics": {
-        "psnr": 7.69838285446167,
-        "ssim": 5.229789786453075e-15,
-        "mse": 11046.9423828125
-      },
-      "execution": {
-        "runtime_seconds": null,
-        "docker_image": "registry.dp.tech/dptech/dp/native/prod-23359/sirt:20261019",
-        "full_volume": null
-      }
-    },
-    {
       "run": "aligned-model-sm70-20261110",
       "algorithm": "tigre-sirt",
       "method_group": "classical",

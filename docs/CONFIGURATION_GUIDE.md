@@ -47,20 +47,32 @@
 
 这些是完整的配置文件示例，用户可以直接使用或作为模板：
 
-7. **`dflow_benchmark_example.yaml`** - dflow工作流示例
+7. **`configs/examples/dflow_benchmark_example.yaml`** - dflow工作流示例
    - **用途**: 使用dflow的完整示例配置
-   - **使用**: `et-dflow benchmark configs/dflow_benchmark_example.yaml`
+   - **使用**: `et-dflow benchmark configs/examples/dflow_benchmark_example.yaml`
    - **特点**: 包含完整的datasets、algorithms、evaluation配置
 
-8. **`local_dflow_test.yaml`** - 本地dflow测试配置
+8. **`configs/examples/local_dflow_test.yaml`** - 本地dflow测试配置
    - **用途**: 本地测试dflow工作流的简化配置
-   - **使用**: `et-dflow benchmark configs/local_dflow_test.yaml`
+   - **使用**: `et-dflow benchmark configs/examples/local_dflow_test.yaml`
    - **特点**: 简化配置，适合快速测试
 
-9. **`benchmark_external.yaml`** - 外部算法基准测试配置
+9. **`configs/examples/benchmark_external.yaml`** - 外部算法基准测试配置
    - **用途**: 使用外部Docker镜像的完整示例配置
-   - **使用**: `et-dflow benchmark configs/benchmark_external.yaml`
+   - **使用**: `et-dflow benchmark configs/examples/benchmark_external.yaml`
    - **特点**: 展示如何使用外部预构建镜像
+
+### Hybrid 与协议配置（正式跑数）
+
+详见 [`configs/README.md`](../configs/README.md)。
+
+10. **`configs/hybrid/`** - 按数据集划分的 hybrid 跑数配置  
+    例如 `aligned_model_sm70.yaml`、`resire_vesicle.yaml`、`ceo2_s5.yaml`。
+
+11. **`configs/protocol/`** - 协议批次 YAML（Axis W/S/WS、Track B/C）  
+    由 `scripts/generate_protocol_configs.py --base configs/hybrid/aligned_model_sm70.yaml` 生成。
+
+原生 CPU `sirt` 已从算法集合中移除；迭代类请用 `astra_sirt` / `tigre_sirt`。
 
 ## 配置文件调用关系
 
@@ -88,7 +100,7 @@ ConfigManager(env="dev")
 用户通过CLI直接指定配置文件：
 
 ```bash
-et-dflow benchmark configs/dflow_benchmark_example.yaml
+et-dflow benchmark configs/examples/dflow_benchmark_example.yaml
 ```
 
 这些配置文件是**独立的**，不依赖ConfigManager的加载流程，直接包含所有必需的配置。
@@ -311,7 +323,7 @@ export DFLOW_NAMESPACE=argo
 使用预配置的示例文件：
 
 ```bash
-et-dflow benchmark configs/local_dflow_test.yaml
+et-dflow benchmark configs/examples/local_dflow_test.yaml
 ```
 
 ### 场景2: 使用外部镜像
@@ -319,7 +331,7 @@ et-dflow benchmark configs/local_dflow_test.yaml
 使用外部算法配置：
 
 ```bash
-et-dflow benchmark configs/benchmark_external.yaml
+et-dflow benchmark configs/examples/benchmark_external.yaml
 ```
 
 ### 场景3: 自定义配置
@@ -362,7 +374,7 @@ et-dflow benchmark my_benchmark.yaml
 在运行前验证配置：
 
 ```bash
-et-dflow validate configs/dflow_benchmark_example.yaml
+et-dflow validate configs/examples/dflow_benchmark_example.yaml
 ```
 
 验证会检查：
@@ -376,8 +388,10 @@ et-dflow validate configs/dflow_benchmark_example.yaml
 以下文件已被删除（过时或重复）：
 
 - ❌ `test_benchmark.yaml` - 格式过时（使用`dataset`而非`datasets`）
-- ❌ `genfire_deepdewedge_example.yaml` - 已被`benchmark_external.yaml`替代
+- ❌ `genfire_deepdewedge_example.yaml` - 已被`configs/examples/benchmark_external.yaml`替代
 - ❌ `external_algorithms.yaml` - 已合并到`algorithms.yaml`
+- ❌ `wbp_hybrid_benchmark.yaml` / `wbp_hybrid_aligned_model_sm70.yaml` / `wbp_remote_benchmark.yaml` / `remote_benchmark_template.yaml` - 已被 `configs/hybrid/` 取代
+- ❌ 原生 CPU `algorithms.sirt` 块 - 请用 `astra_sirt` / `tigre_sirt`
 
 ## 最佳实践
 

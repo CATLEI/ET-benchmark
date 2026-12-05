@@ -242,9 +242,14 @@ class AlgorithmExecutionOP(OP):
                     details={"algorithm": algorithm_name, "output_dir": str(output_dir)},
                 )
 
-            # Load reconstruction result and save in multiple formats
+            # Load reconstruction result; keep .hspy + .tif (npy paused by default).
             import hyperspy.api as hs
             import numpy as np
+
+            from et_dflow.infrastructure.utils.reconstruction_naming import (
+                NPY_SKIP_MARKER_NAME,
+                WRITE_RECONSTRUCTION_NPY,
+            )
 
             reconstruction_signal = hs.load(str(resolved_recon))
 
@@ -255,10 +260,34 @@ class AlgorithmExecutionOP(OP):
                 reconstruction_signal.save(str(hspy_path))
             hspy_artifact = str(hspy_path if hspy_path.exists() else resolved_recon)
 
-            # Save as .npy format (pure numpy array for other tools)
-            npy_path = output_dir / "reconstruction.npy"
-            np.save(str(npy_path), reconstruction_signal.data)
-            
+            data = np.asarray(reconstruction_signal.data, dtype=np.float32)
+            tif_path = output_dir / "reconstruction.tif"
+            try:
+                import tifffile
+
+                if data.ndim == 2:
+                    tifffile.imwrite(str(tif_path), data)
+                elif data.ndim >= 3:
+                    tifffile.imwrite(str(tif_path), data, imagej=True)
+            except Exception as tif_exc:
+                print(
+                    "[et-dflow] Could not write reconstruction.tif in pod: %s" % tif_exc,
+                    flush=True,
+                )
+
+            # Legacy artifact slot ``reconstruction_npy``: real .npy or skip marker.
+            if WRITE_RECONSTRUCTION_NPY:
+                npy_path = output_dir / "reconstruction.npy"
+                np.save(str(npy_path), data)
+                npy_artifact = str(npy_path)
+            else:
+                skip_path = output_dir / NPY_SKIP_MARKER_NAME
+                skip_path.write_text(
+                    "reconstruction.npy disabled (WRITE_RECONSTRUCTION_NPY=False)\n",
+                    encoding="utf-8",
+                )
+                npy_artifact = str(skip_path)
+
             # Create execution metadata
             execution_metadata = {
                 "algorithm": algorithm_name,
@@ -273,7 +302,9 @@ class AlgorithmExecutionOP(OP):
                 "fallback_used": fallback_used,
                 "peak_rss_mb": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024.0,
                 "output_path": hspy_artifact,
-                "npy_path": str(npy_path),
+                "tif_path": str(tif_path) if tif_path.is_file() else None,
+                "npy_path": npy_artifact if WRITE_RECONSTRUCTION_NPY else None,
+                "write_reconstruction_npy": WRITE_RECONSTRUCTION_NPY,
                 "algorithm_log": self._tail(log_text),
             }
             
@@ -283,7 +314,7 @@ class AlgorithmExecutionOP(OP):
             
             return OPIO({
                 "reconstruction": hspy_artifact,  # Main output as .hspy
-                "reconstruction_npy": str(npy_path),  # Additional npy output
+                "reconstruction_npy": npy_artifact,  # .npy or skip marker (legacy slot)
                 "execution_metadata": str(metadata_path),  # Path to metadata.json (Artifact expects str)
                 "algorithm_log": str(log_path),
             })

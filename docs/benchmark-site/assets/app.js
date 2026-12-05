@@ -30,7 +30,6 @@
     "astra-sirt": "#0891b2",
     "tigre-sirt": "#10b981",
     genfire: "#8b5cf6",
-    sirt: "#64748b",
     isonet: "#E89A3C",
     deepdewedge: "#0284c7",
     wucon: "#7c3aed",
@@ -38,6 +37,9 @@
     "tvr-dart": "#d97706",
     tvm: "#94a3b8",
   };
+
+  /** Native CPU SIRT is retired from the board (keep ASTRA/TIGRE SIRT). */
+  const EXCLUDED_ALGORITHMS = new Set(["sirt"]);
 
   const DEFAULT_PRIMARY = {
     general: [
@@ -173,7 +175,8 @@
   }
 
   function rows() {
-    return (state.data && state.data.rows) || [];
+    const all = (state.data && state.data.rows) || [];
+    return all.filter((r) => !EXCLUDED_ALGORITHMS.has(String(r.algorithm || "").toLowerCase()));
   }
 
   function conditions() {
