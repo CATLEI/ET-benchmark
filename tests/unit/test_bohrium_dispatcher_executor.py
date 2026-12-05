@@ -43,12 +43,14 @@ def test_dispatcher_arguments_include_job_group_and_name(tmp_path):
         private_key_file=str(tmp_path / "placeholder.key"),
         job_group_id=990100,
         job_name="baseline-benchmark-sm70-astra_fbp",
+        disk_size=100,
     )
     remote = arguments["machine_dict"]["remote_profile"]
     assert remote["job_group_id"] == 990100
     assert remote["bohr_job_group_id"] == 990100
     assert remote["job_name"] == "baseline-benchmark-sm70-astra_fbp"
     assert remote["machine_type"] == "c16_m62_1 * NVIDIA T4"
+    assert remote["disk_size"] == 100
 
 
 def test_inject_job_group_patch_wraps_machine_load():
@@ -104,6 +106,29 @@ def test_patch_joins_precreated_web_group_on_create_and_insert():
     assert machine.context.job.calls[1][3] == 990100
     assert machine.job.calls[0][1]["bohr_job_group_id"] == 990100
     assert "job_group_id" not in machine.job.calls[0][1]
+
+
+def test_patch_injects_disk_size_on_insert():
+    class _Job:
+        def __init__(self):
+            self.calls = []
+
+        def insert(self, **kwargs):
+            self.calls.append(kwargs)
+            return {"jobId": 1}
+
+    class _Machine:
+        def __init__(self):
+            self.remote_profile = {"disk_size": 100}
+            self.context = type("Ctx", (), {"job": _Job()})()
+            self.job = _Job()
+
+    machine = _Machine()
+    namespace = {"machine": machine}
+    exec(_JOB_GROUP_PATCH + "\nmachine = _et_patch_job_group(machine)\n", namespace)
+    machine = namespace["machine"]
+    machine.job.insert(project_id=1, job_name="ddw")
+    assert machine.job.calls[0]["disk_size"] == 100
 
 
 def test_render_writes_config_and_job_group_patch(tmp_path, monkeypatch):

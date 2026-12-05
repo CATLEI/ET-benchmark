@@ -39,6 +39,27 @@ def _scass_type(resources: Dict[str, Any]) -> str:
     return str((resources or {}).get("scass_type") or "").strip()
 
 
+def _disk_size_gb(resources: Dict[str, Any]) -> Optional[int]:
+    """Bohrium container system-disk size in GB (``disk_size`` / ``disk_gb``).
+
+    Platform FAQ: system disk stores packages + typical ``/tmp`` work; max ~100 GB.
+    """
+    raw = (resources or {}).get("disk_size")
+    if raw is None:
+        raw = (resources or {}).get("disk_gb")
+    if raw is None or str(raw).strip() == "":
+        return None
+    try:
+        value = int(raw)
+    except (TypeError, ValueError) as exc:
+        raise ValueError(
+            "resources.disk_size/disk_gb must be an integer GB, got %r" % (raw,)
+        ) from exc
+    if value <= 0:
+        raise ValueError("resources.disk_size/disk_gb must be > 0, got %s" % value)
+    return value
+
+
 def _dflow_section(config: Dict[str, Any]) -> Dict[str, Any]:
     section = config.get("dflow") or {}
     return section if isinstance(section, dict) else {}
@@ -265,6 +286,7 @@ def _bohrium_machine_executor(
             private_key_file=str(key_path),
             job_group_id=job_group_id,
             job_name=job_name,
+            disk_size=_disk_size_gb(resources),
         ),
         access_key=access_key,
         project_id=int(project_id),
@@ -315,6 +337,7 @@ def _dispatcher_executor_arguments(
     private_key_file: str,
     job_group_id: Optional[int] = None,
     job_name: Optional[str] = None,
+    disk_size: Optional[int] = None,
 ) -> Dict[str, Any]:
     """Arguments for DispatcherExecutor. ``pre_script`` is optional on old dflow."""
     remote_profile: Dict[str, Any] = {
@@ -331,6 +354,10 @@ def _dispatcher_executor_arguments(
         # bohrGroupId. jobGroupId is a different CLI id and does not group the UI.
         remote_profile["bohr_job_group_id"] = int(job_group_id)
         remote_profile["job_group_id"] = int(job_group_id)
+    if disk_size is not None:
+        # Bohrium Job.insert ``disk_size`` (GB). Upstream OpenAPI wrapper may
+        # omit it; ``_et_patch_job_group`` injects it on insert.
+        remote_profile["disk_size"] = int(disk_size)
     return {
         "private_key_file": private_key_file,
         "pre_script": _bohriumconfig_preamble(access_key, project_id),
@@ -348,14 +375,16 @@ def _et_patch_job_group(machine):
     if not isinstance(rp, dict):
         rp = {}
     gid = rp.get("bohr_job_group_id") or rp.get("job_group_id")
-    if not gid:
+    disk_size = rp.get("disk_size")
+    if not gid and disk_size is None:
         return machine
-    gid = int(gid)
+    if gid:
+        gid = int(gid)
 
     def _bind(job):
         if job is None or getattr(job, "_et_grouped", False):
             return
-        if hasattr(job, "create"):
+        if gid and hasattr(job, "create"):
             _orig_create = job.create
             def _create(*_a, **_kw):
                 _kw = dict(_kw)
@@ -366,12 +395,15 @@ def _et_patch_job_group(machine):
                 _kw["group_id"] = gid
                 return _orig_create(*_a, **_kw)
             job.create = _create
-        if hasattr(job, "insert"):
+        if hasattr(job, "insert") and (gid or disk_size is not None):
             _orig_insert = job.insert
             def _insert(*_a, **_kw):
                 _kw = dict(_kw)
-                # camelized to bohrJobGroupId. Do not send jobGroupId.
-                _kw["bohr_job_group_id"] = gid
+                if gid:
+                    # camelized to bohrJobGroupId. Do not send jobGroupId.
+                    _kw["bohr_job_group_id"] = gid
+                if disk_size is not None and "disk_size" not in _kw:
+                    _kw["disk_size"] = int(disk_size)
                 return _orig_insert(*_a, **_kw)
             job.insert = _insert
         try:
@@ -381,10 +413,11 @@ def _et_patch_job_group(machine):
 
     ctx = getattr(machine, "context", None)
     if ctx is not None:
-        try:
-            ctx.jgid = gid
-        except Exception:
-            pass
+        if gid:
+            try:
+                ctx.jgid = gid
+            except Exception:
+                pass
         _bind(getattr(ctx, "job", None))
     _bind(getattr(machine, "job", None))
     return machine

@@ -213,6 +213,8 @@ algorithms:
       memory: "128Gi"
       gpu: 1
       scass_type: "1 * NVIDIA A100_80g"
+      # Bohrium system disk (holds /tmp DDW work). Platform max ~100 GB.
+      disk_size: 100
 
   # isonet_pixel_size is Å/pixel — 10.0 is IsoNet's cryo default, not a CeO2 claim.
   # Override with the real sampling once known.
