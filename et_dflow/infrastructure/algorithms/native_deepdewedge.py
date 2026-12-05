@@ -544,6 +544,9 @@ def run_deepdewedge_reconstruction(
     _write_mrc(tomo0, vol0)
     _write_mrc(tomo1, vol1)
     _write_mrc(mask_path, np.ones(vol0.shape, dtype=np.float32))
+    vol_shape = tuple(int(x) for x in vol0.shape)
+    # Free FBP arrays before prepare-data (disk/RAM pressure on 1024³).
+    del vol0, vol1
 
     cfg = _build_ddw_config_dict(
         project_dir=project_dir,
@@ -554,21 +557,60 @@ def run_deepdewedge_reconstruction(
         subtomo_size=subtomo_size,
         num_epochs=num_epochs,
         standardize=standardize,
-        volume_shape=tuple(int(x) for x in vol0.shape),
+        volume_shape=vol_shape,
         config=config,
     )
+    stride = int(cfg["prepare_data"]["subtomo_extraction_strides"][0])
+    n_subtomos = _subtomo_grid_count(vol_shape, subtomo_size, stride)
+    cube_side = (
+        _ddw_enlarged_subtomo_size(subtomo_size) if extract_larger else subtomo_size
+    )
+    # Rough: even+odd float32 cubes + 3 full MRC volumes (tomo0/1/mask).
+    bytes_per_cube = (cube_side**3) * 4
+    est_subtomo_gi = (n_subtomos * 2 * bytes_per_cube) / (1024**3)
+    est_tomo_gi = (3 * int(np.prod(vol_shape)) * 4) / (1024**3)
+    est_total_gi = est_subtomo_gi + est_tomo_gi
+    try:
+        usage = shutil.disk_usage(str(work_root))
+        free_gi = usage.free / (1024**3)
+    except OSError:
+        free_gi = float("nan")
+    print(
+        "DDW_RUN step=disk-estimate cubes=%s side=%s subtomo≈%.1fGi tomos≈%.1fGi "
+        "total≈%.1fGi free≈%.1fGi work_root=%s"
+        % (
+            n_subtomos,
+            cube_side,
+            est_subtomo_gi,
+            est_tomo_gi,
+            est_total_gi,
+            free_gi,
+            work_root,
+        ),
+        flush=True,
+    )
+    if free_gi == free_gi and est_total_gi > 0.85 * free_gi:
+        raise RuntimeError(
+            "DeepDeWedge prepare-data likely exceeds free disk "
+            "(estimate %.1f Gi, free %.1f Gi under %s). "
+            "Increase ddw_subtomo_stride, set "
+            "ddw_extract_larger_subtomos_for_rotating=false, or use a larger disk."
+            % (est_total_gi, free_gi, work_root)
+        )
+
     yaml_path = work_root / "ddw_config.yaml"
     with yaml_path.open("w", encoding="utf-8") as fh:
         yaml.safe_dump(cfg, fh, sort_keys=False)
     print(
         "DDW_RUN step=write-config path=%s subtomo_size=%s enlarge=%s "
-        "enlarged_need=%s vol=%s standardize=%s epochs=%s"
+        "enlarged_need=%s vol=%s stride=%s standardize=%s epochs=%s"
         % (
             yaml_path,
             subtomo_size,
             extract_larger,
             _ddw_enlarged_subtomo_size(subtomo_size),
-            tuple(int(x) for x in vol0.shape),
+            vol_shape,
+            stride,
             standardize,
             num_epochs,
         ),
@@ -581,6 +623,7 @@ def run_deepdewedge_reconstruction(
     try:
         os.chdir(str(work_root))
         _run_ddw(ddw_bin, "prepare-data", yaml_path, env)
+        # Keep tomo0/tomo1/mask MRC — refine-tomogram still reads them.
         _run_ddw(ddw_bin, "fit-model", yaml_path, env)
         ckpt, val_loss = _pick_best_val_checkpoint(project_dir)
         cfg["refine_tomogram"]["model_checkpoint_file"] = str(ckpt.resolve())
