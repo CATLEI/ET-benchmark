@@ -139,3 +139,71 @@ emdb_example_v1:
   metadata:
     source: "EMDB"
     emdb_id: "EMD-XXXXX"
+
+# UCLA FePt AET (Yang Nature 2017) — aligned/denoised
+ucla_fept_v1:
+  name: "FePt nanoparticle (UCLA AET)"
+  type: "experimental"
+  version: "1.0"
+  has_ground_truth: false
+  path: "./data/datasets/experimental/public/ucla_fept_v1"
+  tilt_series: "raw/tilt_series.hspy"
+  format: "hyperspy"
+  metadata_path: "./data/datasets/experimental/public/ucla_fept_v1/metadata.yaml"
+  description: "UCLA FePt ADF-STEM aligned projections (68 frames, ~±65°, no GT)"
+
+batio3_measured_v1:
+  name: "BaTiO3 nanoparticle (polar topology)"
+  type: "experimental"
+  version: "1.0"
+  has_ground_truth: false
+  path: "./data/datasets/experimental/public/batio3_measured_v1"
+  tilt_series: "raw/tilt_series.hspy"
+  format: "hyperspy"
+  metadata_path: "./data/datasets/experimental/public/batio3_measured_v1/metadata.yaml"
+  description: "BaTiO3 Measured_data aligned AET (Zenodo 11138186, no GT)"
+
+pdpt_coreshell_v1:
+  name: "Pd@Pt core-shell nanoparticle"
+  type: "experimental"
+  version: "1.0"
+  has_ground_truth: false
+  path: "./data/datasets/experimental/public/pdpt_coreshell_v1"
+  tilt_series: "raw/tilt_series.hspy"
+  format: "hyperspy"
+  metadata_path: "./data/datasets/experimental/public/pdpt_coreshell_v1/metadata.yaml"
+  description: "Pd@Pt core-shell aligned AET (Zenodo 7733503, no GT)"
+
+ptni_measured_v1:
+  name: "PtNi nanocatalyst (Measured)"
+  type: "experimental"
+  version: "1.0"
+  has_ground_truth: false
+  path: "./data/datasets/experimental/public/ptni_measured_v1"
+  tilt_series: "raw/tilt_series.hspy"
+  format: "hyperspy"
+  metadata_path: "./data/datasets/experimental/public/ptni_measured_v1/metadata.yaml"
+  description: "PtNi Measured_data aligned AET (Zenodo 15201029, no GT)"
+
+mpea2_v1:
+  name: "MPEA-2 nanoparticle"
+  type: "experimental"
+  version: "1.0"
+  has_ground_truth: false
+  path: "./data/datasets/experimental/public/mpea2_v1"
+  tilt_series: "raw/tilt_series.hspy"
+  format: "hyperspy"
+  metadata_path: "./data/datasets/experimental/public/mpea2_v1/metadata.yaml"
+  description: "MPEA-2 refined HAADF projections (Zenodo 17310133, 56 frames, no GT)"
+
+phaset3m_co3o4_v1:
+  name: "Co3O4 nanoparticle (PhaseT3M)"
+  type: "experimental"
+  version: "1.0"
+  has_ground_truth: false
+  path: "./data/datasets/experimental/public/phaset3m_co3o4_v1"
+  tilt_series: "raw/tilt_series.hspy"
+  format: "hyperspy"
+  metadata_path: "./data/datasets/experimental/public/phaset3m_co3o4_v1/metadata.yaml"
+  description: "PhaseT3M Co3O4 denoised mid-defocus tilt series (131×600², ±65°, no GT)"
+

@@ -1128,6 +1128,8 @@
         `<dt>Analysis</dt><dd><a href="${family.analysis_figure}" target="_blank" rel="noopener">full GT figure</a></dd>`
       );
     }
+    if (family.source) metaBits.push(`<dt>Source</dt><dd>${family.source}</dd>`);
+    if (family.citation) metaBits.push(`<dt>Citation</dt><dd>${family.citation}</dd>`);
     if (conds[0] && conds[0].path) {
       metaBits.push(`<dt>Path</dt><dd><code>${conds[0].path}</code></dd>`);
     }
@@ -1155,13 +1157,15 @@
   function renderSampleCard(family) {
     const card = document.createElement("article");
     card.className = "card sample-card";
-    const preview =
-      family.preview || "assets/samples/aligned_model_volume.png";
-    const caption = family.preview_caption || "Volume preview";
+    const preview = family.preview || "";
+    const caption = family.preview_caption || "Preview";
+    const visual = preview
+      ? `<img src="${preview}" alt="${family.title}" loading="lazy" />
+        <span class="sample-visual-caption">${caption}</span>`
+      : `<div class="sample-visual-empty">No preview</div>`;
     card.innerHTML = `
       <div class="sample-visual">
-        <img src="${preview}" alt="${family.title}" loading="lazy" />
-        <span class="sample-visual-caption">${caption}</span>
+        ${visual}
       </div>
       <div class="sample-card-foot">
         <div class="sample-card-head">

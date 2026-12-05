@@ -18,6 +18,14 @@ Layout for ET-dflow benchmark YAML.
 et-dflow benchmark configs/hybrid/aligned_model_sm70.yaml --output-dir ./results
 et-dflow benchmark configs/hybrid/resire_vesicle.yaml --output-dir ./results
 et-dflow benchmark configs/hybrid/ceo2_s5.yaml --output-dir ./results
+et-dflow benchmark configs/hybrid/ucla_fept.yaml --output-dir ./results
+et-dflow benchmark configs/hybrid/pdpt_coreshell.yaml --output-dir ./results
+et-dflow benchmark configs/hybrid/ptni_measured.yaml --output-dir ./results
+et-dflow benchmark configs/hybrid/batio3_measured.yaml --output-dir ./results
+et-dflow benchmark configs/hybrid/phaset3m_co3o4.yaml --output-dir ./results
+et-dflow benchmark configs/hybrid/mpea2.yaml --output-dir ./results
+et-dflow benchmark configs/hybrid/resire_aragonite_coral.yaml --output-dir ./results
+et-dflow benchmark configs/hybrid/resire_ta_thinfilm.yaml --output-dir ./results
 ```
 
 ## Protocol batches

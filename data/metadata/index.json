@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "last_updated": "2026-11-22T11:55:21.424597",
+  "last_updated": "2026-12-05T19:07:58.819249",
   "datasets": {
     "test_dataset_v1": {
       "path": "datasets/simulated/test_dataset_v1",
@@ -77,20 +77,110 @@
         "data_completeness": 0.0
       },
       "metadata_path": "datasets/experimental/public/resire_ta_thinfilm_v1/metadata.yaml"
+    },
+    "ucla_fept_v1": {
+      "path": "datasets/experimental/public/ucla_fept_v1",
+      "type": "experimental",
+      "has_ground_truth": false,
+      "size_mb": 0.0,
+      "tags": [
+        "experimental"
+      ],
+      "quality_metrics": {
+        "snr": 0.0,
+        "missing_wedge_angle": 0,
+        "data_completeness": 0.0
+      },
+      "metadata_path": "datasets/experimental/public/ucla_fept_v1/metadata.yaml"
+    },
+    "batio3_measured_v1": {
+      "path": "datasets/experimental/public/batio3_measured_v1",
+      "type": "experimental",
+      "has_ground_truth": false,
+      "size_mb": 0.0,
+      "tags": [
+        "experimental"
+      ],
+      "quality_metrics": {
+        "snr": 0.0,
+        "missing_wedge_angle": 0,
+        "data_completeness": 0.0
+      },
+      "metadata_path": "datasets/experimental/public/batio3_measured_v1/metadata.yaml"
+    },
+    "pdpt_coreshell_v1": {
+      "path": "datasets/experimental/public/pdpt_coreshell_v1",
+      "type": "experimental",
+      "has_ground_truth": false,
+      "size_mb": 0.0,
+      "tags": [
+        "experimental"
+      ],
+      "quality_metrics": {
+        "snr": 0.0,
+        "missing_wedge_angle": 0,
+        "data_completeness": 0.0
+      },
+      "metadata_path": "datasets/experimental/public/pdpt_coreshell_v1/metadata.yaml"
+    },
+    "ptni_measured_v1": {
+      "path": "datasets/experimental/public/ptni_measured_v1",
+      "type": "experimental",
+      "has_ground_truth": false,
+      "size_mb": 0.0,
+      "tags": [
+        "experimental"
+      ],
+      "quality_metrics": {
+        "snr": 0.0,
+        "missing_wedge_angle": 0,
+        "data_completeness": 0.0
+      },
+      "metadata_path": "datasets/experimental/public/ptni_measured_v1/metadata.yaml"
+    },
+    "mpea2_v1": {
+      "path": "datasets/experimental/public/mpea2_v1",
+      "type": "experimental",
+      "has_ground_truth": false,
+      "size_mb": 0.0,
+      "tags": [
+        "experimental"
+      ],
+      "quality_metrics": {
+        "snr": 0.0,
+        "missing_wedge_angle": 0,
+        "data_completeness": 0.0
+      },
+      "metadata_path": "datasets/experimental/public/mpea2_v1/metadata.yaml"
+    },
+    "phaset3m_co3o4_v1": {
+      "path": "datasets/experimental/public/phaset3m_co3o4_v1",
+      "type": "experimental",
+      "has_ground_truth": false,
+      "size_mb": 0.0,
+      "tags": [
+        "experimental"
+      ],
+      "quality_metrics": {
+        "snr": 0.0,
+        "missing_wedge_angle": 0,
+        "data_completeness": 0.0
+      },
+      "metadata_path": "datasets/experimental/public/phaset3m_co3o4_v1/metadata.yaml"
     }
   },
   "statistics": {
-    "total_datasets": 5,
+    "total_datasets": 11,
     "by_type": {
       "simulated": 2,
-      "experimental": 3
+      "experimental": 9
     },
     "by_ground_truth": {
       "with_gt": 2,
-      "without_gt": 3
+      "without_gt": 9
     },
     "by_missing_wedge": {
-      "small": 4,
+      "small": 10,
       "medium": 0,
       "large": 1
     }

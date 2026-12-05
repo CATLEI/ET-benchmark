@@ -648,6 +648,18 @@ def sample_family_id(name: str, path: str = "") -> str:
         return "resire_ta_thinfilm"
     if "walnut" in raw:
         return "walnut"
+    if "batio3" in raw:
+        return "batio3_measured"
+    if "mpea" in raw:
+        return "mpea2"
+    if "pdpt" in raw or "pd@pt" in raw:
+        return "pdpt_coreshell"
+    if "phaset3m" in raw or "co3o4" in raw:
+        return "phaset3m_co3o4"
+    if "ptni" in raw:
+        return "ptni_measured"
+    if "ucla_fept" in raw:
+        return "ucla_fept"
     if "fept" in raw:
         return "fept_nanoparticle"
     slug = re.sub(r"[^a-z0-9]+", "_", (name or path).lower()).strip("_")
@@ -712,6 +724,73 @@ SAMPLE_FAMILY_META: Dict[str, Dict[str, Any]] = {
         "preview_caption": "Near-0° projection",
         "analysis_figure": None,
     },
+    "ucla_fept": {
+        "title": "FePt nanoparticle",
+        "blurb": (
+            "Denoised, aligned ADF-STEM projections of an FePt nanoparticle "
+            "(Yang et al., Nature 2017; UCLA AET release). "
+            "No voxel ground truth. Experimental / no-GT track only."
+        ),
+        "preview": "assets/samples/ucla_fept.png?v=20261205",
+        "preview_caption": "Near-0° projection",
+        "citation": "Yang et al., Nature 542, 75–79 (2017)",
+        "source": "UCLA Miao lab FePt AET",
+    },
+    "batio3_measured": {
+        "title": "BaTiO₃ nanoparticle",
+        "blurb": (
+            "Aligned measured projections of a BaTiO₃ nanoparticle "
+            "(polar-topology AET, Zenodo 11138186). No voxel ground truth."
+        ),
+        "preview": "assets/samples/batio3_measured.png?v=20261205",
+        "preview_caption": "Near-0° projection",
+        "citation": "PolarOrder3D / Zenodo 11138186",
+        "source": "Zenodo 10.5281/zenodo.11138186",
+    },
+    "pdpt_coreshell": {
+        "title": "Pd@Pt core–shell",
+        "blurb": (
+            "Denoised, aligned projections of a Pd@Pt core–shell nanoparticle "
+            "(Zenodo 7733503). No voxel ground truth."
+        ),
+        "preview": "assets/samples/pdpt_coreshell.png?v=20261205",
+        "preview_caption": "Near-0° projection",
+        "citation": "Zenodo 10.5281/zenodo.7733503",
+        "source": "Zenodo 10.5281/zenodo.7733503",
+    },
+    "ptni_measured": {
+        "title": "PtNi nanocatalyst",
+        "blurb": (
+            "Aligned measured ADF-STEM projections of a PtNi nanocatalyst "
+            "(Zenodo 15201029). No voxel ground truth."
+        ),
+        "preview": "assets/samples/ptni_measured.png?v=20261205",
+        "preview_caption": "Near-0° projection",
+        "citation": "AET-Nanocatalysts / Zenodo 15201029",
+        "source": "Zenodo 10.5281/zenodo.15201029",
+    },
+    "mpea2": {
+        "title": "MPEA-2 nanoparticle",
+        "blurb": (
+            "Refined HAADF-STEM projections of an MPEA-2 nanoparticle "
+            "(Zenodo 17310133). No voxel ground truth."
+        ),
+        "preview": "assets/samples/mpea2.png?v=20261205",
+        "preview_caption": "Near-0° projection",
+        "citation": "Huang et al.; Zenodo 10.5281/zenodo.17310133",
+        "source": "Zenodo 10.5281/zenodo.17310133",
+    },
+    "phaset3m_co3o4": {
+        "title": "Co₃O₄ nanoparticle",
+        "blurb": (
+            "Motion-corrected, tilt-aligned Co₃O₄ nanoparticle series "
+            "from the PhaseT3M deposit (Zenodo 17336678). No voxel ground truth."
+        ),
+        "preview": "assets/samples/phaset3m_co3o4.png?v=20261205",
+        "preview_caption": "Near-0° projection",
+        "citation": "PhaseT3M; Zenodo 10.5281/zenodo.17336678",
+        "source": "Zenodo 10.5281/zenodo.17336678",
+    },
 }
 
 
@@ -751,6 +830,8 @@ def build_sample_families(
                     "Volume preview" if meta.get("preview") else None
                 ),
                 "analysis_figure": meta.get("analysis_figure"),
+                "citation": meta.get("citation") or members[0].get("citation"),
+                "source": meta.get("source") or members[0].get("source"),
                 "gt_stats": gt,
                 "conditions": sorted(
                     members,
@@ -802,6 +883,8 @@ def load_dataset_cards(root: Path) -> List[Dict[str, Any]]:
                 or meta.get("angular_step_deg_median"),
                 "num_projections": meta.get("num_projections"),
                 "has_ground_truth": bool(meta.get("has_ground_truth")),
+                "citation": meta.get("citation"),
+                "source": meta.get("source"),
                 "sample_family": sample_family_id(str(name), rel),
             }
         )

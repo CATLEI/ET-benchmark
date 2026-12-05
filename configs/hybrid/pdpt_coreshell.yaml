@@ -1,0 +1,300 @@
+# Pd@Pt core-shell nanoparticle hybrid benchmark (experimental, no ground truth)
+# -------------------------------------------------------------------------
+# Dataset (already converted):
+#   ./data/datasets/experimental/public/pdpt_coreshell_v1
+#   tilt (67, 280, 280), tilt_range [-76.0, 76.5]
+#
+# Protocol role: experimental / no-GT track.
+# Algorithms: same usable set as ceo2_s5 / SM70 hybrid, scaled to ~280³.
+# RESIRE left disabled (native Bohrium image not wired).
+# No output_to_gt (no GT). evaluation.metrics empty until no-GT handlers land.
+#
+# Usage:
+#   et-dflow benchmark configs/hybrid/pdpt_coreshell.yaml --output-dir ./results
+#
+# Sizing notes:
+#   volume edge ~280; DDW size=96 stride=64 enlarge=True
+#   (~27 cubes, disk estimate ~0.8 Gi); GENFIRE small volume; ratio=2 OK on 32Gi
+
+datasets:
+  pdpt_coreshell:
+    path: "./data/datasets/experimental/public/pdpt_coreshell_v1/raw/tilt_series.hspy"
+    format: "hyperspy"
+    metadata:
+      dataset_id: "pdpt_coreshell_v1"
+      type: "experimental"
+      has_ground_truth: false
+      sample_type: "core-shell nanoparticle"
+      material: "Pd@Pt"
+      tilt_range: [-76.0, 76.5]
+      missing_wedge_angle: 76.5
+      missing_wedge_deg: 27.5
+      angular_step_deg: 2.0
+      num_projections: 67
+      projection_shape: [67, 280, 280]
+      protocol_task: "experimental_no_gt"
+      source: "Zenodo 10.5281/zenodo.7733503"
+
+algorithms:
+  wbp:
+    enabled: true
+    docker_image: "registry.dp.tech/dptech/dp/native/prod-23359/wbp:20261019v1"
+    parameters:
+      filter_type: "ramp"
+      filter_cutoff: 1.0
+      Nrecon: 280
+      tilt_range: [-76.0, 76.5]
+    resources:
+      cpu: 4
+      memory: "8Gi"
+      gpu: false
+      scass_type: "c8_m32_cpu"
+
+  astra_fbp:
+    enabled: true
+    docker_image: "registry.dp.tech/dptech/dp/native/prod-23359/astra:20261017"
+    parameters:
+      use_native: true
+      allow_placeholder: false
+      astra_algorithm: "FBP_CUDA"
+      filter_type: "ram-lak"
+      tilt_range: [-76.0, 76.5]
+    resources:
+      cpu: 4
+      memory: "16Gi"
+      gpu: 1
+      scass_type: "c16_m62_1 * NVIDIA T4"
+
+  astra_sirt:
+    enabled: true
+    docker_image: "registry.dp.tech/dptech/dp/native/prod-23359/astra:20261017"
+    parameters:
+      use_native: true
+      allow_placeholder: false
+      astra_algorithm: "SIRT3D_CUDA"
+      astra_algorithm_fallbacks: []
+      astra_niter: 50
+      astra_vol_shape: [280, 280, 280]
+      tilt_range: [-76.0, 76.5]
+    resources:
+      cpu: 4
+      memory: "16Gi"
+      gpu: 1
+      scass_type: "c16_m62_1 * NVIDIA T4"
+
+  tigre_sirt:
+    enabled: true
+    docker_image: "registry.dp.tech/dptech/dp/native/prod-23359/tigre:20261027"
+    parameters:
+      use_native: true
+      allow_placeholder: false
+      tigre_algorithm: "sirt"
+      tigre_niter: 50
+      nVoxel: [280, 280, 280]
+      tilt_range: [-76.0, 76.5]
+    resources:
+      cpu: 4
+      memory: "16Gi"
+      gpu: 1
+      scass_type: "c16_m62_1 * NVIDIA T4"
+
+  # ASD-POCS no-GT starter (CeO2 experience): niter=80, tviter=25, alpha=0.005
+  tvm:
+    enabled: true
+    docker_image: "registry.dp.tech/dptech/dp/native/prod-23359/tvm:20261107"
+    parameters:
+      use_native: true
+      allow_placeholder: false
+      tvm_niter: 80
+      tvm_tviter: 25
+      tvm_alpha: 0.005
+      nVoxel: [280, 280, 280]
+      tilt_range: [-76.0, 76.5]
+    resources:
+      cpu: 8
+      memory: "32Gi"
+      gpu: 1
+      scass_type: "c16_m62_1 * NVIDIA T4"
+
+  # Core-shell → try 3 grey levels after SIRT histogram.
+  dart:
+    enabled: true
+    docker_image: "registry.dp.tech/dptech/dp/native/prod-23359/discrete:20261107"
+    parameters:
+      use_native: true
+      allow_placeholder: false
+      discrete_method: "dart"
+      # PLACEHOLDER — calibrate 3 peaks (vac / core / shell) from SIRT histogram.
+      dart_gray_levels: [0.0, 0.5, 1.0]
+      dart_algebraic: "SIRT_CUDA"
+      dart_init_iters: 80
+      dart_outer_iters: 30
+      dart_inner_iters: 5
+      dart_connectivity: 8
+      dart_random: 0.1
+      dart_seed: 0
+      dart_smooth_sigma: 0.5
+      tilt_range: [-76.0, 76.5]
+    resources:
+      cpu: 4
+      memory: "16Gi"
+      gpu: 1
+      scass_type: "c16_m62_1 * NVIDIA T4"
+
+  tvr_dart:
+    enabled: true
+    docker_image: "registry.dp.tech/dptech/dp/native/prod-23359/discrete:20261107"
+    parameters:
+      use_native: true
+      allow_placeholder: false
+      discrete_method: "tvr_dart"
+      tvr_n_gray: 3
+      tvr_lambda: 5
+      tvr_huber_epsilon: 1.0e-4
+      tvr_init_sirt_iters: 80
+      tvr_estimate_iters: 30
+      tvr_niter: 80
+      tvr_sharpness: 2
+      tilt_range: [-76.0, 76.5]
+    resources:
+      cpu: 4
+      memory: "16Gi"
+      gpu: 1
+      scass_type: "c16_m62_1 * NVIDIA T4"
+
+  genfire:
+    enabled: true
+    docker_image: "registry.dp.tech/dptech/dp/native/prod-23359/genfire:20261111"
+    parameters:
+      use_native: true
+      allow_placeholder: false
+      genfire_num_iterations: 100
+      genfire_oversampling_ratio: 2
+      genfire_gridding_method: "FFT"
+      tilt_range: [-76.0, 76.5]
+    resources:
+      cpu: 8
+      memory: "32Gi"
+      gpu: false
+      scass_type: "c16_m32_cpu"
+
+  # mw_angle derived as 180-(α_max-α_min); do not copy missing_wedge_angle.
+  deepdewedge:
+    enabled: true
+    docker_image: "registry.dp.tech/dptech/dp/native/prod-23359/deepdewedge:20261124"
+    parameters:
+      use_native: true
+      allow_placeholder: false
+      ddw_pipeline: true
+      ddw_num_epochs: 1000
+      ddw_subtomo_size: 96
+      ddw_extract_larger_subtomos_for_rotating: true
+      ddw_subtomo_stride: 64
+      ddw_fit_batch_size: 4
+      ddw_num_workers: 2
+      tilt_range: [-76.0, 76.5]
+    resources:
+      cpu: 8
+      memory: "32Gi"
+      gpu: 1
+      scass_type: "1 * NVIDIA L20_48g"
+
+  isonet:
+    enabled: true
+    docker_image: "registry.dp.tech/dptech/dp/native/prod-23359/isonet:20261111"
+    parameters:
+      use_native: true
+      allow_placeholder: false
+      isonet_pipeline: true
+      isonet_pixel_size: 10.0
+      isonet_iterations: 5
+      isonet_number_subtomos: 100
+      tilt_range: [-76.0, 76.5]
+    resources:
+      cpu: 8
+      memory: "32Gi"
+      gpu: 1
+      scass_type: "1 * NVIDIA L20_48g"
+
+  wucon:
+    enabled: true
+    docker_image: "registry.dp.tech/dptech/dp/native/prod-23359/wucon:20261124"
+    parameters:
+      use_native: true
+      allow_placeholder: false
+      wucon_pipeline: true
+      wucon_recon_subset: false
+      wucon_n_epochs_mid: 50
+      wucon_n_epochs_all: 20
+      wucon_case_id: 90
+      tilt_range: [-76.0, 76.5]
+    resources:
+      cpu: 8
+      memory: "32Gi"
+      gpu: 1
+      scass_type: "1 * NVIDIA L20_48g"
+
+  resire:
+    enabled: false
+    docker_image: "registry.dp.tech/dptech/dp/native/prod-23359/resire:latest"
+    parameters:
+      use_native: true
+      allow_placeholder: false
+      iterations: 50
+      tilt_range: [-76.0, 76.5]
+    resources:
+      cpu: 4
+      memory: "16Gi"
+      gpu: 1
+      scass_type: "c16_m62_1 * NVIDIA T4"
+
+evaluation:
+  metrics: []
+  align_reconstruction: false
+
+workflow:
+  name: "pdpt-coreshell-hybrid"
+  type: "baseline_benchmark"
+  output_dir: "./results"
+  execution_mode: "hybrid"
+  parallelism: 11
+  continue_on_algorithm_failure: true
+
+runtime_profiles:
+  cpu_sirt_default:
+    backend: "cpu_sirt"
+    threads: 16
+    iterations: 50
+    dtype: "float32"
+
+dataset_profiles:
+  S:
+    runtime_profile: "cpu_sirt_default"
+  M:
+    runtime_profile: "cpu_sirt_default"
+  L:
+    runtime_profile: "cpu_sirt_default"
+
+policy:
+  default_runtime_profile: "cpu_sirt_default"
+  execution_policy:
+    max_retries: 0
+
+dflow:
+  mode: "remote"
+  host: "https://workflows.deepmodeling.com"
+  k8s_api_server: "https://workflows.deepmodeling.com"
+  namespace: "argo"
+  token: ""
+  s3_repo_key: "oss-bohrium"
+  s3_repo_type: "oss"
+  s3_repo:
+    oss: {}
+  s3_storage_client: "dflow.plugins.bohrium.TiefblueClient"
+  bohrium_username: ""
+  bohrium_password: ""
+  bohrium_project_id: "3407188"
+  s3_access_key: ""
+  bohrium_job_group: true
+  force_scass_for_all_algorithms: true
+  default_scass_type: "c16_m32_cpu"

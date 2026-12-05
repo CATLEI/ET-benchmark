@@ -882,6 +882,15 @@ table.lb td.muted {
   transform: rotateY(-2deg) rotateX(2deg) scale(0.99);
 }
 
+.sample-visual-empty {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  color: var(--muted, #94a3b8);
+  font-size: 0.85rem;
+}
+
 .sample-visual-caption {
   position: absolute;
   left: 0.65rem;

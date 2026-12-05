@@ -461,6 +461,8 @@
       "preview": "assets/samples/aligned_model_volume.png?v=20261121n",
       "preview_caption": "GT mid-plane",
       "analysis_figure": "../figures/gt_sm70_analysis.png",
+      "citation": null,
+      "source": null,
       "gt_stats": {
         "source": "docs/figures/gt_sm70_analysis.json",
         "shape": [
@@ -522,6 +524,8 @@
           "angular_step_deg": 1.0,
           "num_projections": 161,
           "has_ground_truth": true,
+          "citation": null,
+          "source": null,
           "sample_family": "aligned_model",
           "dataset": "SM_80"
         },
@@ -536,6 +540,8 @@
           "angular_step_deg": 1.0,
           "num_projections": 141,
           "has_ground_truth": true,
+          "citation": null,
+          "source": null,
           "sample_family": "aligned_model",
           "dataset": "SM_70"
         },
@@ -550,6 +556,8 @@
           "angular_step_deg": 2.0,
           "num_projections": 71,
           "has_ground_truth": true,
+          "citation": null,
+          "source": null,
           "sample_family": "aligned_model",
           "dataset": "SM_70"
         },
@@ -564,6 +572,8 @@
           "angular_step_deg": 4.0,
           "num_projections": 36,
           "has_ground_truth": true,
+          "citation": null,
+          "source": null,
           "sample_family": "aligned_model",
           "dataset": "SM_70"
         },
@@ -578,6 +588,8 @@
           "angular_step_deg": 1.0,
           "num_projections": 121,
           "has_ground_truth": true,
+          "citation": null,
+          "source": null,
           "sample_family": "aligned_model",
           "dataset": "SM_60"
         },
@@ -592,6 +604,8 @@
           "angular_step_deg": 1.0,
           "num_projections": 101,
           "has_ground_truth": true,
+          "citation": null,
+          "source": null,
           "sample_family": "aligned_model",
           "dataset": "SM_50"
         },
@@ -606,6 +620,8 @@
           "angular_step_deg": 1.0,
           "num_projections": 81,
           "has_ground_truth": true,
+          "citation": null,
+          "source": null,
           "sample_family": "aligned_model",
           "dataset": "SM_40"
         },
@@ -620,6 +636,8 @@
           "angular_step_deg": 2.0,
           "num_projections": 41,
           "has_ground_truth": true,
+          "citation": null,
+          "source": null,
           "sample_family": "aligned_model",
           "dataset": "SM_40"
         }
@@ -634,6 +652,8 @@
       "preview": "assets/samples/resire_vesicle_volume.png?v=20261122b",
       "preview_caption": "GT mid-plane",
       "analysis_figure": null,
+      "citation": "Pham et al., Sci Rep 13, 5624 (2023); Zenodo 10.5281/zenodo.7819857",
+      "source": "RESIRE Zenodo 10.5281/zenodo.7819857",
       "gt_stats": null,
       "conditions": [
         {
@@ -647,8 +667,41 @@
           "angular_step_deg": 3.5,
           "num_projections": 41,
           "has_ground_truth": true,
+          "citation": "Pham et al., Sci Rep 13, 5624 (2023); Zenodo 10.5281/zenodo.7819857",
+          "source": "RESIRE Zenodo 10.5281/zenodo.7819857",
           "sample_family": "resire_vesicle",
           "dataset": "resire_vesicle_v1"
+        }
+      ]
+    },
+    {
+      "id": "batio3_measured",
+      "title": "BaTiO₃ nanoparticle",
+      "type": "experimental",
+      "has_ground_truth": false,
+      "blurb": "Aligned measured projections of a BaTiO₃ nanoparticle (polar-topology AET, Zenodo 11138186). No voxel ground truth.",
+      "preview": "assets/samples/batio3_measured.png?v=20261205",
+      "preview_caption": "Near-0° projection",
+      "analysis_figure": null,
+      "citation": "PolarOrder3D / Zenodo 11138186",
+      "source": "Zenodo 10.5281/zenodo.11138186",
+      "gt_stats": null,
+      "conditions": [
+        {
+          "id": "BaTiO3 nanoparticle (polar topology)",
+          "dataset_id": "batio3_measured_v1",
+          "path": "data/datasets/experimental/public/batio3_measured_v1",
+          "type": "experimental",
+          "tilt_min": -72.99504000000002,
+          "tilt_max": 71.56861600000002,
+          "missing_wedge_deg": 35.43634399999996,
+          "angular_step_deg": 4.639904000000001,
+          "num_projections": 32,
+          "has_ground_truth": false,
+          "citation": "PolarOrder3D / Zenodo 11138186",
+          "source": "Zenodo 10.5281/zenodo.11138186",
+          "sample_family": "batio3_measured",
+          "dataset": "batio3_measured_v1"
         }
       ]
     },
@@ -661,6 +714,8 @@
       "preview": "assets/samples/ceo2_s5_volume.png?v=20261121n",
       "preview_caption": "Volume preview",
       "analysis_figure": null,
+      "citation": null,
+      "source": null,
       "gt_stats": null,
       "conditions": [
         {
@@ -674,8 +729,134 @@
           "angular_step_deg": 2.01159420289855,
           "num_projections": 70,
           "has_ground_truth": false,
+          "citation": null,
+          "source": null,
           "sample_family": "ceo2_s5",
           "dataset": "ceo2_s5_v1"
+        }
+      ]
+    },
+    {
+      "id": "mpea2",
+      "title": "MPEA-2 nanoparticle",
+      "type": "experimental",
+      "has_ground_truth": false,
+      "blurb": "Refined HAADF-STEM projections of an MPEA-2 nanoparticle (Zenodo 17310133). No voxel ground truth.",
+      "preview": "assets/samples/mpea2.png?v=20261205",
+      "preview_caption": "Near-0° projection",
+      "analysis_figure": null,
+      "citation": "Huang et al.; Zenodo 10.5281/zenodo.17310133",
+      "source": "Zenodo 10.5281/zenodo.17310133",
+      "gt_stats": null,
+      "conditions": [
+        {
+          "id": "MPEA-2 nanoparticle",
+          "dataset_id": "mpea2_v1",
+          "path": "data/datasets/experimental/public/mpea2_v1",
+          "type": "experimental",
+          "tilt_min": -68.50269317626953,
+          "tilt_max": 67.40005493164062,
+          "missing_wedge_deg": 44.097251892089844,
+          "angular_step_deg": 2.4945945739746094,
+          "num_projections": 56,
+          "has_ground_truth": false,
+          "citation": "Huang et al.; Zenodo 10.5281/zenodo.17310133",
+          "source": "Zenodo 10.5281/zenodo.17310133",
+          "sample_family": "mpea2",
+          "dataset": "mpea2_v1"
+        }
+      ]
+    },
+    {
+      "id": "pdpt_coreshell",
+      "title": "Pd@Pt core–shell",
+      "type": "experimental",
+      "has_ground_truth": false,
+      "blurb": "Denoised, aligned projections of a Pd@Pt core–shell nanoparticle (Zenodo 7733503). No voxel ground truth.",
+      "preview": "assets/samples/pdpt_coreshell.png?v=20261205",
+      "preview_caption": "Near-0° projection",
+      "analysis_figure": null,
+      "citation": "Zenodo 10.5281/zenodo.7733503",
+      "source": "Zenodo 10.5281/zenodo.7733503",
+      "gt_stats": null,
+      "conditions": [
+        {
+          "id": "Pd@Pt core-shell nanoparticle",
+          "dataset_id": "pdpt_coreshell_v1",
+          "path": "data/datasets/experimental/public/pdpt_coreshell_v1",
+          "type": "experimental",
+          "tilt_min": -76.0,
+          "tilt_max": 76.5,
+          "missing_wedge_deg": 27.5,
+          "angular_step_deg": 2.0,
+          "num_projections": 67,
+          "has_ground_truth": false,
+          "citation": "Zenodo 10.5281/zenodo.7733503 (Pd@Pt core-shell AET)",
+          "source": "Zenodo 10.5281/zenodo.7733503",
+          "sample_family": "pdpt_coreshell",
+          "dataset": "pdpt_coreshell_v1"
+        }
+      ]
+    },
+    {
+      "id": "phaset3m_co3o4",
+      "title": "Co₃O₄ nanoparticle",
+      "type": "experimental",
+      "has_ground_truth": false,
+      "blurb": "Motion-corrected, tilt-aligned Co₃O₄ nanoparticle series from the PhaseT3M deposit (Zenodo 17336678). No voxel ground truth.",
+      "preview": "assets/samples/phaset3m_co3o4.png?v=20261205",
+      "preview_caption": "Near-0° projection",
+      "analysis_figure": null,
+      "citation": "PhaseT3M; Zenodo 10.5281/zenodo.17336678",
+      "source": "Zenodo 10.5281/zenodo.17336678",
+      "gt_stats": null,
+      "conditions": [
+        {
+          "id": "Co3O4 nanoparticle",
+          "dataset_id": "phaset3m_co3o4_v1",
+          "path": "data/datasets/experimental/public/phaset3m_co3o4_v1",
+          "type": "experimental",
+          "tilt_min": -65.0,
+          "tilt_max": 65.0,
+          "missing_wedge_deg": 50.0,
+          "angular_step_deg": 1.0,
+          "num_projections": 131,
+          "has_ground_truth": false,
+          "citation": "PhaseT3M; Zenodo 10.5281/zenodo.17336678 (motion-corrected, tilt-aligned)",
+          "source": "PhaseT3M Zenodo 10.5281/zenodo.17336678",
+          "sample_family": "phaset3m_co3o4",
+          "dataset": "phaset3m_co3o4_v1"
+        }
+      ]
+    },
+    {
+      "id": "ptni_measured",
+      "title": "PtNi nanocatalyst",
+      "type": "experimental",
+      "has_ground_truth": false,
+      "blurb": "Aligned measured ADF-STEM projections of a PtNi nanocatalyst (Zenodo 15201029). No voxel ground truth.",
+      "preview": "assets/samples/ptni_measured.png?v=20261205",
+      "preview_caption": "Near-0° projection",
+      "analysis_figure": null,
+      "citation": "AET-Nanocatalysts / Zenodo 15201029",
+      "source": "Zenodo 10.5281/zenodo.15201029",
+      "gt_stats": null,
+      "conditions": [
+        {
+          "id": "PtNi nanocatalyst (Measured)",
+          "dataset_id": "ptni_measured_v1",
+          "path": "data/datasets/experimental/public/ptni_measured_v1",
+          "type": "experimental",
+          "tilt_min": -66.25599975585936,
+          "tilt_max": 56.67799911499023,
+          "missing_wedge_deg": 57.06600112915041,
+          "angular_step_deg": 2.506999969482422,
+          "num_projections": 48,
+          "has_ground_truth": false,
+          "citation": "AET-Nanocatalysts / Zenodo 15201029",
+          "source": "Zenodo 10.5281/zenodo.15201029",
+          "sample_family": "ptni_measured",
+          "dataset": "ptni_measured_v1"
         }
       ]
     },
@@ -688,6 +869,8 @@
       "preview": "assets/samples/resire_aragonite_coral.png?v=20261122b",
       "preview_caption": "0° projection",
       "analysis_figure": null,
+      "citation": "Pham et al., Sci Rep 13, 5624 (2023); Zenodo 10.5281/zenodo.7819857",
+      "source": "RESIRE Zenodo 10.5281/zenodo.7819857",
       "gt_stats": null,
       "conditions": [
         {
@@ -701,6 +884,8 @@
           "angular_step_deg": 2.0,
           "num_projections": 69,
           "has_ground_truth": false,
+          "citation": "Pham et al., Sci Rep 13, 5624 (2023); Zenodo 10.5281/zenodo.7819857",
+          "source": "RESIRE Zenodo 10.5281/zenodo.7819857",
           "sample_family": "resire_aragonite_coral",
           "dataset": "resire_aragonite_coral_v1"
         }
@@ -715,6 +900,8 @@
       "preview": "assets/samples/resire_ta_thinfilm.png?v=20261122b",
       "preview_caption": "Near-0° projection",
       "analysis_figure": null,
+      "citation": "Pham et al., Sci Rep 13, 5624 (2023); Zenodo 10.5281/zenodo.7819857",
+      "source": "RESIRE Zenodo 10.5281/zenodo.7819857",
       "gt_stats": null,
       "conditions": [
         {
@@ -728,8 +915,41 @@
           "angular_step_deg": 2.600796699523926,
           "num_projections": 51,
           "has_ground_truth": false,
+          "citation": "Pham et al., Sci Rep 13, 5624 (2023); Zenodo 10.5281/zenodo.7819857",
+          "source": "RESIRE Zenodo 10.5281/zenodo.7819857",
           "sample_family": "resire_ta_thinfilm",
           "dataset": "resire_ta_thinfilm_v1"
+        }
+      ]
+    },
+    {
+      "id": "ucla_fept",
+      "title": "FePt nanoparticle",
+      "type": "experimental",
+      "has_ground_truth": false,
+      "blurb": "Denoised, aligned ADF-STEM projections of an FePt nanoparticle (Yang et al., Nature 2017; UCLA AET release). No voxel ground truth. Experimental / no-GT track only.",
+      "preview": "assets/samples/ucla_fept.png?v=20261205",
+      "preview_caption": "Near-0° projection",
+      "analysis_figure": null,
+      "citation": "Yang et al., Nature 542, 75–79 (2017)",
+      "source": "UCLA Miao lab FePt AET",
+      "gt_stats": null,
+      "conditions": [
+        {
+          "id": "FePt nanoparticle",
+          "dataset_id": "ucla_fept_v1",
+          "path": "data/datasets/experimental/public/ucla_fept_v1",
+          "type": "experimental",
+          "tilt_min": -65.55604553222656,
+          "tilt_max": 64.27040100097656,
+          "missing_wedge_deg": 50.173553466796875,
+          "angular_step_deg": 1.6856403350830078,
+          "num_projections": 68,
+          "has_ground_truth": false,
+          "citation": "Yang et al., Nature 542, 75–79 (2017)",
+          "source": "UCLA Miao lab FePt AET (Yang et al. Nature 2017)",
+          "sample_family": "ucla_fept",
+          "dataset": "ucla_fept_v1"
         }
       ]
     }
@@ -759,8 +979,90 @@
       "angular_step_deg": 2.01159420289855,
       "num_projections": 70,
       "has_ground_truth": false,
+      "citation": null,
+      "source": null,
       "sample_family": "ceo2_s5",
       "dataset": "ceo2_s5_v1"
+    },
+    {
+      "id": "BaTiO3 nanoparticle (polar topology)",
+      "dataset_id": "batio3_measured_v1",
+      "path": "data/datasets/experimental/public/batio3_measured_v1",
+      "type": "experimental",
+      "tilt_min": -72.99504000000002,
+      "tilt_max": 71.56861600000002,
+      "missing_wedge_deg": 35.43634399999996,
+      "angular_step_deg": 4.639904000000001,
+      "num_projections": 32,
+      "has_ground_truth": false,
+      "citation": "PolarOrder3D / Zenodo 11138186",
+      "source": "Zenodo 10.5281/zenodo.11138186",
+      "sample_family": "batio3_measured",
+      "dataset": "batio3_measured_v1"
+    },
+    {
+      "id": "MPEA-2 nanoparticle",
+      "dataset_id": "mpea2_v1",
+      "path": "data/datasets/experimental/public/mpea2_v1",
+      "type": "experimental",
+      "tilt_min": -68.50269317626953,
+      "tilt_max": 67.40005493164062,
+      "missing_wedge_deg": 44.097251892089844,
+      "angular_step_deg": 2.4945945739746094,
+      "num_projections": 56,
+      "has_ground_truth": false,
+      "citation": "Huang et al.; Zenodo 10.5281/zenodo.17310133",
+      "source": "Zenodo 10.5281/zenodo.17310133",
+      "sample_family": "mpea2",
+      "dataset": "mpea2_v1"
+    },
+    {
+      "id": "Pd@Pt core-shell nanoparticle",
+      "dataset_id": "pdpt_coreshell_v1",
+      "path": "data/datasets/experimental/public/pdpt_coreshell_v1",
+      "type": "experimental",
+      "tilt_min": -76.0,
+      "tilt_max": 76.5,
+      "missing_wedge_deg": 27.5,
+      "angular_step_deg": 2.0,
+      "num_projections": 67,
+      "has_ground_truth": false,
+      "citation": "Zenodo 10.5281/zenodo.7733503 (Pd@Pt core-shell AET)",
+      "source": "Zenodo 10.5281/zenodo.7733503",
+      "sample_family": "pdpt_coreshell",
+      "dataset": "pdpt_coreshell_v1"
+    },
+    {
+      "id": "Co3O4 nanoparticle",
+      "dataset_id": "phaset3m_co3o4_v1",
+      "path": "data/datasets/experimental/public/phaset3m_co3o4_v1",
+      "type": "experimental",
+      "tilt_min": -65.0,
+      "tilt_max": 65.0,
+      "missing_wedge_deg": 50.0,
+      "angular_step_deg": 1.0,
+      "num_projections": 131,
+      "has_ground_truth": false,
+      "citation": "PhaseT3M; Zenodo 10.5281/zenodo.17336678 (motion-corrected, tilt-aligned)",
+      "source": "PhaseT3M Zenodo 10.5281/zenodo.17336678",
+      "sample_family": "phaset3m_co3o4",
+      "dataset": "phaset3m_co3o4_v1"
+    },
+    {
+      "id": "PtNi nanocatalyst (Measured)",
+      "dataset_id": "ptni_measured_v1",
+      "path": "data/datasets/experimental/public/ptni_measured_v1",
+      "type": "experimental",
+      "tilt_min": -66.25599975585936,
+      "tilt_max": 56.67799911499023,
+      "missing_wedge_deg": 57.06600112915041,
+      "angular_step_deg": 2.506999969482422,
+      "num_projections": 48,
+      "has_ground_truth": false,
+      "citation": "AET-Nanocatalysts / Zenodo 15201029",
+      "source": "Zenodo 10.5281/zenodo.15201029",
+      "sample_family": "ptni_measured",
+      "dataset": "ptni_measured_v1"
     },
     {
       "id": "RESIRE Aragonite Coral",
@@ -773,6 +1075,8 @@
       "angular_step_deg": 2.0,
       "num_projections": 69,
       "has_ground_truth": false,
+      "citation": "Pham et al., Sci Rep 13, 5624 (2023); Zenodo 10.5281/zenodo.7819857",
+      "source": "RESIRE Zenodo 10.5281/zenodo.7819857",
       "sample_family": "resire_aragonite_coral",
       "dataset": "resire_aragonite_coral_v1"
     },
@@ -787,8 +1091,26 @@
       "angular_step_deg": 2.600796699523926,
       "num_projections": 51,
       "has_ground_truth": false,
+      "citation": "Pham et al., Sci Rep 13, 5624 (2023); Zenodo 10.5281/zenodo.7819857",
+      "source": "RESIRE Zenodo 10.5281/zenodo.7819857",
       "sample_family": "resire_ta_thinfilm",
       "dataset": "resire_ta_thinfilm_v1"
+    },
+    {
+      "id": "FePt nanoparticle",
+      "dataset_id": "ucla_fept_v1",
+      "path": "data/datasets/experimental/public/ucla_fept_v1",
+      "type": "experimental",
+      "tilt_min": -65.55604553222656,
+      "tilt_max": 64.27040100097656,
+      "missing_wedge_deg": 50.173553466796875,
+      "angular_step_deg": 1.6856403350830078,
+      "num_projections": 68,
+      "has_ground_truth": false,
+      "citation": "Yang et al., Nature 542, 75–79 (2017)",
+      "source": "UCLA Miao lab FePt AET (Yang et al. Nature 2017)",
+      "sample_family": "ucla_fept",
+      "dataset": "ucla_fept_v1"
     },
     {
       "id": "aligned_model_sm40_v1",
@@ -801,6 +1123,8 @@
       "angular_step_deg": 1.0,
       "num_projections": 81,
       "has_ground_truth": true,
+      "citation": null,
+      "source": null,
       "sample_family": "aligned_model",
       "dataset": "SM_40"
     },
@@ -815,6 +1139,8 @@
       "angular_step_deg": 2.0,
       "num_projections": 41,
       "has_ground_truth": true,
+      "citation": null,
+      "source": null,
       "sample_family": "aligned_model",
       "dataset": "SM_40"
     },
@@ -829,6 +1155,8 @@
       "angular_step_deg": 1.0,
       "num_projections": 101,
       "has_ground_truth": true,
+      "citation": null,
+      "source": null,
       "sample_family": "aligned_model",
       "dataset": "SM_50"
     },
@@ -843,6 +1171,8 @@
       "angular_step_deg": 1.0,
       "num_projections": 121,
       "has_ground_truth": true,
+      "citation": null,
+      "source": null,
       "sample_family": "aligned_model",
       "dataset": "SM_60"
     },
@@ -857,6 +1187,8 @@
       "angular_step_deg": 2.0,
       "num_projections": 71,
       "has_ground_truth": true,
+      "citation": null,
+      "source": null,
       "sample_family": "aligned_model",
       "dataset": "SM_70"
     },
@@ -871,6 +1203,8 @@
       "angular_step_deg": 4.0,
       "num_projections": 36,
       "has_ground_truth": true,
+      "citation": null,
+      "source": null,
       "sample_family": "aligned_model",
       "dataset": "SM_70"
     },
@@ -885,6 +1219,8 @@
       "angular_step_deg": 1.0,
       "num_projections": 141,
       "has_ground_truth": true,
+      "citation": null,
+      "source": null,
       "sample_family": "aligned_model",
       "dataset": "SM_70"
     },
@@ -899,6 +1235,8 @@
       "angular_step_deg": 1.0,
       "num_projections": 161,
       "has_ground_truth": true,
+      "citation": null,
+      "source": null,
       "sample_family": "aligned_model",
       "dataset": "SM_80"
     },
@@ -913,6 +1251,8 @@
       "angular_step_deg": 3.5,
       "num_projections": 41,
       "has_ground_truth": true,
+      "citation": "Pham et al., Sci Rep 13, 5624 (2023); Zenodo 10.5281/zenodo.7819857",
+      "source": "RESIRE Zenodo 10.5281/zenodo.7819857",
       "sample_family": "resire_vesicle",
       "dataset": "resire_vesicle_v1"
     }

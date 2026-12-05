@@ -164,6 +164,20 @@ def test_resire_sample_family_ids():
     assert "resire_ta_thinfilm" in meta
 
 
+def test_public_experimental_sample_family_ids():
+    cases = {
+        ("FePt nanoparticle", "data/datasets/experimental/public/ucla_fept_v1"): "ucla_fept",
+        ("BaTiO3 nanoparticle (polar topology)", "data/datasets/experimental/public/batio3_measured_v1"): "batio3_measured",
+        ("Pd@Pt core-shell nanoparticle", "data/datasets/experimental/public/pdpt_coreshell_v1"): "pdpt_coreshell",
+        ("PtNi nanocatalyst (Measured)", "data/datasets/experimental/public/ptni_measured_v1"): "ptni_measured",
+        ("MPEA-2 nanoparticle", "data/datasets/experimental/public/mpea2_v1"): "mpea2",
+        ("Co3O4 nanoparticle", "data/datasets/experimental/public/phaset3m_co3o4_v1"): "phaset3m_co3o4",
+    }
+    for (name, path), fam in cases.items():
+        assert export_mod.sample_family_id(name, path) == fam
+        assert fam in export_mod.SAMPLE_FAMILY_META
+
+
 def test_method_group_labels():
     assert (
         export_mod.method_group_for_algorithm("tvm", "A_projection_to_volume")
