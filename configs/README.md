@@ -24,6 +24,9 @@ et-dflow benchmark configs/hybrid/ptni_measured.yaml --output-dir ./results
 et-dflow benchmark configs/hybrid/batio3_measured.yaml --output-dir ./results
 et-dflow benchmark configs/hybrid/phaset3m_co3o4.yaml --output-dir ./results
 et-dflow benchmark configs/hybrid/mpea2.yaml --output-dir ./results
+et-dflow benchmark configs/hybrid/hea1.yaml --output-dir ./results
+et-dflow benchmark configs/hybrid/mea1.yaml --output-dir ./results
+et-dflow benchmark configs/hybrid/metallic_glass.yaml --output-dir ./results
 et-dflow benchmark configs/hybrid/resire_aragonite_coral.yaml --output-dir ./results
 et-dflow benchmark configs/hybrid/resire_ta_thinfilm.yaml --output-dir ./results
 ```
