@@ -46,6 +46,33 @@ def test_extract_larger_override():
     )
 
 
+def test_auto_stride_caps_subtomo_count_on_1024():
+    from pathlib import Path
+
+    from et_dflow.infrastructure.algorithms.native_deepdewedge import (
+        _build_ddw_config_dict,
+    )
+
+    cfg = _build_ddw_config_dict(
+        project_dir=Path("/tmp/ddw_proj"),
+        tomo0=Path("/tmp/t0.mrc"),
+        tomo1=Path("/tmp/t1.mrc"),
+        mask_path=Path("/tmp/mask.mrc"),
+        mw_angle=40,
+        subtomo_size=64,
+        num_epochs=10,
+        standardize=False,
+        volume_shape=(1024, 1024, 1024),
+        config={},
+    )
+    strides = cfg["prepare_data"]["subtomo_extraction_strides"]
+    assert strides[0] == strides[1] == strides[2]
+    n = _subtomo_grid_count((1024, 1024, 1024), 64, strides[0])
+    assert n <= 2048
+    # Default ~43 stride would yield ≫10k cubes; auto-stride must raise it.
+    assert strides[0] > max(8, round(64 * 2 / 3))
+
+
 def test_parse_fitting_loss_from_ckpt_name():
     from pathlib import Path
 

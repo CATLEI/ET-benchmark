@@ -227,9 +227,36 @@ def _build_ddw_config_dict(
         if int(min(volume_shape)) == subtomo_size
         else max(8, round(subtomo_size * 2 / 3))
     )
+    user_set_stride = config.get("ddw_subtomo_stride") is not None
     stride = int(config.get("ddw_subtomo_stride") or default_stride)
-    overlap = int(config.get("ddw_subtomo_overlap") or max(1, subtomo_size // 3))
+    # Large volumes (e.g. CeO2 1024³) with default ~2/3 stride yield ~10k+ cubes and
+    # SIGKILL during prepare-data. Cap the grid unless the user set stride explicitly.
+    max_subtomos = int(config.get("ddw_max_subtomos") or 2048)
     n_subtomos = _subtomo_grid_count(volume_shape, subtomo_size, stride)
+    if not user_set_stride and n_subtomos > max_subtomos:
+        vmin = int(min(volume_shape))
+        old_stride, old_n = stride, n_subtomos
+        # Grow stride until the cubic grid fits under the cap (or stride covers the volume).
+        while n_subtomos > max_subtomos and stride < max(1, vmin - subtomo_size + 1):
+            target_per_axis = max(2, int(math.floor(max_subtomos ** (1.0 / 3.0))))
+            auto_stride = max(
+                stride + 1,
+                int(
+                    math.ceil(
+                        max(1, vmin - subtomo_size) / max(1, target_per_axis - 1)
+                    )
+                ),
+            )
+            if auto_stride <= stride:
+                break
+            stride = auto_stride
+            n_subtomos = _subtomo_grid_count(volume_shape, subtomo_size, stride)
+        print(
+            "DDW_RUN step=auto-stride from=%s to=%s n_subtomos %s→%s (cap=%s)"
+            % (old_stride, stride, old_n, n_subtomos, max_subtomos),
+            flush=True,
+        )
+    overlap = int(config.get("ddw_subtomo_overlap") or max(1, subtomo_size // 3))
     if config.get("ddw_val_fraction") is not None:
         val_fraction = float(config["ddw_val_fraction"])
     elif n_subtomos <= 1:

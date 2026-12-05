@@ -169,7 +169,8 @@ algorithms:
       gpu: 1
       scass_type: "c16_m62_1 * NVIDIA T4"
 
-  # CPU FFT only. ratio>1 on 1024³ will OOM; even ratio=1 may need >96Gi.
+  # CPU FFT. 1024³ Fourier assemble SIGKILL'd on c24_m96 (~172s, rc=-9).
+  # Retry on 128 Gi; if still -9, set enabled: false (needs ~256 Gi class).
   genfire:
     enabled: true
     docker_image: "registry.dp.tech/dptech/dp/native/prod-23359/genfire:20261111"
@@ -181,13 +182,17 @@ algorithms:
       genfire_gridding_method: "FFT"
       tilt_range: [-70.0, 68.8]
     resources:
-      cpu: 16
-      memory: "96Gi"
+      cpu: 32
+      memory: "128Gi"
       gpu: false
-      scass_type: "c24_m96_cpu"
+      scass_type: "c32_m128_cpu"
 
   # Even/odd ramp FBP + ddw prepare/fit/refine in one GPU pod.
   # mw_angle is derived as 180-(α_max-α_min); do not copy missing_wedge_angle: 70.
+  #
+  # Prior L20 success on 1024 used subtomo_size=96 (not 64). The SIGKILL run was
+  # size=64 + default stride≈43 → ~12k cubes; size=96 + stride≈64 → ~3.4k cubes.
+  # Keep enlarge=true (DDW default for rotation); stride 80 ≈ tutorial [64,80,80].
   deepdewedge:
     enabled: true
     docker_image: "registry.dp.tech/dptech/dp/native/prod-23359/deepdewedge:20261124"
@@ -196,7 +201,11 @@ algorithms:
       allow_placeholder: false
       ddw_pipeline: true
       ddw_num_epochs: 1000
-      ddw_subtomo_size: 64
+      ddw_subtomo_size: 96
+      ddw_extract_larger_subtomos_for_rotating: true
+      ddw_subtomo_stride: 80
+      ddw_fit_batch_size: 4
+      ddw_num_workers: 4
       tilt_range: [-70.0, 68.8]
     resources:
       cpu: 8
