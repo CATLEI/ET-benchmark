@@ -587,6 +587,10 @@ def build_dataset_profiles(
             tilt_min, tilt_max = float(tilt[0]), float(tilt[1])
         if tilt_max is None:
             continue
+        # SM_* profiles are the aligned-model leaderboard only. Other simulated
+        # phantoms (TomoPhantom ±α series) must not replace those cards.
+        if sample_family_id(str(name), str(meta_path.parent)) != "aligned_model":
+            continue
         ds_id = dataset_id_from_tilt(int(abs(tilt_max)))
         wedge = meta.get("missing_wedge_deg")
         if wedge is None:
@@ -660,6 +664,24 @@ def sample_family_id(name: str, path: str = "") -> str:
         return "ptni_measured"
     if "ucla_fept" in raw:
         return "ucla_fept"
+    if "metallic_glass" in raw or "metallic glass" in raw:
+        return "metallic_glass"
+    if "mea1" in raw or "mea_1" in raw:
+        return "mea1"
+    if "hea1" in raw or "hea_1" in raw:
+        return "hea1"
+    if "tomophantom_foam_ellipsoid" in raw:
+        return "tomophantom_foam_ellipsoid"
+    if "tomophantom_foam_paraboloid" in raw:
+        return "tomophantom_foam_paraboloid"
+    if "tomophantom_foam_gaussian" in raw:
+        return "tomophantom_foam_gaussian"
+    if "tomophantom_coreshell" in raw:
+        return "tomophantom_coreshell"
+    if "tomophantom_sphere" in raw:
+        return "tomophantom_sphere"
+    if "tomophantom_rod" in raw:
+        return "tomophantom_rod"
     if "fept" in raw:
         return "fept_nanoparticle"
     slug = re.sub(r"[^a-z0-9]+", "_", (name or path).lower()).strip("_")
@@ -791,6 +813,124 @@ SAMPLE_FAMILY_META: Dict[str, Dict[str, Any]] = {
         "citation": "PhaseT3M; Zenodo 10.5281/zenodo.17336678",
         "source": "Zenodo 10.5281/zenodo.17336678",
     },
+    "metallic_glass": {
+        "title": "Metallic glass nanoparticle",
+        "blurb": (
+            "Refined, aligned ADF-STEM projections of a metallic-glass nanoparticle "
+            "(55 frames). No voxel ground truth."
+        ),
+        "preview": "assets/samples/metallic_glass.png?v=20261205b",
+        "preview_caption": "Near-0° projection",
+        "citation": "AET Metallic Glass Supplementary-Data-Codes (Measured_data)",
+        "source": "GitHub AET-MetallicGlass/Supplementary-Data-Codes",
+    },
+    "mea1": {
+        "title": "MEA-1 nanoparticle",
+        "blurb": (
+            "Aligned experimental projections of an MEA-1 medium-entropy alloy "
+            "nanoparticle. No voxel ground truth."
+        ),
+        "preview": "assets/samples/mea1.png?v=20261205b",
+        "preview_caption": "Near-0° projection",
+        "citation": "AET-MEA-HEA Supplementary-Data-Codes (Measured_data MEA1)",
+        "source": "GitHub AET-MEA-HEA/Supplementary-Data-Codes",
+    },
+    "hea1": {
+        "title": "HEA-1 nanoparticle",
+        "blurb": (
+            "Aligned experimental projections of an HEA-1 high-entropy alloy "
+            "nanoparticle. No voxel ground truth."
+        ),
+        "preview": "assets/samples/hea1.png?v=20261205b",
+        "preview_caption": "Near-0° projection",
+        "citation": "AET-MEA-HEA Supplementary-Data-Codes (Measured_data HEA1)",
+        "source": "GitHub AET-MEA-HEA/Supplementary-Data-Codes",
+    },
+    "tomophantom_foam_ellipsoid": {
+        "title": "TomoPhantom ellipsoid foam",
+        "blurb": (
+            "One 256³ non-overlapping ellipsoid foam with known ground truth "
+            "(TomoPhantom foam3D, seed 3601, 299 objects). "
+            "The same volume is forward-projected under limited tilt ranges "
+            "(missing wedge) and, at ±70°, coarser angular steps (sparse view). "
+            "Those series are conditions of this sample, not different samples."
+        ),
+        "preview": "assets/samples/tomophantom_foam_ellipsoid.png?v=20261205d",
+        "preview_caption": "GT mid-plane",
+        "citation": "Kazantsev et al., SoftwareX 8, 1–8 (2018), doi:10.1016/j.softx.2018.05.003",
+        "source": "TomoPhantom foam3D, local generation",
+    },
+    "tomophantom_foam_paraboloid": {
+        "title": "TomoPhantom paraboloid foam",
+        "blurb": (
+            "One 256³ non-overlapping paraboloid foam with known ground truth "
+            "(TomoPhantom foam3D, seed 3701, 299 objects). "
+            "The same volume is forward-projected under limited tilt ranges "
+            "(missing wedge) and, at ±70°, coarser angular steps (sparse view). "
+            "Those series are conditions of this sample, not different samples."
+        ),
+        "preview": "assets/samples/tomophantom_foam_paraboloid.png?v=20261205d",
+        "preview_caption": "GT mid-plane",
+        "citation": "Kazantsev et al., SoftwareX 8, 1–8 (2018), doi:10.1016/j.softx.2018.05.003",
+        "source": "TomoPhantom foam3D, local generation",
+    },
+    "tomophantom_foam_gaussian": {
+        "title": "TomoPhantom gaussian foam",
+        "blurb": (
+            "One 256³ non-overlapping gaussian foam with known ground truth "
+            "(TomoPhantom foam3D, seed 3801, 299 objects). "
+            "The same volume is forward-projected under limited tilt ranges "
+            "(missing wedge) and, at ±70°, coarser angular steps (sparse view). "
+            "Those series are conditions of this sample, not different samples."
+        ),
+        "preview": "assets/samples/tomophantom_foam_gaussian.png?v=20261205d",
+        "preview_caption": "GT mid-plane",
+        "citation": "Kazantsev et al., SoftwareX 8, 1–8 (2018), doi:10.1016/j.softx.2018.05.003",
+        "source": "TomoPhantom foam3D, local generation",
+    },
+    "tomophantom_sphere": {
+        "title": "TomoPhantom sphere",
+        "blurb": (
+            "One 256³ solid sphere with known ground truth "
+            "(a single ellipsoid of radius 0.5). "
+            "The same volume is forward-projected under limited tilt ranges "
+            "(missing wedge) and, at ±70°, coarser angular steps (sparse view). "
+            "Those series are conditions of this sample, not different samples."
+        ),
+        "preview": "assets/samples/tomophantom_sphere.png?v=20261205d",
+        "preview_caption": "GT mid-plane",
+        "citation": "Kazantsev et al., SoftwareX 8, 1–8 (2018), doi:10.1016/j.softx.2018.05.003",
+        "source": "TomoPhantom analytical object, local generation",
+    },
+    "tomophantom_coreshell": {
+        "title": "TomoPhantom core-shell",
+        "blurb": (
+            "One 256³ core-shell sphere with known ground truth. "
+            "Shell radius 0.6 (intensity 0.5); core radius 0.3 adds another 0.5, "
+            "so the core is 1.0. "
+            "The same volume is forward-projected under limited tilt ranges "
+            "(missing wedge) and, at ±70°, coarser angular steps (sparse view). "
+            "Those series are conditions of this sample, not different samples."
+        ),
+        "preview": "assets/samples/tomophantom_coreshell.png?v=20261205d",
+        "preview_caption": "GT mid-plane",
+        "citation": "Kazantsev et al., SoftwareX 8, 1–8 (2018), doi:10.1016/j.softx.2018.05.003",
+        "source": "TomoPhantom analytical objects, local generation",
+    },
+    "tomophantom_rod": {
+        "title": "TomoPhantom rod",
+        "blurb": (
+            "One 256³ elliptical cylinder along z with known ground truth "
+            "(radius 0.15, half-length 0.75). "
+            "The same volume is forward-projected under limited tilt ranges "
+            "(missing wedge) and, at ±70°, coarser angular steps (sparse view). "
+            "Those series are conditions of this sample, not different samples."
+        ),
+        "preview": "assets/samples/tomophantom_rod.png?v=20261205d",
+        "preview_caption": "GT side view",
+        "citation": "Kazantsev et al., SoftwareX 8, 1–8 (2018), doi:10.1016/j.softx.2018.05.003",
+        "source": "TomoPhantom analytical object, local generation",
+    },
 }
 
 
@@ -816,6 +956,17 @@ def build_sample_families(
         gt = None
         if fam_id == "aligned_model":
             gt = (profiles.get("SM_70") or {}).get("gt_stats")
+        elif fam_id.startswith("tomophantom_"):
+            shape = next(
+                (
+                    m.get("ground_truth_shape")
+                    for m in members
+                    if m.get("ground_truth_shape")
+                ),
+                None,
+            )
+            if shape:
+                gt = {"shape": [int(v) for v in shape]}
         title = meta.get("title") or members[0].get("id") or fam_id
         families.append(
             {
@@ -859,6 +1010,9 @@ def load_dataset_cards(root: Path) -> List[Dict[str, Any]]:
         folder = str(meta_path.parent)
         if "test_dataset" in str(name).lower() or "test_dataset" in folder.lower():
             continue
+        # Volume-only phantoms are inputs to the tilt-series datasets, not cards.
+        if meta.get("projections_generated") is False:
+            continue
         tilt = meta.get("tilt_range")
         tilt_min = tilt_max = None
         if isinstance(tilt, list) and len(tilt) >= 2:
@@ -885,6 +1039,8 @@ def load_dataset_cards(root: Path) -> List[Dict[str, Any]]:
                 "has_ground_truth": bool(meta.get("has_ground_truth")),
                 "citation": meta.get("citation"),
                 "source": meta.get("source"),
+                "condition_label": meta.get("condition_label"),
+                "ground_truth_shape": meta.get("ground_truth_shape"),
                 "sample_family": sample_family_id(str(name), rel),
             }
         )

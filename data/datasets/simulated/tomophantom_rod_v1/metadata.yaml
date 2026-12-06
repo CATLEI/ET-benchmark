@@ -1,0 +1,33 @@
+dataset_id: tomophantom_rod_v1
+name: "TomoPhantom rod"
+version: '1.0'
+type: simulated
+has_ground_truth: true
+projections_generated: false
+created_date: '2026-12-05'
+source: TomoPhantom (Kazantsev et al., SoftwareX 2018)
+citation: 'Kazantsev et al., SoftwareX 8, 1–8 (2018), doi:10.1016/j.softx.2018.05.003'
+generator: scripts/generate_tomophantom_volumes.py
+voxel_formula: Core/TomoP3DModel_core.c (phi = 0, intensities add)
+axis_order: [z, y, x]
+coordinate_range: '[-1, 1) with x_i = -1 + i * 2/N'
+grid: [256, 256, 256]
+n_objects: 1
+n_objects_radius_gt_0.001: 1
+seed: null
+vmin: 0
+vmax: 1
+fraction_above_1e-4: 0.013126314
+notes: >
+  One elliptical cylinder along z. Cross-section radii a = b = 0.15; half-length c = 0.75 (|z - z0| < c). phi = 0. Tilt series were not generated.
+data_files:
+  ground_truth:
+    available: true
+    path: data/datasets/simulated/tomophantom_rod_v1/ground_truth/volume.npy
+    format: npy
+    dtype: float32
+    shape: [256, 256, 256]
+    size_mb: 64.000
+    sha256: d99af7736c570f020458e49fd2175f1abf3b52802beb973e26d834a1ea4fcca0
+  tilt_series:
+    available: false

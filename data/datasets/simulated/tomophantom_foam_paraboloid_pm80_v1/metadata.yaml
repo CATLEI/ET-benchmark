@@ -1,0 +1,40 @@
+dataset_id: tomophantom_foam_paraboloid_pm80_v1
+name: TomoPhantom paraboloid foam ±80°
+condition_label: ±80°
+version: '1.0'
+type: simulated
+has_ground_truth: true
+projections_generated: true
+created_date: '2026-12-05'
+source: TomoPhantom (Kazantsev et al., SoftwareX 2018), local generation
+citation: Kazantsev et al., SoftwareX 8, 1–8 (2018), doi:10.1016/j.softx.2018.05.003
+source_volume: data/datasets/simulated/tomophantom_foam_paraboloid_v1/ground_truth/volume.npy
+projection_geometry: parallel beam, tilt about y, 1 degree step, linear-interpolation
+  adjoint of et_dflow WBP
+axis_order_projections:
+- angle
+- y
+- x
+axis_order_volume:
+- y
+- z
+- x
+tilt_range:
+- -80.0
+- 80.0
+missing_wedge_angle: 80.0
+missing_wedge_deg: 20.0
+angular_step_deg: 1.0
+num_projections: 161
+projection_shape:
+- 161
+- 256
+- 256
+ground_truth_shape:
+- 256
+- 256
+- 256
+paths:
+  tilt_series: raw/tilt_series.hspy
+  tilt_angles: raw/tilt_angles.txt
+  ground_truth: ground_truth/volume.hspy

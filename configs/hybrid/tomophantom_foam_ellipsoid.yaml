@@ -1,0 +1,454 @@
+# TomoPhantom ellipsoid foam — hybrid benchmark, SM condition set
+# --------------------------------------------------------------------------
+# Same layout as configs/hybrid/aligned_model_sm70.yaml.
+# Conditions: ±80/70/60/50/40° at 1° (axis W) and ±70° at 2°/4° (axis S).
+# Angles at runtime come from each tilt series' HyperSpy TEM.tilt_series.
+# Algorithm tilt_range [-80, 80] is only the fallback.
+# Grid is 256³. SM70 output_to_gt flips are not copied.
+# DART / TVR-DART disabled: ground truth is continuous, not a few grey levels.
+#
+# Usage:
+#   et-dflow benchmark configs/hybrid/tomophantom_foam_ellipsoid.yaml --output-dir ./results
+
+datasets:
+  tomophantom_foam_ellipsoid_pm80:
+    enabled: true
+    path: ./data/datasets/simulated/tomophantom_foam_ellipsoid_pm80_v1/raw/tilt_series.hspy
+    format: hyperspy
+    ground_truth_path: ./data/datasets/simulated/tomophantom_foam_ellipsoid_pm80_v1/ground_truth/volume.hspy
+    metadata:
+      variant: tomophantom_foam_ellipsoid_pm80
+      dataset_id: tomophantom_foam_ellipsoid_pm80_v1
+      type: simulated
+      has_ground_truth: true
+      protocol_axis: W
+      tilt_range:
+      - -80
+      - 80
+      missing_wedge_angle: 80
+      missing_wedge_deg: 20
+      angular_step_deg: 1
+      num_projections: 161
+      projection_shape:
+      - 161
+      - 256
+      - 256
+      gt_shape:
+      - 256
+      - 256
+      - 256
+      source: TomoPhantom (Kazantsev et al., SoftwareX 2018)
+  tomophantom_foam_ellipsoid_pm70:
+    enabled: true
+    path: ./data/datasets/simulated/tomophantom_foam_ellipsoid_pm70_v1/raw/tilt_series.hspy
+    format: hyperspy
+    ground_truth_path: ./data/datasets/simulated/tomophantom_foam_ellipsoid_pm70_v1/ground_truth/volume.hspy
+    metadata:
+      variant: tomophantom_foam_ellipsoid_pm70
+      dataset_id: tomophantom_foam_ellipsoid_pm70_v1
+      type: simulated
+      has_ground_truth: true
+      protocol_axis: W
+      tilt_range:
+      - -70
+      - 70
+      missing_wedge_angle: 70
+      missing_wedge_deg: 40
+      angular_step_deg: 1
+      num_projections: 141
+      projection_shape:
+      - 141
+      - 256
+      - 256
+      gt_shape:
+      - 256
+      - 256
+      - 256
+      source: TomoPhantom (Kazantsev et al., SoftwareX 2018)
+  tomophantom_foam_ellipsoid_pm60:
+    enabled: true
+    path: ./data/datasets/simulated/tomophantom_foam_ellipsoid_pm60_v1/raw/tilt_series.hspy
+    format: hyperspy
+    ground_truth_path: ./data/datasets/simulated/tomophantom_foam_ellipsoid_pm60_v1/ground_truth/volume.hspy
+    metadata:
+      variant: tomophantom_foam_ellipsoid_pm60
+      dataset_id: tomophantom_foam_ellipsoid_pm60_v1
+      type: simulated
+      has_ground_truth: true
+      protocol_axis: W
+      tilt_range:
+      - -60
+      - 60
+      missing_wedge_angle: 60
+      missing_wedge_deg: 60
+      angular_step_deg: 1
+      num_projections: 121
+      projection_shape:
+      - 121
+      - 256
+      - 256
+      gt_shape:
+      - 256
+      - 256
+      - 256
+      source: TomoPhantom (Kazantsev et al., SoftwareX 2018)
+  tomophantom_foam_ellipsoid_pm50:
+    enabled: true
+    path: ./data/datasets/simulated/tomophantom_foam_ellipsoid_pm50_v1/raw/tilt_series.hspy
+    format: hyperspy
+    ground_truth_path: ./data/datasets/simulated/tomophantom_foam_ellipsoid_pm50_v1/ground_truth/volume.hspy
+    metadata:
+      variant: tomophantom_foam_ellipsoid_pm50
+      dataset_id: tomophantom_foam_ellipsoid_pm50_v1
+      type: simulated
+      has_ground_truth: true
+      protocol_axis: W
+      tilt_range:
+      - -50
+      - 50
+      missing_wedge_angle: 50
+      missing_wedge_deg: 80
+      angular_step_deg: 1
+      num_projections: 101
+      projection_shape:
+      - 101
+      - 256
+      - 256
+      gt_shape:
+      - 256
+      - 256
+      - 256
+      source: TomoPhantom (Kazantsev et al., SoftwareX 2018)
+  tomophantom_foam_ellipsoid_pm40:
+    enabled: true
+    path: ./data/datasets/simulated/tomophantom_foam_ellipsoid_pm40_v1/raw/tilt_series.hspy
+    format: hyperspy
+    ground_truth_path: ./data/datasets/simulated/tomophantom_foam_ellipsoid_pm40_v1/ground_truth/volume.hspy
+    metadata:
+      variant: tomophantom_foam_ellipsoid_pm40
+      dataset_id: tomophantom_foam_ellipsoid_pm40_v1
+      type: simulated
+      has_ground_truth: true
+      protocol_axis: W
+      tilt_range:
+      - -40
+      - 40
+      missing_wedge_angle: 40
+      missing_wedge_deg: 100
+      angular_step_deg: 1
+      num_projections: 81
+      projection_shape:
+      - 81
+      - 256
+      - 256
+      gt_shape:
+      - 256
+      - 256
+      - 256
+      source: TomoPhantom (Kazantsev et al., SoftwareX 2018)
+  tomophantom_foam_ellipsoid_pm70_step2:
+    enabled: true
+    path: ./data/datasets/simulated/tomophantom_foam_ellipsoid_pm70_step2_v1/raw/tilt_series.hspy
+    format: hyperspy
+    ground_truth_path: ./data/datasets/simulated/tomophantom_foam_ellipsoid_pm70_step2_v1/ground_truth/volume.hspy
+    metadata:
+      variant: tomophantom_foam_ellipsoid_pm70_step2
+      dataset_id: tomophantom_foam_ellipsoid_pm70_step2_v1
+      type: simulated
+      has_ground_truth: true
+      protocol_axis: S
+      tilt_range:
+      - -70
+      - 70
+      missing_wedge_angle: 70
+      missing_wedge_deg: 40
+      angular_step_deg: 2
+      num_projections: 71
+      projection_shape:
+      - 71
+      - 256
+      - 256
+      gt_shape:
+      - 256
+      - 256
+      - 256
+      source: TomoPhantom (Kazantsev et al., SoftwareX 2018)
+  tomophantom_foam_ellipsoid_pm70_step4:
+    enabled: true
+    path: ./data/datasets/simulated/tomophantom_foam_ellipsoid_pm70_step4_v1/raw/tilt_series.hspy
+    format: hyperspy
+    ground_truth_path: ./data/datasets/simulated/tomophantom_foam_ellipsoid_pm70_step4_v1/ground_truth/volume.hspy
+    metadata:
+      variant: tomophantom_foam_ellipsoid_pm70_step4
+      dataset_id: tomophantom_foam_ellipsoid_pm70_step4_v1
+      type: simulated
+      has_ground_truth: true
+      protocol_axis: S
+      tilt_range:
+      - -70
+      - 70
+      missing_wedge_angle: 70
+      missing_wedge_deg: 40
+      angular_step_deg: 4
+      num_projections: 36
+      projection_shape:
+      - 36
+      - 256
+      - 256
+      gt_shape:
+      - 256
+      - 256
+      - 256
+      source: TomoPhantom (Kazantsev et al., SoftwareX 2018)
+algorithms:
+  wbp:
+    enabled: true
+    docker_image: registry.dp.tech/dptech/dp/native/prod-23359/wbp:20261019v1
+    parameters:
+      filter_type: ramp
+      filter_cutoff: 1.0
+      Nrecon: 256
+      tilt_range: &id001
+      - -80
+      - 80
+    resources:
+      cpu: 4
+      memory: 16Gi
+      gpu: false
+      scass_type: c8_m32_cpu
+  astra_fbp:
+    enabled: true
+    docker_image: registry.dp.tech/dptech/dp/native/prod-23359/astra:20261017
+    parameters:
+      use_native: true
+      allow_placeholder: false
+      astra_algorithm: FBP_CUDA
+      filter_type: ram-lak
+      tilt_range: *id001
+    resources:
+      cpu: 8
+      memory: 32Gi
+      gpu: 1
+      scass_type: c16_m62_1 * NVIDIA T4
+  astra_sirt:
+    enabled: true
+    docker_image: registry.dp.tech/dptech/dp/native/prod-23359/astra:20261017
+    parameters:
+      use_native: true
+      allow_placeholder: false
+      astra_algorithm: SIRT3D_CUDA
+      astra_algorithm_fallbacks: []
+      astra_niter: 50
+      astra_vol_shape: &id002
+      - 256
+      - 256
+      - 256
+      tilt_range: *id001
+    resources:
+      cpu: 8
+      memory: 32Gi
+      gpu: 1
+      scass_type: c16_m62_1 * NVIDIA T4
+  tigre_sirt:
+    enabled: true
+    docker_image: registry.dp.tech/dptech/dp/native/prod-23359/tigre:20261027
+    parameters:
+      use_native: true
+      allow_placeholder: false
+      tigre_algorithm: sirt
+      tigre_niter: 50
+      nVoxel: *id002
+      tilt_range: *id001
+    resources:
+      cpu: 8
+      memory: 32Gi
+      gpu: 1
+      scass_type: c16_m62_1 * NVIDIA T4
+  tvm:
+    enabled: true
+    docker_image: registry.dp.tech/dptech/dp/native/prod-23359/tvm:20261107
+    parameters:
+      use_native: true
+      allow_placeholder: false
+      tvm_niter: 50
+      tvm_tviter: 10
+      tvm_alpha: 0.001
+      nVoxel: *id002
+      tilt_range: *id001
+    resources:
+      cpu: 8
+      memory: 32Gi
+      gpu: 1
+      scass_type: c16_m62_1 * NVIDIA T4
+  dart:
+    enabled: false
+    docker_image: registry.dp.tech/dptech/dp/native/prod-23359/discrete:20261107
+    parameters:
+      use_native: true
+      allow_placeholder: false
+      discrete_method: dart
+      dart_gray_levels:
+      - 0.0
+      - 1.0
+      dart_algebraic: SIRT_CUDA
+      dart_init_iters: 80
+      dart_outer_iters: 30
+      dart_inner_iters: 5
+      dart_connectivity: 8
+      dart_random: 0.1
+      dart_seed: 0
+      dart_smooth_sigma: 0.5
+      tilt_range: *id001
+    resources:
+      cpu: 8
+      memory: 32Gi
+      gpu: 1
+      scass_type: c16_m62_1 * NVIDIA T4
+  tvr_dart:
+    enabled: false
+    docker_image: registry.dp.tech/dptech/dp/native/prod-23359/discrete:20261107
+    parameters:
+      use_native: true
+      allow_placeholder: false
+      discrete_method: tvr_dart
+      tvr_n_gray: 2
+      tvr_lambda: 5
+      tvr_huber_epsilon: 0.0001
+      tvr_init_sirt_iters: 80
+      tvr_estimate_iters: 30
+      tvr_niter: 80
+      tvr_sharpness: 2
+      tilt_range: *id001
+    resources:
+      cpu: 8
+      memory: 32Gi
+      gpu: 1
+      scass_type: c16_m62_1 * NVIDIA T4
+  genfire:
+    enabled: true
+    docker_image: registry.dp.tech/dptech/dp/native/prod-23359/genfire:20261111
+    parameters:
+      use_native: true
+      allow_placeholder: false
+      genfire_num_iterations: 100
+      genfire_oversampling_ratio: 2
+      genfire_gridding_method: FFT
+      tilt_range: *id001
+    resources:
+      cpu: 16
+      memory: 32Gi
+      gpu: false
+      scass_type: c16_m32_cpu
+  deepdewedge:
+    enabled: true
+    docker_image: registry.dp.tech/dptech/dp/native/prod-23359/deepdewedge:20261124
+    parameters:
+      use_native: true
+      allow_placeholder: false
+      ddw_pipeline: true
+      ddw_num_epochs: 1000
+      tilt_range: *id001
+    resources:
+      cpu: 8
+      memory: 64Gi
+      gpu: 1
+      scass_type: 1 * NVIDIA L20_48g
+  isonet:
+    enabled: true
+    docker_image: registry.dp.tech/dptech/dp/native/prod-23359/isonet:20261111
+    parameters:
+      use_native: true
+      allow_placeholder: false
+      isonet_pipeline: true
+      isonet_pixel_size: 10.0
+      isonet_iterations: 5
+      isonet_number_subtomos: 100
+      tilt_range: *id001
+    resources:
+      cpu: 8
+      memory: 64Gi
+      gpu: 1
+      scass_type: 1 * NVIDIA L20_48g
+  wucon:
+    enabled: true
+    docker_image: registry.dp.tech/dptech/dp/native/prod-23359/wucon:20261124
+    parameters:
+      use_native: true
+      allow_placeholder: false
+      wucon_pipeline: true
+      wucon_recon_subset: false
+      wucon_n_epochs_mid: 50
+      wucon_n_epochs_all: 20
+      wucon_case_id: 90
+      tilt_range: *id001
+    resources:
+      cpu: 8
+      memory: 64Gi
+      gpu: 1
+      scass_type: 1 * NVIDIA L20_48g
+evaluation:
+  metrics:
+  - psnr
+  - ssim
+  - mse
+  - r2
+  - elongation
+  - fsc_resolution_px
+  - edge_rise_px
+  - dice
+  - hausdorff95_px
+  - porosity_abs_error
+  - psd_wasserstein_px
+  - ssa_rel_error
+  - void_cc_fraction_abs_error
+  - percolation_mismatch
+  align_reconstruction: false
+  align_target_shape:
+  - 256
+  - 256
+  - 256
+workflow:
+  name: tomophantom-foam-ellipsoid-protocol
+  type: baseline_benchmark
+  output_dir: ./results
+  execution_mode: hybrid
+  parallelism: 11
+  continue_on_algorithm_failure: true
+runtime_profiles:
+  cpu_sirt_default:
+    backend: cpu_sirt
+    threads: 16
+    iterations: 30
+    dtype: float32
+dataset_profiles:
+  S:
+    runtime_profile: cpu_sirt_default
+  M:
+    runtime_profile: cpu_sirt_default
+  L:
+    runtime_profile: cpu_sirt_default
+policy:
+  default_runtime_profile: cpu_sirt_default
+  execution_policy:
+    max_retries: 0
+    oom_fallback_backend: cpu_sirt
+    oom_fallback_overrides:
+      use_native: false
+dflow:
+  mode: remote
+  host: https://workflows.deepmodeling.com
+  k8s_api_server: https://workflows.deepmodeling.com
+  namespace: argo
+  token: ''
+  s3_repo_key: oss-bohrium
+  s3_repo_type: oss
+  s3_repo:
+    oss: {}
+  s3_storage_client: dflow.plugins.bohrium.TiefblueClient
+  bohrium_username: ''
+  bohrium_password: ''
+  bohrium_project_id: '3407188'
+  s3_access_key: ''
+  bohrium_job_group: true
+  force_scass_for_all_algorithms: true
+  default_scass_type: c16_m32_cpu

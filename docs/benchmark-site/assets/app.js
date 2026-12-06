@@ -1089,22 +1089,87 @@
           </div>
         </div>`;
     }
+    if (String(family.id || "").startsWith("tomophantom_")) {
+      const wedgeSeen = new Set();
+      const wedgeRows = [];
+      conds
+        .filter(
+          (d) => Number(d.angular_step_deg) === 1 || d.angular_step_deg == null
+        )
+        .forEach((d) => {
+          const tilt = Math.abs(Number(d.tilt_max));
+          const id = d.condition_label || `±${tilt}°`;
+          if (wedgeSeen.has(id)) return;
+          wedgeSeen.add(id);
+          wedgeRows.push(d);
+        });
+      const sparseSeen = new Set();
+      const sparseRows = [];
+      conds
+        .filter(
+          (d) =>
+            Math.abs(Number(d.tilt_max)) === 70 && d.angular_step_deg != null
+        )
+        .forEach((d) => {
+          const key = String(d.angular_step_deg);
+          if (sparseSeen.has(key)) return;
+          sparseSeen.add(key);
+          sparseRows.push(d);
+        });
+      const wedgeChips = wedgeRows
+        .map((d) => {
+          const tilt = Math.abs(Number(d.tilt_max));
+          const label = d.condition_label || `±${tilt}°`;
+          const wedge =
+            d.missing_wedge_deg != null
+              ? Number(d.missing_wedge_deg).toFixed(0)
+              : String(180 - 2 * tilt);
+          return `<span class="condition-chip" title="${d.num_projections || "—"} projections"><strong>${label}</strong> · wedge ${wedge}°</span>`;
+        })
+        .join("");
+      const sparseChips = sparseRows
+        .map((d) => {
+          const step = d.angular_step_deg;
+          return `<span class="condition-chip" title="${d.num_projections || "—"} projections"><strong>${step}°</strong> step · ${d.num_projections != null ? d.num_projections + " proj." : "—"}</span>`;
+        })
+        .join("");
+      return `
+        <div class="condition-block">
+          <h4>Missing-wedge conditions · 1° step</h4>
+          <div class="condition-chips">${wedgeChips}</div>
+        </div>
+        <div class="condition-block">
+          <h4>Sparse-view conditions · ±70°</h4>
+          <div class="condition-chips">${sparseChips}</div>
+        </div>`;
+    }
     return `
       <div class="condition-block">
         <h4>Registered series</h4>
         <div class="condition-chips">
           ${conds
             .map((d) => {
+              const step =
+                d.angular_step_deg != null
+                  ? ` · ${
+                      d.condition_label
+                        ? Number(d.angular_step_deg).toFixed(0)
+                        : "~" + Number(d.angular_step_deg).toFixed(2)
+                    }° step`
+                  : "";
+              const n =
+                d.num_projections != null ? ` · ${d.num_projections} proj.` : "";
+              if (d.condition_label) {
+                const wedge =
+                  d.missing_wedge_deg != null
+                    ? ` · wedge ${Number(d.missing_wedge_deg).toFixed(0)}°`
+                    : "";
+                return `<span class="condition-chip"><strong>${d.condition_label}</strong>${wedge}${step}${n}</span>`;
+              }
               const tilt =
                 d.tilt_min != null && d.tilt_max != null
                   ? `${d.tilt_min}°…${d.tilt_max}°`
                   : "tilt —";
-              const step =
-                d.angular_step_deg != null
-                  ? ` · ~${Number(d.angular_step_deg).toFixed(2)}° step`
-                  : "";
-              const n =
-                d.num_projections != null ? ` · ${d.num_projections} proj.` : "";
               return `<span class="condition-chip"><strong>${d.dataset || d.id}</strong> ${tilt}${step}${n}</span>`;
             })
             .join("")}

@@ -1,0 +1,33 @@
+dataset_id: tomophantom_foam_paraboloid_v1
+name: "TomoPhantom foam (paraboloid)"
+version: '1.0'
+type: simulated
+has_ground_truth: true
+projections_generated: false
+created_date: '2026-12-05'
+source: TomoPhantom (Kazantsev et al., SoftwareX 2018)
+citation: 'Kazantsev et al., SoftwareX 8, 1–8 (2018), doi:10.1016/j.softx.2018.05.003'
+generator: scripts/generate_tomophantom_volumes.py
+voxel_formula: Core/TomoP3DModel_core.c (phi = 0, intensities add)
+axis_order: [z, y, x]
+coordinate_range: '[-1, 1) with x_i = -1 + i * 2/N'
+grid: [256, 256, 256]
+n_objects: 300
+n_objects_radius_gt_0.001: 299
+seed: 3701
+vmin: 0
+vmax: 0.99342668
+fraction_above_1e-4: 0.065511525
+notes: >
+  foam3D placement from RandPhantGen.py: 256^3, 300 objects, centres [-0.9, 0.9], C0 [0.01, 1], radius [0.01, 0.25], non-overlapping, 2000 attempts. No porosity target. Object 0 is the upstream speck (radius 1e-4, z0 left at 0). Tilt series were not generated.
+data_files:
+  ground_truth:
+    available: true
+    path: data/datasets/simulated/tomophantom_foam_paraboloid_v1/ground_truth/volume.npy
+    format: npy
+    dtype: float32
+    shape: [256, 256, 256]
+    size_mb: 64.000
+    sha256: 5cf0d7dd4433f5d0c01ce240509d4f2bf222afc3da86c99370a70035f8e39683
+  tilt_series:
+    available: false

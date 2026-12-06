@@ -207,3 +207,36 @@ phaset3m_co3o4_v1:
   metadata_path: "./data/datasets/experimental/public/phaset3m_co3o4_v1/metadata.yaml"
   description: "PhaseT3M Co3O4 denoised mid-defocus tilt series (131×600², ±65°, no GT)"
 
+metallic_glass_v1:
+  name: "Metallic glass nanoparticle"
+  type: "experimental"
+  version: "1.0"
+  has_ground_truth: false
+  path: "./data/datasets/experimental/public/metallic_glass_v1"
+  tilt_series: "raw/tilt_series.hspy"
+  format: "hyperspy"
+  metadata_path: "./data/datasets/experimental/public/metallic_glass_v1/metadata.yaml"
+  description: "Metallic glass aligned AET (55×300², GitHub Measured_data, no GT)"
+
+mea1_v1:
+  name: "MEA-1 medium-entropy alloy"
+  type: "experimental"
+  version: "1.0"
+  has_ground_truth: false
+  path: "./data/datasets/experimental/public/mea1_v1"
+  tilt_series: "raw/tilt_series.hspy"
+  format: "hyperspy"
+  metadata_path: "./data/datasets/experimental/public/mea1_v1/metadata.yaml"
+  description: "MEA-1 aligned AET projections (GitHub AET-MEA-HEA, no GT)"
+
+hea1_v1:
+  name: "HEA-1 high-entropy alloy"
+  type: "experimental"
+  version: "1.0"
+  has_ground_truth: false
+  path: "./data/datasets/experimental/public/hea1_v1"
+  tilt_series: "raw/tilt_series.hspy"
+  format: "hyperspy"
+  metadata_path: "./data/datasets/experimental/public/hea1_v1/metadata.yaml"
+  description: "HEA-1 aligned AET projections (GitHub AET-MEA-HEA, no GT)"
+

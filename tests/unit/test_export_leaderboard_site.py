@@ -172,6 +172,9 @@ def test_public_experimental_sample_family_ids():
         ("PtNi nanocatalyst (Measured)", "data/datasets/experimental/public/ptni_measured_v1"): "ptni_measured",
         ("MPEA-2 nanoparticle", "data/datasets/experimental/public/mpea2_v1"): "mpea2",
         ("Co3O4 nanoparticle", "data/datasets/experimental/public/phaset3m_co3o4_v1"): "phaset3m_co3o4",
+        ("Metallic glass nanoparticle", "data/datasets/experimental/public/metallic_glass_v1"): "metallic_glass",
+        ("MEA-1 medium-entropy alloy nanoparticle", "data/datasets/experimental/public/mea1_v1"): "mea1",
+        ("HEA-1 high-entropy alloy nanoparticle", "data/datasets/experimental/public/hea1_v1"): "hea1",
     }
     for (name, path), fam in cases.items():
         assert export_mod.sample_family_id(name, path) == fam
@@ -240,10 +243,47 @@ def test_build_dataset_profiles_from_metadata(tmp_path: Path):
         ),
         encoding="utf-8",
     )
+    other = tmp_path / "simulated" / "tomophantom_sphere_pm80_v1"
+    other.mkdir()
+    (other / "metadata.yaml").write_text(
+        "\n".join(
+            [
+                "name: TomoPhantom sphere ±80°",
+                "dataset_id: tomophantom_sphere_pm80_v1",
+                "type: simulated",
+                "has_ground_truth: true",
+                "projections_generated: true",
+                "tilt_range: [-80, 80]",
+                "missing_wedge_deg: 20",
+                "angular_step_deg: 1",
+                "num_projections: 161",
+                "",
+            ]
+        ),
+        encoding="utf-8",
+    )
+    bare = tmp_path / "simulated" / "tomophantom_sphere_v1"
+    bare.mkdir()
+    (bare / "metadata.yaml").write_text(
+        "name: TomoPhantom sphere\nprojections_generated: false\n",
+        encoding="utf-8",
+    )
     profiles = export_mod.build_dataset_profiles(
         tmp_path / "simulated", analysis_json=analysis
     )
+    cards = export_mod.load_dataset_cards(tmp_path)
+    card_ids = {c.get("dataset_id") for c in cards}
+    assert "tomophantom_sphere_pm80_v1" in card_ids
+    assert all(c.get("id") != "TomoPhantom sphere" for c in cards)
+    assert export_mod.sample_family_id(
+        "TomoPhantom sphere ±80°",
+        "data/datasets/simulated/tomophantom_sphere_pm80_v1",
+    ) == export_mod.sample_family_id(
+        "TomoPhantom sphere ±50°",
+        "data/datasets/simulated/tomophantom_sphere_pm50_v1",
+    )
     assert "SM_70" in profiles
+    assert "SM_80" not in profiles
     card = profiles["SM_70"]
     assert card["tilt_min"] == -70.0
     assert card["missing_wedge_deg"] == 40.0

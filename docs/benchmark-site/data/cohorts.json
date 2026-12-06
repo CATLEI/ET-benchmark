@@ -526,6 +526,12 @@
           "has_ground_truth": true,
           "citation": null,
           "source": null,
+          "condition_label": null,
+          "ground_truth_shape": [
+            512,
+            512,
+            512
+          ],
           "sample_family": "aligned_model",
           "dataset": "SM_80"
         },
@@ -542,6 +548,8 @@
           "has_ground_truth": true,
           "citation": null,
           "source": null,
+          "condition_label": null,
+          "ground_truth_shape": null,
           "sample_family": "aligned_model",
           "dataset": "SM_70"
         },
@@ -558,6 +566,12 @@
           "has_ground_truth": true,
           "citation": null,
           "source": null,
+          "condition_label": null,
+          "ground_truth_shape": [
+            512,
+            512,
+            512
+          ],
           "sample_family": "aligned_model",
           "dataset": "SM_70"
         },
@@ -574,6 +588,12 @@
           "has_ground_truth": true,
           "citation": null,
           "source": null,
+          "condition_label": null,
+          "ground_truth_shape": [
+            512,
+            512,
+            512
+          ],
           "sample_family": "aligned_model",
           "dataset": "SM_70"
         },
@@ -590,6 +610,12 @@
           "has_ground_truth": true,
           "citation": null,
           "source": null,
+          "condition_label": null,
+          "ground_truth_shape": [
+            512,
+            512,
+            512
+          ],
           "sample_family": "aligned_model",
           "dataset": "SM_60"
         },
@@ -606,6 +632,12 @@
           "has_ground_truth": true,
           "citation": null,
           "source": null,
+          "condition_label": null,
+          "ground_truth_shape": [
+            512,
+            512,
+            512
+          ],
           "sample_family": "aligned_model",
           "dataset": "SM_50"
         },
@@ -622,6 +654,8 @@
           "has_ground_truth": true,
           "citation": null,
           "source": null,
+          "condition_label": null,
+          "ground_truth_shape": null,
           "sample_family": "aligned_model",
           "dataset": "SM_40"
         },
@@ -638,6 +672,8 @@
           "has_ground_truth": true,
           "citation": null,
           "source": null,
+          "condition_label": null,
+          "ground_truth_shape": null,
           "sample_family": "aligned_model",
           "dataset": "SM_40"
         }
@@ -669,8 +705,1060 @@
           "has_ground_truth": true,
           "citation": "Pham et al., Sci Rep 13, 5624 (2023); Zenodo 10.5281/zenodo.7819857",
           "source": "RESIRE Zenodo 10.5281/zenodo.7819857",
+          "condition_label": null,
+          "ground_truth_shape": null,
           "sample_family": "resire_vesicle",
           "dataset": "resire_vesicle_v1"
+        }
+      ]
+    },
+    {
+      "id": "tomophantom_coreshell",
+      "title": "TomoPhantom core-shell",
+      "type": "simulated",
+      "has_ground_truth": true,
+      "blurb": "One 256³ core-shell sphere with known ground truth. Shell radius 0.6 (intensity 0.5); core radius 0.3 adds another 0.5, so the core is 1.0. The same volume is forward-projected under limited tilt ranges (missing wedge) and, at ±70°, coarser angular steps (sparse view). Those series are conditions of this sample, not different samples.",
+      "preview": "assets/samples/tomophantom_coreshell.png?v=20261205d",
+      "preview_caption": "GT mid-plane",
+      "analysis_figure": null,
+      "citation": "Kazantsev et al., SoftwareX 8, 1–8 (2018), doi:10.1016/j.softx.2018.05.003",
+      "source": "TomoPhantom analytical objects, local generation",
+      "gt_stats": {
+        "shape": [
+          256,
+          256,
+          256
+        ]
+      },
+      "conditions": [
+        {
+          "id": "TomoPhantom core-shell ±80°",
+          "dataset_id": "tomophantom_coreshell_pm80_v1",
+          "path": "data/datasets/simulated/tomophantom_coreshell_pm80_v1",
+          "type": "simulated",
+          "tilt_min": -80.0,
+          "tilt_max": 80.0,
+          "missing_wedge_deg": 20.0,
+          "angular_step_deg": 1.0,
+          "num_projections": 161,
+          "has_ground_truth": true,
+          "citation": "Kazantsev et al., SoftwareX 8, 1–8 (2018), doi:10.1016/j.softx.2018.05.003",
+          "source": "TomoPhantom (Kazantsev et al., SoftwareX 2018), local generation",
+          "condition_label": "±80°",
+          "ground_truth_shape": [
+            256,
+            256,
+            256
+          ],
+          "sample_family": "tomophantom_coreshell",
+          "dataset": "tomophantom_coreshell_pm80_v1"
+        },
+        {
+          "id": "TomoPhantom core-shell ±70°",
+          "dataset_id": "tomophantom_coreshell_pm70_v1",
+          "path": "data/datasets/simulated/tomophantom_coreshell_pm70_v1",
+          "type": "simulated",
+          "tilt_min": -70.0,
+          "tilt_max": 70.0,
+          "missing_wedge_deg": 40.0,
+          "angular_step_deg": 1.0,
+          "num_projections": 141,
+          "has_ground_truth": true,
+          "citation": "Kazantsev et al., SoftwareX 8, 1–8 (2018), doi:10.1016/j.softx.2018.05.003",
+          "source": "TomoPhantom (Kazantsev et al., SoftwareX 2018), local generation",
+          "condition_label": "±70°",
+          "ground_truth_shape": [
+            256,
+            256,
+            256
+          ],
+          "sample_family": "tomophantom_coreshell",
+          "dataset": "tomophantom_coreshell_pm70_v1"
+        },
+        {
+          "id": "TomoPhantom core-shell ±70° · 2°",
+          "dataset_id": "tomophantom_coreshell_pm70_step2_v1",
+          "path": "data/datasets/simulated/tomophantom_coreshell_pm70_step2_v1",
+          "type": "simulated",
+          "tilt_min": -70.0,
+          "tilt_max": 70.0,
+          "missing_wedge_deg": 40.0,
+          "angular_step_deg": 2.0,
+          "num_projections": 71,
+          "has_ground_truth": true,
+          "citation": "Kazantsev et al., SoftwareX 8, 1–8 (2018), doi:10.1016/j.softx.2018.05.003",
+          "source": "TomoPhantom (Kazantsev et al., SoftwareX 2018), local generation",
+          "condition_label": "±70° · 2°",
+          "ground_truth_shape": [
+            256,
+            256,
+            256
+          ],
+          "sample_family": "tomophantom_coreshell",
+          "dataset": "tomophantom_coreshell_pm70_step2_v1"
+        },
+        {
+          "id": "TomoPhantom core-shell ±70° · 4°",
+          "dataset_id": "tomophantom_coreshell_pm70_step4_v1",
+          "path": "data/datasets/simulated/tomophantom_coreshell_pm70_step4_v1",
+          "type": "simulated",
+          "tilt_min": -70.0,
+          "tilt_max": 70.0,
+          "missing_wedge_deg": 40.0,
+          "angular_step_deg": 4.0,
+          "num_projections": 36,
+          "has_ground_truth": true,
+          "citation": "Kazantsev et al., SoftwareX 8, 1–8 (2018), doi:10.1016/j.softx.2018.05.003",
+          "source": "TomoPhantom (Kazantsev et al., SoftwareX 2018), local generation",
+          "condition_label": "±70° · 4°",
+          "ground_truth_shape": [
+            256,
+            256,
+            256
+          ],
+          "sample_family": "tomophantom_coreshell",
+          "dataset": "tomophantom_coreshell_pm70_step4_v1"
+        },
+        {
+          "id": "TomoPhantom core-shell ±60°",
+          "dataset_id": "tomophantom_coreshell_pm60_v1",
+          "path": "data/datasets/simulated/tomophantom_coreshell_pm60_v1",
+          "type": "simulated",
+          "tilt_min": -60.0,
+          "tilt_max": 60.0,
+          "missing_wedge_deg": 60.0,
+          "angular_step_deg": 1.0,
+          "num_projections": 121,
+          "has_ground_truth": true,
+          "citation": "Kazantsev et al., SoftwareX 8, 1–8 (2018), doi:10.1016/j.softx.2018.05.003",
+          "source": "TomoPhantom (Kazantsev et al., SoftwareX 2018), local generation",
+          "condition_label": "±60°",
+          "ground_truth_shape": [
+            256,
+            256,
+            256
+          ],
+          "sample_family": "tomophantom_coreshell",
+          "dataset": "tomophantom_coreshell_pm60_v1"
+        },
+        {
+          "id": "TomoPhantom core-shell ±50°",
+          "dataset_id": "tomophantom_coreshell_pm50_v1",
+          "path": "data/datasets/simulated/tomophantom_coreshell_pm50_v1",
+          "type": "simulated",
+          "tilt_min": -50.0,
+          "tilt_max": 50.0,
+          "missing_wedge_deg": 80.0,
+          "angular_step_deg": 1.0,
+          "num_projections": 101,
+          "has_ground_truth": true,
+          "citation": "Kazantsev et al., SoftwareX 8, 1–8 (2018), doi:10.1016/j.softx.2018.05.003",
+          "source": "TomoPhantom (Kazantsev et al., SoftwareX 2018), local generation",
+          "condition_label": "±50°",
+          "ground_truth_shape": [
+            256,
+            256,
+            256
+          ],
+          "sample_family": "tomophantom_coreshell",
+          "dataset": "tomophantom_coreshell_pm50_v1"
+        },
+        {
+          "id": "TomoPhantom core-shell ±40°",
+          "dataset_id": "tomophantom_coreshell_pm40_v1",
+          "path": "data/datasets/simulated/tomophantom_coreshell_pm40_v1",
+          "type": "simulated",
+          "tilt_min": -40.0,
+          "tilt_max": 40.0,
+          "missing_wedge_deg": 100.0,
+          "angular_step_deg": 1.0,
+          "num_projections": 81,
+          "has_ground_truth": true,
+          "citation": "Kazantsev et al., SoftwareX 8, 1–8 (2018), doi:10.1016/j.softx.2018.05.003",
+          "source": "TomoPhantom (Kazantsev et al., SoftwareX 2018), local generation",
+          "condition_label": "±40°",
+          "ground_truth_shape": [
+            256,
+            256,
+            256
+          ],
+          "sample_family": "tomophantom_coreshell",
+          "dataset": "tomophantom_coreshell_pm40_v1"
+        }
+      ]
+    },
+    {
+      "id": "tomophantom_foam_ellipsoid",
+      "title": "TomoPhantom ellipsoid foam",
+      "type": "simulated",
+      "has_ground_truth": true,
+      "blurb": "One 256³ non-overlapping ellipsoid foam with known ground truth (TomoPhantom foam3D, seed 3601, 299 objects). The same volume is forward-projected under limited tilt ranges (missing wedge) and, at ±70°, coarser angular steps (sparse view). Those series are conditions of this sample, not different samples.",
+      "preview": "assets/samples/tomophantom_foam_ellipsoid.png?v=20261205d",
+      "preview_caption": "GT mid-plane",
+      "analysis_figure": null,
+      "citation": "Kazantsev et al., SoftwareX 8, 1–8 (2018), doi:10.1016/j.softx.2018.05.003",
+      "source": "TomoPhantom foam3D, local generation",
+      "gt_stats": {
+        "shape": [
+          256,
+          256,
+          256
+        ]
+      },
+      "conditions": [
+        {
+          "id": "TomoPhantom ellipsoid foam ±80°",
+          "dataset_id": "tomophantom_foam_ellipsoid_pm80_v1",
+          "path": "data/datasets/simulated/tomophantom_foam_ellipsoid_pm80_v1",
+          "type": "simulated",
+          "tilt_min": -80.0,
+          "tilt_max": 80.0,
+          "missing_wedge_deg": 20.0,
+          "angular_step_deg": 1.0,
+          "num_projections": 161,
+          "has_ground_truth": true,
+          "citation": "Kazantsev et al., SoftwareX 8, 1–8 (2018), doi:10.1016/j.softx.2018.05.003",
+          "source": "TomoPhantom (Kazantsev et al., SoftwareX 2018), local generation",
+          "condition_label": "±80°",
+          "ground_truth_shape": [
+            256,
+            256,
+            256
+          ],
+          "sample_family": "tomophantom_foam_ellipsoid",
+          "dataset": "tomophantom_foam_ellipsoid_pm80_v1"
+        },
+        {
+          "id": "TomoPhantom ellipsoid foam ±70°",
+          "dataset_id": "tomophantom_foam_ellipsoid_pm70_v1",
+          "path": "data/datasets/simulated/tomophantom_foam_ellipsoid_pm70_v1",
+          "type": "simulated",
+          "tilt_min": -70.0,
+          "tilt_max": 70.0,
+          "missing_wedge_deg": 40.0,
+          "angular_step_deg": 1.0,
+          "num_projections": 141,
+          "has_ground_truth": true,
+          "citation": "Kazantsev et al., SoftwareX 8, 1–8 (2018), doi:10.1016/j.softx.2018.05.003",
+          "source": "TomoPhantom (Kazantsev et al., SoftwareX 2018), local generation",
+          "condition_label": "±70°",
+          "ground_truth_shape": [
+            256,
+            256,
+            256
+          ],
+          "sample_family": "tomophantom_foam_ellipsoid",
+          "dataset": "tomophantom_foam_ellipsoid_pm70_v1"
+        },
+        {
+          "id": "TomoPhantom ellipsoid foam ±70° · 2°",
+          "dataset_id": "tomophantom_foam_ellipsoid_pm70_step2_v1",
+          "path": "data/datasets/simulated/tomophantom_foam_ellipsoid_pm70_step2_v1",
+          "type": "simulated",
+          "tilt_min": -70.0,
+          "tilt_max": 70.0,
+          "missing_wedge_deg": 40.0,
+          "angular_step_deg": 2.0,
+          "num_projections": 71,
+          "has_ground_truth": true,
+          "citation": "Kazantsev et al., SoftwareX 8, 1–8 (2018), doi:10.1016/j.softx.2018.05.003",
+          "source": "TomoPhantom (Kazantsev et al., SoftwareX 2018), local generation",
+          "condition_label": "±70° · 2°",
+          "ground_truth_shape": [
+            256,
+            256,
+            256
+          ],
+          "sample_family": "tomophantom_foam_ellipsoid",
+          "dataset": "tomophantom_foam_ellipsoid_pm70_step2_v1"
+        },
+        {
+          "id": "TomoPhantom ellipsoid foam ±70° · 4°",
+          "dataset_id": "tomophantom_foam_ellipsoid_pm70_step4_v1",
+          "path": "data/datasets/simulated/tomophantom_foam_ellipsoid_pm70_step4_v1",
+          "type": "simulated",
+          "tilt_min": -70.0,
+          "tilt_max": 70.0,
+          "missing_wedge_deg": 40.0,
+          "angular_step_deg": 4.0,
+          "num_projections": 36,
+          "has_ground_truth": true,
+          "citation": "Kazantsev et al., SoftwareX 8, 1–8 (2018), doi:10.1016/j.softx.2018.05.003",
+          "source": "TomoPhantom (Kazantsev et al., SoftwareX 2018), local generation",
+          "condition_label": "±70° · 4°",
+          "ground_truth_shape": [
+            256,
+            256,
+            256
+          ],
+          "sample_family": "tomophantom_foam_ellipsoid",
+          "dataset": "tomophantom_foam_ellipsoid_pm70_step4_v1"
+        },
+        {
+          "id": "TomoPhantom ellipsoid foam ±60°",
+          "dataset_id": "tomophantom_foam_ellipsoid_pm60_v1",
+          "path": "data/datasets/simulated/tomophantom_foam_ellipsoid_pm60_v1",
+          "type": "simulated",
+          "tilt_min": -60.0,
+          "tilt_max": 60.0,
+          "missing_wedge_deg": 60.0,
+          "angular_step_deg": 1.0,
+          "num_projections": 121,
+          "has_ground_truth": true,
+          "citation": "Kazantsev et al., SoftwareX 8, 1–8 (2018), doi:10.1016/j.softx.2018.05.003",
+          "source": "TomoPhantom (Kazantsev et al., SoftwareX 2018), local generation",
+          "condition_label": "±60°",
+          "ground_truth_shape": [
+            256,
+            256,
+            256
+          ],
+          "sample_family": "tomophantom_foam_ellipsoid",
+          "dataset": "tomophantom_foam_ellipsoid_pm60_v1"
+        },
+        {
+          "id": "TomoPhantom ellipsoid foam ±50°",
+          "dataset_id": "tomophantom_foam_ellipsoid_pm50_v1",
+          "path": "data/datasets/simulated/tomophantom_foam_ellipsoid_pm50_v1",
+          "type": "simulated",
+          "tilt_min": -50.0,
+          "tilt_max": 50.0,
+          "missing_wedge_deg": 80.0,
+          "angular_step_deg": 1.0,
+          "num_projections": 101,
+          "has_ground_truth": true,
+          "citation": "Kazantsev et al., SoftwareX 8, 1–8 (2018), doi:10.1016/j.softx.2018.05.003",
+          "source": "TomoPhantom (Kazantsev et al., SoftwareX 2018), local generation",
+          "condition_label": "±50°",
+          "ground_truth_shape": [
+            256,
+            256,
+            256
+          ],
+          "sample_family": "tomophantom_foam_ellipsoid",
+          "dataset": "tomophantom_foam_ellipsoid_pm50_v1"
+        },
+        {
+          "id": "TomoPhantom ellipsoid foam ±40°",
+          "dataset_id": "tomophantom_foam_ellipsoid_pm40_v1",
+          "path": "data/datasets/simulated/tomophantom_foam_ellipsoid_pm40_v1",
+          "type": "simulated",
+          "tilt_min": -40.0,
+          "tilt_max": 40.0,
+          "missing_wedge_deg": 100.0,
+          "angular_step_deg": 1.0,
+          "num_projections": 81,
+          "has_ground_truth": true,
+          "citation": "Kazantsev et al., SoftwareX 8, 1–8 (2018), doi:10.1016/j.softx.2018.05.003",
+          "source": "TomoPhantom (Kazantsev et al., SoftwareX 2018), local generation",
+          "condition_label": "±40°",
+          "ground_truth_shape": [
+            256,
+            256,
+            256
+          ],
+          "sample_family": "tomophantom_foam_ellipsoid",
+          "dataset": "tomophantom_foam_ellipsoid_pm40_v1"
+        }
+      ]
+    },
+    {
+      "id": "tomophantom_foam_gaussian",
+      "title": "TomoPhantom gaussian foam",
+      "type": "simulated",
+      "has_ground_truth": true,
+      "blurb": "One 256³ non-overlapping gaussian foam with known ground truth (TomoPhantom foam3D, seed 3801, 299 objects). The same volume is forward-projected under limited tilt ranges (missing wedge) and, at ±70°, coarser angular steps (sparse view). Those series are conditions of this sample, not different samples.",
+      "preview": "assets/samples/tomophantom_foam_gaussian.png?v=20261205d",
+      "preview_caption": "GT mid-plane",
+      "analysis_figure": null,
+      "citation": "Kazantsev et al., SoftwareX 8, 1–8 (2018), doi:10.1016/j.softx.2018.05.003",
+      "source": "TomoPhantom foam3D, local generation",
+      "gt_stats": {
+        "shape": [
+          256,
+          256,
+          256
+        ]
+      },
+      "conditions": [
+        {
+          "id": "TomoPhantom gaussian foam ±80°",
+          "dataset_id": "tomophantom_foam_gaussian_pm80_v1",
+          "path": "data/datasets/simulated/tomophantom_foam_gaussian_pm80_v1",
+          "type": "simulated",
+          "tilt_min": -80.0,
+          "tilt_max": 80.0,
+          "missing_wedge_deg": 20.0,
+          "angular_step_deg": 1.0,
+          "num_projections": 161,
+          "has_ground_truth": true,
+          "citation": "Kazantsev et al., SoftwareX 8, 1–8 (2018), doi:10.1016/j.softx.2018.05.003",
+          "source": "TomoPhantom (Kazantsev et al., SoftwareX 2018), local generation",
+          "condition_label": "±80°",
+          "ground_truth_shape": [
+            256,
+            256,
+            256
+          ],
+          "sample_family": "tomophantom_foam_gaussian",
+          "dataset": "tomophantom_foam_gaussian_pm80_v1"
+        },
+        {
+          "id": "TomoPhantom gaussian foam ±70°",
+          "dataset_id": "tomophantom_foam_gaussian_pm70_v1",
+          "path": "data/datasets/simulated/tomophantom_foam_gaussian_pm70_v1",
+          "type": "simulated",
+          "tilt_min": -70.0,
+          "tilt_max": 70.0,
+          "missing_wedge_deg": 40.0,
+          "angular_step_deg": 1.0,
+          "num_projections": 141,
+          "has_ground_truth": true,
+          "citation": "Kazantsev et al., SoftwareX 8, 1–8 (2018), doi:10.1016/j.softx.2018.05.003",
+          "source": "TomoPhantom (Kazantsev et al., SoftwareX 2018), local generation",
+          "condition_label": "±70°",
+          "ground_truth_shape": [
+            256,
+            256,
+            256
+          ],
+          "sample_family": "tomophantom_foam_gaussian",
+          "dataset": "tomophantom_foam_gaussian_pm70_v1"
+        },
+        {
+          "id": "TomoPhantom gaussian foam ±70° · 2°",
+          "dataset_id": "tomophantom_foam_gaussian_pm70_step2_v1",
+          "path": "data/datasets/simulated/tomophantom_foam_gaussian_pm70_step2_v1",
+          "type": "simulated",
+          "tilt_min": -70.0,
+          "tilt_max": 70.0,
+          "missing_wedge_deg": 40.0,
+          "angular_step_deg": 2.0,
+          "num_projections": 71,
+          "has_ground_truth": true,
+          "citation": "Kazantsev et al., SoftwareX 8, 1–8 (2018), doi:10.1016/j.softx.2018.05.003",
+          "source": "TomoPhantom (Kazantsev et al., SoftwareX 2018), local generation",
+          "condition_label": "±70° · 2°",
+          "ground_truth_shape": [
+            256,
+            256,
+            256
+          ],
+          "sample_family": "tomophantom_foam_gaussian",
+          "dataset": "tomophantom_foam_gaussian_pm70_step2_v1"
+        },
+        {
+          "id": "TomoPhantom gaussian foam ±70° · 4°",
+          "dataset_id": "tomophantom_foam_gaussian_pm70_step4_v1",
+          "path": "data/datasets/simulated/tomophantom_foam_gaussian_pm70_step4_v1",
+          "type": "simulated",
+          "tilt_min": -70.0,
+          "tilt_max": 70.0,
+          "missing_wedge_deg": 40.0,
+          "angular_step_deg": 4.0,
+          "num_projections": 36,
+          "has_ground_truth": true,
+          "citation": "Kazantsev et al., SoftwareX 8, 1–8 (2018), doi:10.1016/j.softx.2018.05.003",
+          "source": "TomoPhantom (Kazantsev et al., SoftwareX 2018), local generation",
+          "condition_label": "±70° · 4°",
+          "ground_truth_shape": [
+            256,
+            256,
+            256
+          ],
+          "sample_family": "tomophantom_foam_gaussian",
+          "dataset": "tomophantom_foam_gaussian_pm70_step4_v1"
+        },
+        {
+          "id": "TomoPhantom gaussian foam ±60°",
+          "dataset_id": "tomophantom_foam_gaussian_pm60_v1",
+          "path": "data/datasets/simulated/tomophantom_foam_gaussian_pm60_v1",
+          "type": "simulated",
+          "tilt_min": -60.0,
+          "tilt_max": 60.0,
+          "missing_wedge_deg": 60.0,
+          "angular_step_deg": 1.0,
+          "num_projections": 121,
+          "has_ground_truth": true,
+          "citation": "Kazantsev et al., SoftwareX 8, 1–8 (2018), doi:10.1016/j.softx.2018.05.003",
+          "source": "TomoPhantom (Kazantsev et al., SoftwareX 2018), local generation",
+          "condition_label": "±60°",
+          "ground_truth_shape": [
+            256,
+            256,
+            256
+          ],
+          "sample_family": "tomophantom_foam_gaussian",
+          "dataset": "tomophantom_foam_gaussian_pm60_v1"
+        },
+        {
+          "id": "TomoPhantom gaussian foam ±50°",
+          "dataset_id": "tomophantom_foam_gaussian_pm50_v1",
+          "path": "data/datasets/simulated/tomophantom_foam_gaussian_pm50_v1",
+          "type": "simulated",
+          "tilt_min": -50.0,
+          "tilt_max": 50.0,
+          "missing_wedge_deg": 80.0,
+          "angular_step_deg": 1.0,
+          "num_projections": 101,
+          "has_ground_truth": true,
+          "citation": "Kazantsev et al., SoftwareX 8, 1–8 (2018), doi:10.1016/j.softx.2018.05.003",
+          "source": "TomoPhantom (Kazantsev et al., SoftwareX 2018), local generation",
+          "condition_label": "±50°",
+          "ground_truth_shape": [
+            256,
+            256,
+            256
+          ],
+          "sample_family": "tomophantom_foam_gaussian",
+          "dataset": "tomophantom_foam_gaussian_pm50_v1"
+        },
+        {
+          "id": "TomoPhantom gaussian foam ±40°",
+          "dataset_id": "tomophantom_foam_gaussian_pm40_v1",
+          "path": "data/datasets/simulated/tomophantom_foam_gaussian_pm40_v1",
+          "type": "simulated",
+          "tilt_min": -40.0,
+          "tilt_max": 40.0,
+          "missing_wedge_deg": 100.0,
+          "angular_step_deg": 1.0,
+          "num_projections": 81,
+          "has_ground_truth": true,
+          "citation": "Kazantsev et al., SoftwareX 8, 1–8 (2018), doi:10.1016/j.softx.2018.05.003",
+          "source": "TomoPhantom (Kazantsev et al., SoftwareX 2018), local generation",
+          "condition_label": "±40°",
+          "ground_truth_shape": [
+            256,
+            256,
+            256
+          ],
+          "sample_family": "tomophantom_foam_gaussian",
+          "dataset": "tomophantom_foam_gaussian_pm40_v1"
+        }
+      ]
+    },
+    {
+      "id": "tomophantom_foam_paraboloid",
+      "title": "TomoPhantom paraboloid foam",
+      "type": "simulated",
+      "has_ground_truth": true,
+      "blurb": "One 256³ non-overlapping paraboloid foam with known ground truth (TomoPhantom foam3D, seed 3701, 299 objects). The same volume is forward-projected under limited tilt ranges (missing wedge) and, at ±70°, coarser angular steps (sparse view). Those series are conditions of this sample, not different samples.",
+      "preview": "assets/samples/tomophantom_foam_paraboloid.png?v=20261205d",
+      "preview_caption": "GT mid-plane",
+      "analysis_figure": null,
+      "citation": "Kazantsev et al., SoftwareX 8, 1–8 (2018), doi:10.1016/j.softx.2018.05.003",
+      "source": "TomoPhantom foam3D, local generation",
+      "gt_stats": {
+        "shape": [
+          256,
+          256,
+          256
+        ]
+      },
+      "conditions": [
+        {
+          "id": "TomoPhantom paraboloid foam ±80°",
+          "dataset_id": "tomophantom_foam_paraboloid_pm80_v1",
+          "path": "data/datasets/simulated/tomophantom_foam_paraboloid_pm80_v1",
+          "type": "simulated",
+          "tilt_min": -80.0,
+          "tilt_max": 80.0,
+          "missing_wedge_deg": 20.0,
+          "angular_step_deg": 1.0,
+          "num_projections": 161,
+          "has_ground_truth": true,
+          "citation": "Kazantsev et al., SoftwareX 8, 1–8 (2018), doi:10.1016/j.softx.2018.05.003",
+          "source": "TomoPhantom (Kazantsev et al., SoftwareX 2018), local generation",
+          "condition_label": "±80°",
+          "ground_truth_shape": [
+            256,
+            256,
+            256
+          ],
+          "sample_family": "tomophantom_foam_paraboloid",
+          "dataset": "tomophantom_foam_paraboloid_pm80_v1"
+        },
+        {
+          "id": "TomoPhantom paraboloid foam ±70°",
+          "dataset_id": "tomophantom_foam_paraboloid_pm70_v1",
+          "path": "data/datasets/simulated/tomophantom_foam_paraboloid_pm70_v1",
+          "type": "simulated",
+          "tilt_min": -70.0,
+          "tilt_max": 70.0,
+          "missing_wedge_deg": 40.0,
+          "angular_step_deg": 1.0,
+          "num_projections": 141,
+          "has_ground_truth": true,
+          "citation": "Kazantsev et al., SoftwareX 8, 1–8 (2018), doi:10.1016/j.softx.2018.05.003",
+          "source": "TomoPhantom (Kazantsev et al., SoftwareX 2018), local generation",
+          "condition_label": "±70°",
+          "ground_truth_shape": [
+            256,
+            256,
+            256
+          ],
+          "sample_family": "tomophantom_foam_paraboloid",
+          "dataset": "tomophantom_foam_paraboloid_pm70_v1"
+        },
+        {
+          "id": "TomoPhantom paraboloid foam ±70° · 2°",
+          "dataset_id": "tomophantom_foam_paraboloid_pm70_step2_v1",
+          "path": "data/datasets/simulated/tomophantom_foam_paraboloid_pm70_step2_v1",
+          "type": "simulated",
+          "tilt_min": -70.0,
+          "tilt_max": 70.0,
+          "missing_wedge_deg": 40.0,
+          "angular_step_deg": 2.0,
+          "num_projections": 71,
+          "has_ground_truth": true,
+          "citation": "Kazantsev et al., SoftwareX 8, 1–8 (2018), doi:10.1016/j.softx.2018.05.003",
+          "source": "TomoPhantom (Kazantsev et al., SoftwareX 2018), local generation",
+          "condition_label": "±70° · 2°",
+          "ground_truth_shape": [
+            256,
+            256,
+            256
+          ],
+          "sample_family": "tomophantom_foam_paraboloid",
+          "dataset": "tomophantom_foam_paraboloid_pm70_step2_v1"
+        },
+        {
+          "id": "TomoPhantom paraboloid foam ±70° · 4°",
+          "dataset_id": "tomophantom_foam_paraboloid_pm70_step4_v1",
+          "path": "data/datasets/simulated/tomophantom_foam_paraboloid_pm70_step4_v1",
+          "type": "simulated",
+          "tilt_min": -70.0,
+          "tilt_max": 70.0,
+          "missing_wedge_deg": 40.0,
+          "angular_step_deg": 4.0,
+          "num_projections": 36,
+          "has_ground_truth": true,
+          "citation": "Kazantsev et al., SoftwareX 8, 1–8 (2018), doi:10.1016/j.softx.2018.05.003",
+          "source": "TomoPhantom (Kazantsev et al., SoftwareX 2018), local generation",
+          "condition_label": "±70° · 4°",
+          "ground_truth_shape": [
+            256,
+            256,
+            256
+          ],
+          "sample_family": "tomophantom_foam_paraboloid",
+          "dataset": "tomophantom_foam_paraboloid_pm70_step4_v1"
+        },
+        {
+          "id": "TomoPhantom paraboloid foam ±60°",
+          "dataset_id": "tomophantom_foam_paraboloid_pm60_v1",
+          "path": "data/datasets/simulated/tomophantom_foam_paraboloid_pm60_v1",
+          "type": "simulated",
+          "tilt_min": -60.0,
+          "tilt_max": 60.0,
+          "missing_wedge_deg": 60.0,
+          "angular_step_deg": 1.0,
+          "num_projections": 121,
+          "has_ground_truth": true,
+          "citation": "Kazantsev et al., SoftwareX 8, 1–8 (2018), doi:10.1016/j.softx.2018.05.003",
+          "source": "TomoPhantom (Kazantsev et al., SoftwareX 2018), local generation",
+          "condition_label": "±60°",
+          "ground_truth_shape": [
+            256,
+            256,
+            256
+          ],
+          "sample_family": "tomophantom_foam_paraboloid",
+          "dataset": "tomophantom_foam_paraboloid_pm60_v1"
+        },
+        {
+          "id": "TomoPhantom paraboloid foam ±50°",
+          "dataset_id": "tomophantom_foam_paraboloid_pm50_v1",
+          "path": "data/datasets/simulated/tomophantom_foam_paraboloid_pm50_v1",
+          "type": "simulated",
+          "tilt_min": -50.0,
+          "tilt_max": 50.0,
+          "missing_wedge_deg": 80.0,
+          "angular_step_deg": 1.0,
+          "num_projections": 101,
+          "has_ground_truth": true,
+          "citation": "Kazantsev et al., SoftwareX 8, 1–8 (2018), doi:10.1016/j.softx.2018.05.003",
+          "source": "TomoPhantom (Kazantsev et al., SoftwareX 2018), local generation",
+          "condition_label": "±50°",
+          "ground_truth_shape": [
+            256,
+            256,
+            256
+          ],
+          "sample_family": "tomophantom_foam_paraboloid",
+          "dataset": "tomophantom_foam_paraboloid_pm50_v1"
+        },
+        {
+          "id": "TomoPhantom paraboloid foam ±40°",
+          "dataset_id": "tomophantom_foam_paraboloid_pm40_v1",
+          "path": "data/datasets/simulated/tomophantom_foam_paraboloid_pm40_v1",
+          "type": "simulated",
+          "tilt_min": -40.0,
+          "tilt_max": 40.0,
+          "missing_wedge_deg": 100.0,
+          "angular_step_deg": 1.0,
+          "num_projections": 81,
+          "has_ground_truth": true,
+          "citation": "Kazantsev et al., SoftwareX 8, 1–8 (2018), doi:10.1016/j.softx.2018.05.003",
+          "source": "TomoPhantom (Kazantsev et al., SoftwareX 2018), local generation",
+          "condition_label": "±40°",
+          "ground_truth_shape": [
+            256,
+            256,
+            256
+          ],
+          "sample_family": "tomophantom_foam_paraboloid",
+          "dataset": "tomophantom_foam_paraboloid_pm40_v1"
+        }
+      ]
+    },
+    {
+      "id": "tomophantom_rod",
+      "title": "TomoPhantom rod",
+      "type": "simulated",
+      "has_ground_truth": true,
+      "blurb": "One 256³ elliptical cylinder along z with known ground truth (radius 0.15, half-length 0.75). The same volume is forward-projected under limited tilt ranges (missing wedge) and, at ±70°, coarser angular steps (sparse view). Those series are conditions of this sample, not different samples.",
+      "preview": "assets/samples/tomophantom_rod.png?v=20261205d",
+      "preview_caption": "GT side view",
+      "analysis_figure": null,
+      "citation": "Kazantsev et al., SoftwareX 8, 1–8 (2018), doi:10.1016/j.softx.2018.05.003",
+      "source": "TomoPhantom analytical object, local generation",
+      "gt_stats": {
+        "shape": [
+          256,
+          256,
+          256
+        ]
+      },
+      "conditions": [
+        {
+          "id": "TomoPhantom rod ±80°",
+          "dataset_id": "tomophantom_rod_pm80_v1",
+          "path": "data/datasets/simulated/tomophantom_rod_pm80_v1",
+          "type": "simulated",
+          "tilt_min": -80.0,
+          "tilt_max": 80.0,
+          "missing_wedge_deg": 20.0,
+          "angular_step_deg": 1.0,
+          "num_projections": 161,
+          "has_ground_truth": true,
+          "citation": "Kazantsev et al., SoftwareX 8, 1–8 (2018), doi:10.1016/j.softx.2018.05.003",
+          "source": "TomoPhantom (Kazantsev et al., SoftwareX 2018), local generation",
+          "condition_label": "±80°",
+          "ground_truth_shape": [
+            256,
+            256,
+            256
+          ],
+          "sample_family": "tomophantom_rod",
+          "dataset": "tomophantom_rod_pm80_v1"
+        },
+        {
+          "id": "TomoPhantom rod ±70°",
+          "dataset_id": "tomophantom_rod_pm70_v1",
+          "path": "data/datasets/simulated/tomophantom_rod_pm70_v1",
+          "type": "simulated",
+          "tilt_min": -70.0,
+          "tilt_max": 70.0,
+          "missing_wedge_deg": 40.0,
+          "angular_step_deg": 1.0,
+          "num_projections": 141,
+          "has_ground_truth": true,
+          "citation": "Kazantsev et al., SoftwareX 8, 1–8 (2018), doi:10.1016/j.softx.2018.05.003",
+          "source": "TomoPhantom (Kazantsev et al., SoftwareX 2018), local generation",
+          "condition_label": "±70°",
+          "ground_truth_shape": [
+            256,
+            256,
+            256
+          ],
+          "sample_family": "tomophantom_rod",
+          "dataset": "tomophantom_rod_pm70_v1"
+        },
+        {
+          "id": "TomoPhantom rod ±70° · 2°",
+          "dataset_id": "tomophantom_rod_pm70_step2_v1",
+          "path": "data/datasets/simulated/tomophantom_rod_pm70_step2_v1",
+          "type": "simulated",
+          "tilt_min": -70.0,
+          "tilt_max": 70.0,
+          "missing_wedge_deg": 40.0,
+          "angular_step_deg": 2.0,
+          "num_projections": 71,
+          "has_ground_truth": true,
+          "citation": "Kazantsev et al., SoftwareX 8, 1–8 (2018), doi:10.1016/j.softx.2018.05.003",
+          "source": "TomoPhantom (Kazantsev et al., SoftwareX 2018), local generation",
+          "condition_label": "±70° · 2°",
+          "ground_truth_shape": [
+            256,
+            256,
+            256
+          ],
+          "sample_family": "tomophantom_rod",
+          "dataset": "tomophantom_rod_pm70_step2_v1"
+        },
+        {
+          "id": "TomoPhantom rod ±70° · 4°",
+          "dataset_id": "tomophantom_rod_pm70_step4_v1",
+          "path": "data/datasets/simulated/tomophantom_rod_pm70_step4_v1",
+          "type": "simulated",
+          "tilt_min": -70.0,
+          "tilt_max": 70.0,
+          "missing_wedge_deg": 40.0,
+          "angular_step_deg": 4.0,
+          "num_projections": 36,
+          "has_ground_truth": true,
+          "citation": "Kazantsev et al., SoftwareX 8, 1–8 (2018), doi:10.1016/j.softx.2018.05.003",
+          "source": "TomoPhantom (Kazantsev et al., SoftwareX 2018), local generation",
+          "condition_label": "±70° · 4°",
+          "ground_truth_shape": [
+            256,
+            256,
+            256
+          ],
+          "sample_family": "tomophantom_rod",
+          "dataset": "tomophantom_rod_pm70_step4_v1"
+        },
+        {
+          "id": "TomoPhantom rod ±60°",
+          "dataset_id": "tomophantom_rod_pm60_v1",
+          "path": "data/datasets/simulated/tomophantom_rod_pm60_v1",
+          "type": "simulated",
+          "tilt_min": -60.0,
+          "tilt_max": 60.0,
+          "missing_wedge_deg": 60.0,
+          "angular_step_deg": 1.0,
+          "num_projections": 121,
+          "has_ground_truth": true,
+          "citation": "Kazantsev et al., SoftwareX 8, 1–8 (2018), doi:10.1016/j.softx.2018.05.003",
+          "source": "TomoPhantom (Kazantsev et al., SoftwareX 2018), local generation",
+          "condition_label": "±60°",
+          "ground_truth_shape": [
+            256,
+            256,
+            256
+          ],
+          "sample_family": "tomophantom_rod",
+          "dataset": "tomophantom_rod_pm60_v1"
+        },
+        {
+          "id": "TomoPhantom rod ±50°",
+          "dataset_id": "tomophantom_rod_pm50_v1",
+          "path": "data/datasets/simulated/tomophantom_rod_pm50_v1",
+          "type": "simulated",
+          "tilt_min": -50.0,
+          "tilt_max": 50.0,
+          "missing_wedge_deg": 80.0,
+          "angular_step_deg": 1.0,
+          "num_projections": 101,
+          "has_ground_truth": true,
+          "citation": "Kazantsev et al., SoftwareX 8, 1–8 (2018), doi:10.1016/j.softx.2018.05.003",
+          "source": "TomoPhantom (Kazantsev et al., SoftwareX 2018), local generation",
+          "condition_label": "±50°",
+          "ground_truth_shape": [
+            256,
+            256,
+            256
+          ],
+          "sample_family": "tomophantom_rod",
+          "dataset": "tomophantom_rod_pm50_v1"
+        },
+        {
+          "id": "TomoPhantom rod ±40°",
+          "dataset_id": "tomophantom_rod_pm40_v1",
+          "path": "data/datasets/simulated/tomophantom_rod_pm40_v1",
+          "type": "simulated",
+          "tilt_min": -40.0,
+          "tilt_max": 40.0,
+          "missing_wedge_deg": 100.0,
+          "angular_step_deg": 1.0,
+          "num_projections": 81,
+          "has_ground_truth": true,
+          "citation": "Kazantsev et al., SoftwareX 8, 1–8 (2018), doi:10.1016/j.softx.2018.05.003",
+          "source": "TomoPhantom (Kazantsev et al., SoftwareX 2018), local generation",
+          "condition_label": "±40°",
+          "ground_truth_shape": [
+            256,
+            256,
+            256
+          ],
+          "sample_family": "tomophantom_rod",
+          "dataset": "tomophantom_rod_pm40_v1"
+        }
+      ]
+    },
+    {
+      "id": "tomophantom_sphere",
+      "title": "TomoPhantom sphere",
+      "type": "simulated",
+      "has_ground_truth": true,
+      "blurb": "One 256³ solid sphere with known ground truth (a single ellipsoid of radius 0.5). The same volume is forward-projected under limited tilt ranges (missing wedge) and, at ±70°, coarser angular steps (sparse view). Those series are conditions of this sample, not different samples.",
+      "preview": "assets/samples/tomophantom_sphere.png?v=20261205d",
+      "preview_caption": "GT mid-plane",
+      "analysis_figure": null,
+      "citation": "Kazantsev et al., SoftwareX 8, 1–8 (2018), doi:10.1016/j.softx.2018.05.003",
+      "source": "TomoPhantom analytical object, local generation",
+      "gt_stats": {
+        "shape": [
+          256,
+          256,
+          256
+        ]
+      },
+      "conditions": [
+        {
+          "id": "TomoPhantom sphere ±80°",
+          "dataset_id": "tomophantom_sphere_pm80_v1",
+          "path": "data/datasets/simulated/tomophantom_sphere_pm80_v1",
+          "type": "simulated",
+          "tilt_min": -80.0,
+          "tilt_max": 80.0,
+          "missing_wedge_deg": 20.0,
+          "angular_step_deg": 1.0,
+          "num_projections": 161,
+          "has_ground_truth": true,
+          "citation": "Kazantsev et al., SoftwareX 8, 1–8 (2018), doi:10.1016/j.softx.2018.05.003",
+          "source": "TomoPhantom (Kazantsev et al., SoftwareX 2018), local generation",
+          "condition_label": "±80°",
+          "ground_truth_shape": [
+            256,
+            256,
+            256
+          ],
+          "sample_family": "tomophantom_sphere",
+          "dataset": "tomophantom_sphere_pm80_v1"
+        },
+        {
+          "id": "TomoPhantom sphere ±70°",
+          "dataset_id": "tomophantom_sphere_pm70_v1",
+          "path": "data/datasets/simulated/tomophantom_sphere_pm70_v1",
+          "type": "simulated",
+          "tilt_min": -70.0,
+          "tilt_max": 70.0,
+          "missing_wedge_deg": 40.0,
+          "angular_step_deg": 1.0,
+          "num_projections": 141,
+          "has_ground_truth": true,
+          "citation": "Kazantsev et al., SoftwareX 8, 1–8 (2018), doi:10.1016/j.softx.2018.05.003",
+          "source": "TomoPhantom (Kazantsev et al., SoftwareX 2018), local generation",
+          "condition_label": "±70°",
+          "ground_truth_shape": [
+            256,
+            256,
+            256
+          ],
+          "sample_family": "tomophantom_sphere",
+          "dataset": "tomophantom_sphere_pm70_v1"
+        },
+        {
+          "id": "TomoPhantom sphere ±70° · 2°",
+          "dataset_id": "tomophantom_sphere_pm70_step2_v1",
+          "path": "data/datasets/simulated/tomophantom_sphere_pm70_step2_v1",
+          "type": "simulated",
+          "tilt_min": -70.0,
+          "tilt_max": 70.0,
+          "missing_wedge_deg": 40.0,
+          "angular_step_deg": 2.0,
+          "num_projections": 71,
+          "has_ground_truth": true,
+          "citation": "Kazantsev et al., SoftwareX 8, 1–8 (2018), doi:10.1016/j.softx.2018.05.003",
+          "source": "TomoPhantom (Kazantsev et al., SoftwareX 2018), local generation",
+          "condition_label": "±70° · 2°",
+          "ground_truth_shape": [
+            256,
+            256,
+            256
+          ],
+          "sample_family": "tomophantom_sphere",
+          "dataset": "tomophantom_sphere_pm70_step2_v1"
+        },
+        {
+          "id": "TomoPhantom sphere ±70° · 4°",
+          "dataset_id": "tomophantom_sphere_pm70_step4_v1",
+          "path": "data/datasets/simulated/tomophantom_sphere_pm70_step4_v1",
+          "type": "simulated",
+          "tilt_min": -70.0,
+          "tilt_max": 70.0,
+          "missing_wedge_deg": 40.0,
+          "angular_step_deg": 4.0,
+          "num_projections": 36,
+          "has_ground_truth": true,
+          "citation": "Kazantsev et al., SoftwareX 8, 1–8 (2018), doi:10.1016/j.softx.2018.05.003",
+          "source": "TomoPhantom (Kazantsev et al., SoftwareX 2018), local generation",
+          "condition_label": "±70° · 4°",
+          "ground_truth_shape": [
+            256,
+            256,
+            256
+          ],
+          "sample_family": "tomophantom_sphere",
+          "dataset": "tomophantom_sphere_pm70_step4_v1"
+        },
+        {
+          "id": "TomoPhantom sphere ±60°",
+          "dataset_id": "tomophantom_sphere_pm60_v1",
+          "path": "data/datasets/simulated/tomophantom_sphere_pm60_v1",
+          "type": "simulated",
+          "tilt_min": -60.0,
+          "tilt_max": 60.0,
+          "missing_wedge_deg": 60.0,
+          "angular_step_deg": 1.0,
+          "num_projections": 121,
+          "has_ground_truth": true,
+          "citation": "Kazantsev et al., SoftwareX 8, 1–8 (2018), doi:10.1016/j.softx.2018.05.003",
+          "source": "TomoPhantom (Kazantsev et al., SoftwareX 2018), local generation",
+          "condition_label": "±60°",
+          "ground_truth_shape": [
+            256,
+            256,
+            256
+          ],
+          "sample_family": "tomophantom_sphere",
+          "dataset": "tomophantom_sphere_pm60_v1"
+        },
+        {
+          "id": "TomoPhantom sphere ±50°",
+          "dataset_id": "tomophantom_sphere_pm50_v1",
+          "path": "data/datasets/simulated/tomophantom_sphere_pm50_v1",
+          "type": "simulated",
+          "tilt_min": -50.0,
+          "tilt_max": 50.0,
+          "missing_wedge_deg": 80.0,
+          "angular_step_deg": 1.0,
+          "num_projections": 101,
+          "has_ground_truth": true,
+          "citation": "Kazantsev et al., SoftwareX 8, 1–8 (2018), doi:10.1016/j.softx.2018.05.003",
+          "source": "TomoPhantom (Kazantsev et al., SoftwareX 2018), local generation",
+          "condition_label": "±50°",
+          "ground_truth_shape": [
+            256,
+            256,
+            256
+          ],
+          "sample_family": "tomophantom_sphere",
+          "dataset": "tomophantom_sphere_pm50_v1"
+        },
+        {
+          "id": "TomoPhantom sphere ±40°",
+          "dataset_id": "tomophantom_sphere_pm40_v1",
+          "path": "data/datasets/simulated/tomophantom_sphere_pm40_v1",
+          "type": "simulated",
+          "tilt_min": -40.0,
+          "tilt_max": 40.0,
+          "missing_wedge_deg": 100.0,
+          "angular_step_deg": 1.0,
+          "num_projections": 81,
+          "has_ground_truth": true,
+          "citation": "Kazantsev et al., SoftwareX 8, 1–8 (2018), doi:10.1016/j.softx.2018.05.003",
+          "source": "TomoPhantom (Kazantsev et al., SoftwareX 2018), local generation",
+          "condition_label": "±40°",
+          "ground_truth_shape": [
+            256,
+            256,
+            256
+          ],
+          "sample_family": "tomophantom_sphere",
+          "dataset": "tomophantom_sphere_pm40_v1"
         }
       ]
     },
@@ -700,6 +1788,8 @@
           "has_ground_truth": false,
           "citation": "PolarOrder3D / Zenodo 11138186",
           "source": "Zenodo 10.5281/zenodo.11138186",
+          "condition_label": null,
+          "ground_truth_shape": null,
           "sample_family": "batio3_measured",
           "dataset": "batio3_measured_v1"
         }
@@ -731,8 +1821,109 @@
           "has_ground_truth": false,
           "citation": null,
           "source": null,
+          "condition_label": null,
+          "ground_truth_shape": null,
           "sample_family": "ceo2_s5",
           "dataset": "ceo2_s5_v1"
+        }
+      ]
+    },
+    {
+      "id": "hea1",
+      "title": "HEA-1 nanoparticle",
+      "type": "experimental",
+      "has_ground_truth": false,
+      "blurb": "Aligned experimental projections of an HEA-1 high-entropy alloy nanoparticle. No voxel ground truth.",
+      "preview": "assets/samples/hea1.png?v=20261205b",
+      "preview_caption": "Near-0° projection",
+      "analysis_figure": null,
+      "citation": "AET-MEA-HEA Supplementary-Data-Codes (Measured_data HEA1)",
+      "source": "GitHub AET-MEA-HEA/Supplementary-Data-Codes",
+      "gt_stats": null,
+      "conditions": [
+        {
+          "id": "HEA-1 high-entropy alloy nanoparticle",
+          "dataset_id": "hea1_v1",
+          "path": "data/datasets/experimental/public/hea1_v1",
+          "type": "experimental",
+          "tilt_min": -65.42713165283203,
+          "tilt_max": 77.2401351928711,
+          "missing_wedge_deg": 37.332733154296875,
+          "angular_step_deg": 2.5680007934570312,
+          "num_projections": 56,
+          "has_ground_truth": false,
+          "citation": "AET-MEA-HEA Supplementary-Data-Codes (Measured_data HEA1)",
+          "source": "GitHub AET-MEA-HEA/Supplementary-Data-Codes",
+          "condition_label": null,
+          "ground_truth_shape": null,
+          "sample_family": "hea1",
+          "dataset": "hea1_v1"
+        }
+      ]
+    },
+    {
+      "id": "mea1",
+      "title": "MEA-1 nanoparticle",
+      "type": "experimental",
+      "has_ground_truth": false,
+      "blurb": "Aligned experimental projections of an MEA-1 medium-entropy alloy nanoparticle. No voxel ground truth.",
+      "preview": "assets/samples/mea1.png?v=20261205b",
+      "preview_caption": "Near-0° projection",
+      "analysis_figure": null,
+      "citation": "AET-MEA-HEA Supplementary-Data-Codes (Measured_data MEA1)",
+      "source": "GitHub AET-MEA-HEA/Supplementary-Data-Codes",
+      "gt_stats": null,
+      "conditions": [
+        {
+          "id": "MEA-1 medium-entropy alloy nanoparticle",
+          "dataset_id": "mea1_v1",
+          "path": "data/datasets/experimental/public/mea1_v1",
+          "type": "experimental",
+          "tilt_min": -55.8160018920898,
+          "tilt_max": 63.251000213623044,
+          "missing_wedge_deg": 60.932997894287155,
+          "angular_step_deg": 2.5864982604980398,
+          "num_projections": 47,
+          "has_ground_truth": false,
+          "citation": "AET-MEA-HEA Supplementary-Data-Codes (Measured_data MEA1)",
+          "source": "GitHub AET-MEA-HEA/Supplementary-Data-Codes",
+          "condition_label": null,
+          "ground_truth_shape": null,
+          "sample_family": "mea1",
+          "dataset": "mea1_v1"
+        }
+      ]
+    },
+    {
+      "id": "metallic_glass",
+      "title": "Metallic glass nanoparticle",
+      "type": "experimental",
+      "has_ground_truth": false,
+      "blurb": "Refined, aligned ADF-STEM projections of a metallic-glass nanoparticle (55 frames). No voxel ground truth.",
+      "preview": "assets/samples/metallic_glass.png?v=20261205b",
+      "preview_caption": "Near-0° projection",
+      "analysis_figure": null,
+      "citation": "AET Metallic Glass Supplementary-Data-Codes (Measured_data)",
+      "source": "GitHub AET-MetallicGlass/Supplementary-Data-Codes",
+      "gt_stats": null,
+      "conditions": [
+        {
+          "id": "Metallic glass nanoparticle",
+          "dataset_id": "metallic_glass_v1",
+          "path": "data/datasets/experimental/public/metallic_glass_v1",
+          "type": "experimental",
+          "tilt_min": -70.21612548828125,
+          "tilt_max": 74.96112823486328,
+          "missing_wedge_deg": 34.82274627685547,
+          "angular_step_deg": 2.506999969482422,
+          "num_projections": 55,
+          "has_ground_truth": false,
+          "citation": "AET Metallic Glass Supplementary-Data-Codes (Measured_data)",
+          "source": "GitHub AET-MetallicGlass/Supplementary-Data-Codes",
+          "condition_label": null,
+          "ground_truth_shape": null,
+          "sample_family": "metallic_glass",
+          "dataset": "metallic_glass_v1"
         }
       ]
     },
@@ -762,6 +1953,8 @@
           "has_ground_truth": false,
           "citation": "Huang et al.; Zenodo 10.5281/zenodo.17310133",
           "source": "Zenodo 10.5281/zenodo.17310133",
+          "condition_label": null,
+          "ground_truth_shape": null,
           "sample_family": "mpea2",
           "dataset": "mpea2_v1"
         }
@@ -793,6 +1986,8 @@
           "has_ground_truth": false,
           "citation": "Zenodo 10.5281/zenodo.7733503 (Pd@Pt core-shell AET)",
           "source": "Zenodo 10.5281/zenodo.7733503",
+          "condition_label": null,
+          "ground_truth_shape": null,
           "sample_family": "pdpt_coreshell",
           "dataset": "pdpt_coreshell_v1"
         }
@@ -824,6 +2019,8 @@
           "has_ground_truth": false,
           "citation": "PhaseT3M; Zenodo 10.5281/zenodo.17336678 (motion-corrected, tilt-aligned)",
           "source": "PhaseT3M Zenodo 10.5281/zenodo.17336678",
+          "condition_label": null,
+          "ground_truth_shape": null,
           "sample_family": "phaset3m_co3o4",
           "dataset": "phaset3m_co3o4_v1"
         }
@@ -855,6 +2052,8 @@
           "has_ground_truth": false,
           "citation": "AET-Nanocatalysts / Zenodo 15201029",
           "source": "Zenodo 10.5281/zenodo.15201029",
+          "condition_label": null,
+          "ground_truth_shape": null,
           "sample_family": "ptni_measured",
           "dataset": "ptni_measured_v1"
         }
@@ -886,6 +2085,8 @@
           "has_ground_truth": false,
           "citation": "Pham et al., Sci Rep 13, 5624 (2023); Zenodo 10.5281/zenodo.7819857",
           "source": "RESIRE Zenodo 10.5281/zenodo.7819857",
+          "condition_label": null,
+          "ground_truth_shape": null,
           "sample_family": "resire_aragonite_coral",
           "dataset": "resire_aragonite_coral_v1"
         }
@@ -917,6 +2118,8 @@
           "has_ground_truth": false,
           "citation": "Pham et al., Sci Rep 13, 5624 (2023); Zenodo 10.5281/zenodo.7819857",
           "source": "RESIRE Zenodo 10.5281/zenodo.7819857",
+          "condition_label": null,
+          "ground_truth_shape": null,
           "sample_family": "resire_ta_thinfilm",
           "dataset": "resire_ta_thinfilm_v1"
         }
@@ -948,8 +2151,43 @@
           "has_ground_truth": false,
           "citation": "Yang et al., Nature 542, 75–79 (2017)",
           "source": "UCLA Miao lab FePt AET (Yang et al. Nature 2017)",
+          "condition_label": null,
+          "ground_truth_shape": null,
           "sample_family": "ucla_fept",
           "dataset": "ucla_fept_v1"
+        }
+      ]
+    },
+    {
+      "id": "zeolite_360_et_kreuz",
+      "title": "Zeolite 360° ET (Kreuz)",
+      "type": "experimental",
+      "has_ground_truth": false,
+      "blurb": "Sample family with 1 registered condition(s).",
+      "preview": null,
+      "preview_caption": null,
+      "analysis_figure": null,
+      "citation": "Kreuz et al.; Zenodo 10.5281/zenodo.10640758",
+      "source": "Zenodo 10.5281/zenodo.10640758",
+      "gt_stats": null,
+      "conditions": [
+        {
+          "id": "Zeolite 360° ET (Kreuz)",
+          "dataset_id": "zeolite_kreuz_v1",
+          "path": "data/datasets/experimental/public/zeolite_kreuz_v1",
+          "type": "experimental",
+          "tilt_min": 0.0,
+          "tilt_max": 358.0110497237569,
+          "missing_wedge_deg": -178.0110497237569,
+          "angular_step_deg": 1.988950276243088,
+          "num_projections": 181,
+          "has_ground_truth": false,
+          "citation": "Kreuz et al.; Zenodo 10.5281/zenodo.10640758",
+          "source": "Zenodo 10.5281/zenodo.10640758",
+          "condition_label": null,
+          "ground_truth_shape": null,
+          "sample_family": "zeolite_360_et_kreuz",
+          "dataset": "zeolite_kreuz_v1"
         }
       ]
     }
@@ -981,6 +2219,8 @@
       "has_ground_truth": false,
       "citation": null,
       "source": null,
+      "condition_label": null,
+      "ground_truth_shape": null,
       "sample_family": "ceo2_s5",
       "dataset": "ceo2_s5_v1"
     },
@@ -997,8 +2237,64 @@
       "has_ground_truth": false,
       "citation": "PolarOrder3D / Zenodo 11138186",
       "source": "Zenodo 10.5281/zenodo.11138186",
+      "condition_label": null,
+      "ground_truth_shape": null,
       "sample_family": "batio3_measured",
       "dataset": "batio3_measured_v1"
+    },
+    {
+      "id": "HEA-1 high-entropy alloy nanoparticle",
+      "dataset_id": "hea1_v1",
+      "path": "data/datasets/experimental/public/hea1_v1",
+      "type": "experimental",
+      "tilt_min": -65.42713165283203,
+      "tilt_max": 77.2401351928711,
+      "missing_wedge_deg": 37.332733154296875,
+      "angular_step_deg": 2.5680007934570312,
+      "num_projections": 56,
+      "has_ground_truth": false,
+      "citation": "AET-MEA-HEA Supplementary-Data-Codes (Measured_data HEA1)",
+      "source": "GitHub AET-MEA-HEA/Supplementary-Data-Codes",
+      "condition_label": null,
+      "ground_truth_shape": null,
+      "sample_family": "hea1",
+      "dataset": "hea1_v1"
+    },
+    {
+      "id": "MEA-1 medium-entropy alloy nanoparticle",
+      "dataset_id": "mea1_v1",
+      "path": "data/datasets/experimental/public/mea1_v1",
+      "type": "experimental",
+      "tilt_min": -55.8160018920898,
+      "tilt_max": 63.251000213623044,
+      "missing_wedge_deg": 60.932997894287155,
+      "angular_step_deg": 2.5864982604980398,
+      "num_projections": 47,
+      "has_ground_truth": false,
+      "citation": "AET-MEA-HEA Supplementary-Data-Codes (Measured_data MEA1)",
+      "source": "GitHub AET-MEA-HEA/Supplementary-Data-Codes",
+      "condition_label": null,
+      "ground_truth_shape": null,
+      "sample_family": "mea1",
+      "dataset": "mea1_v1"
+    },
+    {
+      "id": "Metallic glass nanoparticle",
+      "dataset_id": "metallic_glass_v1",
+      "path": "data/datasets/experimental/public/metallic_glass_v1",
+      "type": "experimental",
+      "tilt_min": -70.21612548828125,
+      "tilt_max": 74.96112823486328,
+      "missing_wedge_deg": 34.82274627685547,
+      "angular_step_deg": 2.506999969482422,
+      "num_projections": 55,
+      "has_ground_truth": false,
+      "citation": "AET Metallic Glass Supplementary-Data-Codes (Measured_data)",
+      "source": "GitHub AET-MetallicGlass/Supplementary-Data-Codes",
+      "condition_label": null,
+      "ground_truth_shape": null,
+      "sample_family": "metallic_glass",
+      "dataset": "metallic_glass_v1"
     },
     {
       "id": "MPEA-2 nanoparticle",
@@ -1013,6 +2309,8 @@
       "has_ground_truth": false,
       "citation": "Huang et al.; Zenodo 10.5281/zenodo.17310133",
       "source": "Zenodo 10.5281/zenodo.17310133",
+      "condition_label": null,
+      "ground_truth_shape": null,
       "sample_family": "mpea2",
       "dataset": "mpea2_v1"
     },
@@ -1029,6 +2327,8 @@
       "has_ground_truth": false,
       "citation": "Zenodo 10.5281/zenodo.7733503 (Pd@Pt core-shell AET)",
       "source": "Zenodo 10.5281/zenodo.7733503",
+      "condition_label": null,
+      "ground_truth_shape": null,
       "sample_family": "pdpt_coreshell",
       "dataset": "pdpt_coreshell_v1"
     },
@@ -1045,6 +2345,8 @@
       "has_ground_truth": false,
       "citation": "PhaseT3M; Zenodo 10.5281/zenodo.17336678 (motion-corrected, tilt-aligned)",
       "source": "PhaseT3M Zenodo 10.5281/zenodo.17336678",
+      "condition_label": null,
+      "ground_truth_shape": null,
       "sample_family": "phaset3m_co3o4",
       "dataset": "phaset3m_co3o4_v1"
     },
@@ -1061,6 +2363,8 @@
       "has_ground_truth": false,
       "citation": "AET-Nanocatalysts / Zenodo 15201029",
       "source": "Zenodo 10.5281/zenodo.15201029",
+      "condition_label": null,
+      "ground_truth_shape": null,
       "sample_family": "ptni_measured",
       "dataset": "ptni_measured_v1"
     },
@@ -1077,6 +2381,8 @@
       "has_ground_truth": false,
       "citation": "Pham et al., Sci Rep 13, 5624 (2023); Zenodo 10.5281/zenodo.7819857",
       "source": "RESIRE Zenodo 10.5281/zenodo.7819857",
+      "condition_label": null,
+      "ground_truth_shape": null,
       "sample_family": "resire_aragonite_coral",
       "dataset": "resire_aragonite_coral_v1"
     },
@@ -1093,6 +2399,8 @@
       "has_ground_truth": false,
       "citation": "Pham et al., Sci Rep 13, 5624 (2023); Zenodo 10.5281/zenodo.7819857",
       "source": "RESIRE Zenodo 10.5281/zenodo.7819857",
+      "condition_label": null,
+      "ground_truth_shape": null,
       "sample_family": "resire_ta_thinfilm",
       "dataset": "resire_ta_thinfilm_v1"
     },
@@ -1109,8 +2417,28 @@
       "has_ground_truth": false,
       "citation": "Yang et al., Nature 542, 75–79 (2017)",
       "source": "UCLA Miao lab FePt AET (Yang et al. Nature 2017)",
+      "condition_label": null,
+      "ground_truth_shape": null,
       "sample_family": "ucla_fept",
       "dataset": "ucla_fept_v1"
+    },
+    {
+      "id": "Zeolite 360° ET (Kreuz)",
+      "dataset_id": "zeolite_kreuz_v1",
+      "path": "data/datasets/experimental/public/zeolite_kreuz_v1",
+      "type": "experimental",
+      "tilt_min": 0.0,
+      "tilt_max": 358.0110497237569,
+      "missing_wedge_deg": -178.0110497237569,
+      "angular_step_deg": 1.988950276243088,
+      "num_projections": 181,
+      "has_ground_truth": false,
+      "citation": "Kreuz et al.; Zenodo 10.5281/zenodo.10640758",
+      "source": "Zenodo 10.5281/zenodo.10640758",
+      "condition_label": null,
+      "ground_truth_shape": null,
+      "sample_family": "zeolite_360_et_kreuz",
+      "dataset": "zeolite_kreuz_v1"
     },
     {
       "id": "aligned_model_sm40_v1",
@@ -1125,6 +2453,8 @@
       "has_ground_truth": true,
       "citation": null,
       "source": null,
+      "condition_label": null,
+      "ground_truth_shape": null,
       "sample_family": "aligned_model",
       "dataset": "SM_40"
     },
@@ -1141,6 +2471,8 @@
       "has_ground_truth": true,
       "citation": null,
       "source": null,
+      "condition_label": null,
+      "ground_truth_shape": null,
       "sample_family": "aligned_model",
       "dataset": "SM_40"
     },
@@ -1157,6 +2489,12 @@
       "has_ground_truth": true,
       "citation": null,
       "source": null,
+      "condition_label": null,
+      "ground_truth_shape": [
+        512,
+        512,
+        512
+      ],
       "sample_family": "aligned_model",
       "dataset": "SM_50"
     },
@@ -1173,6 +2511,12 @@
       "has_ground_truth": true,
       "citation": null,
       "source": null,
+      "condition_label": null,
+      "ground_truth_shape": [
+        512,
+        512,
+        512
+      ],
       "sample_family": "aligned_model",
       "dataset": "SM_60"
     },
@@ -1189,6 +2533,12 @@
       "has_ground_truth": true,
       "citation": null,
       "source": null,
+      "condition_label": null,
+      "ground_truth_shape": [
+        512,
+        512,
+        512
+      ],
       "sample_family": "aligned_model",
       "dataset": "SM_70"
     },
@@ -1205,6 +2555,12 @@
       "has_ground_truth": true,
       "citation": null,
       "source": null,
+      "condition_label": null,
+      "ground_truth_shape": [
+        512,
+        512,
+        512
+      ],
       "sample_family": "aligned_model",
       "dataset": "SM_70"
     },
@@ -1221,6 +2577,8 @@
       "has_ground_truth": true,
       "citation": null,
       "source": null,
+      "condition_label": null,
+      "ground_truth_shape": null,
       "sample_family": "aligned_model",
       "dataset": "SM_70"
     },
@@ -1237,6 +2595,12 @@
       "has_ground_truth": true,
       "citation": null,
       "source": null,
+      "condition_label": null,
+      "ground_truth_shape": [
+        512,
+        512,
+        512
+      ],
       "sample_family": "aligned_model",
       "dataset": "SM_80"
     },
@@ -1253,8 +2617,934 @@
       "has_ground_truth": true,
       "citation": "Pham et al., Sci Rep 13, 5624 (2023); Zenodo 10.5281/zenodo.7819857",
       "source": "RESIRE Zenodo 10.5281/zenodo.7819857",
+      "condition_label": null,
+      "ground_truth_shape": null,
       "sample_family": "resire_vesicle",
       "dataset": "resire_vesicle_v1"
+    },
+    {
+      "id": "TomoPhantom core-shell ±40°",
+      "dataset_id": "tomophantom_coreshell_pm40_v1",
+      "path": "data/datasets/simulated/tomophantom_coreshell_pm40_v1",
+      "type": "simulated",
+      "tilt_min": -40.0,
+      "tilt_max": 40.0,
+      "missing_wedge_deg": 100.0,
+      "angular_step_deg": 1.0,
+      "num_projections": 81,
+      "has_ground_truth": true,
+      "citation": "Kazantsev et al., SoftwareX 8, 1–8 (2018), doi:10.1016/j.softx.2018.05.003",
+      "source": "TomoPhantom (Kazantsev et al., SoftwareX 2018), local generation",
+      "condition_label": "±40°",
+      "ground_truth_shape": [
+        256,
+        256,
+        256
+      ],
+      "sample_family": "tomophantom_coreshell",
+      "dataset": "tomophantom_coreshell_pm40_v1"
+    },
+    {
+      "id": "TomoPhantom core-shell ±50°",
+      "dataset_id": "tomophantom_coreshell_pm50_v1",
+      "path": "data/datasets/simulated/tomophantom_coreshell_pm50_v1",
+      "type": "simulated",
+      "tilt_min": -50.0,
+      "tilt_max": 50.0,
+      "missing_wedge_deg": 80.0,
+      "angular_step_deg": 1.0,
+      "num_projections": 101,
+      "has_ground_truth": true,
+      "citation": "Kazantsev et al., SoftwareX 8, 1–8 (2018), doi:10.1016/j.softx.2018.05.003",
+      "source": "TomoPhantom (Kazantsev et al., SoftwareX 2018), local generation",
+      "condition_label": "±50°",
+      "ground_truth_shape": [
+        256,
+        256,
+        256
+      ],
+      "sample_family": "tomophantom_coreshell",
+      "dataset": "tomophantom_coreshell_pm50_v1"
+    },
+    {
+      "id": "TomoPhantom core-shell ±60°",
+      "dataset_id": "tomophantom_coreshell_pm60_v1",
+      "path": "data/datasets/simulated/tomophantom_coreshell_pm60_v1",
+      "type": "simulated",
+      "tilt_min": -60.0,
+      "tilt_max": 60.0,
+      "missing_wedge_deg": 60.0,
+      "angular_step_deg": 1.0,
+      "num_projections": 121,
+      "has_ground_truth": true,
+      "citation": "Kazantsev et al., SoftwareX 8, 1–8 (2018), doi:10.1016/j.softx.2018.05.003",
+      "source": "TomoPhantom (Kazantsev et al., SoftwareX 2018), local generation",
+      "condition_label": "±60°",
+      "ground_truth_shape": [
+        256,
+        256,
+        256
+      ],
+      "sample_family": "tomophantom_coreshell",
+      "dataset": "tomophantom_coreshell_pm60_v1"
+    },
+    {
+      "id": "TomoPhantom core-shell ±70° · 2°",
+      "dataset_id": "tomophantom_coreshell_pm70_step2_v1",
+      "path": "data/datasets/simulated/tomophantom_coreshell_pm70_step2_v1",
+      "type": "simulated",
+      "tilt_min": -70.0,
+      "tilt_max": 70.0,
+      "missing_wedge_deg": 40.0,
+      "angular_step_deg": 2.0,
+      "num_projections": 71,
+      "has_ground_truth": true,
+      "citation": "Kazantsev et al., SoftwareX 8, 1–8 (2018), doi:10.1016/j.softx.2018.05.003",
+      "source": "TomoPhantom (Kazantsev et al., SoftwareX 2018), local generation",
+      "condition_label": "±70° · 2°",
+      "ground_truth_shape": [
+        256,
+        256,
+        256
+      ],
+      "sample_family": "tomophantom_coreshell",
+      "dataset": "tomophantom_coreshell_pm70_step2_v1"
+    },
+    {
+      "id": "TomoPhantom core-shell ±70° · 4°",
+      "dataset_id": "tomophantom_coreshell_pm70_step4_v1",
+      "path": "data/datasets/simulated/tomophantom_coreshell_pm70_step4_v1",
+      "type": "simulated",
+      "tilt_min": -70.0,
+      "tilt_max": 70.0,
+      "missing_wedge_deg": 40.0,
+      "angular_step_deg": 4.0,
+      "num_projections": 36,
+      "has_ground_truth": true,
+      "citation": "Kazantsev et al., SoftwareX 8, 1–8 (2018), doi:10.1016/j.softx.2018.05.003",
+      "source": "TomoPhantom (Kazantsev et al., SoftwareX 2018), local generation",
+      "condition_label": "±70° · 4°",
+      "ground_truth_shape": [
+        256,
+        256,
+        256
+      ],
+      "sample_family": "tomophantom_coreshell",
+      "dataset": "tomophantom_coreshell_pm70_step4_v1"
+    },
+    {
+      "id": "TomoPhantom core-shell ±70°",
+      "dataset_id": "tomophantom_coreshell_pm70_v1",
+      "path": "data/datasets/simulated/tomophantom_coreshell_pm70_v1",
+      "type": "simulated",
+      "tilt_min": -70.0,
+      "tilt_max": 70.0,
+      "missing_wedge_deg": 40.0,
+      "angular_step_deg": 1.0,
+      "num_projections": 141,
+      "has_ground_truth": true,
+      "citation": "Kazantsev et al., SoftwareX 8, 1–8 (2018), doi:10.1016/j.softx.2018.05.003",
+      "source": "TomoPhantom (Kazantsev et al., SoftwareX 2018), local generation",
+      "condition_label": "±70°",
+      "ground_truth_shape": [
+        256,
+        256,
+        256
+      ],
+      "sample_family": "tomophantom_coreshell",
+      "dataset": "tomophantom_coreshell_pm70_v1"
+    },
+    {
+      "id": "TomoPhantom core-shell ±80°",
+      "dataset_id": "tomophantom_coreshell_pm80_v1",
+      "path": "data/datasets/simulated/tomophantom_coreshell_pm80_v1",
+      "type": "simulated",
+      "tilt_min": -80.0,
+      "tilt_max": 80.0,
+      "missing_wedge_deg": 20.0,
+      "angular_step_deg": 1.0,
+      "num_projections": 161,
+      "has_ground_truth": true,
+      "citation": "Kazantsev et al., SoftwareX 8, 1–8 (2018), doi:10.1016/j.softx.2018.05.003",
+      "source": "TomoPhantom (Kazantsev et al., SoftwareX 2018), local generation",
+      "condition_label": "±80°",
+      "ground_truth_shape": [
+        256,
+        256,
+        256
+      ],
+      "sample_family": "tomophantom_coreshell",
+      "dataset": "tomophantom_coreshell_pm80_v1"
+    },
+    {
+      "id": "TomoPhantom ellipsoid foam ±40°",
+      "dataset_id": "tomophantom_foam_ellipsoid_pm40_v1",
+      "path": "data/datasets/simulated/tomophantom_foam_ellipsoid_pm40_v1",
+      "type": "simulated",
+      "tilt_min": -40.0,
+      "tilt_max": 40.0,
+      "missing_wedge_deg": 100.0,
+      "angular_step_deg": 1.0,
+      "num_projections": 81,
+      "has_ground_truth": true,
+      "citation": "Kazantsev et al., SoftwareX 8, 1–8 (2018), doi:10.1016/j.softx.2018.05.003",
+      "source": "TomoPhantom (Kazantsev et al., SoftwareX 2018), local generation",
+      "condition_label": "±40°",
+      "ground_truth_shape": [
+        256,
+        256,
+        256
+      ],
+      "sample_family": "tomophantom_foam_ellipsoid",
+      "dataset": "tomophantom_foam_ellipsoid_pm40_v1"
+    },
+    {
+      "id": "TomoPhantom ellipsoid foam ±50°",
+      "dataset_id": "tomophantom_foam_ellipsoid_pm50_v1",
+      "path": "data/datasets/simulated/tomophantom_foam_ellipsoid_pm50_v1",
+      "type": "simulated",
+      "tilt_min": -50.0,
+      "tilt_max": 50.0,
+      "missing_wedge_deg": 80.0,
+      "angular_step_deg": 1.0,
+      "num_projections": 101,
+      "has_ground_truth": true,
+      "citation": "Kazantsev et al., SoftwareX 8, 1–8 (2018), doi:10.1016/j.softx.2018.05.003",
+      "source": "TomoPhantom (Kazantsev et al., SoftwareX 2018), local generation",
+      "condition_label": "±50°",
+      "ground_truth_shape": [
+        256,
+        256,
+        256
+      ],
+      "sample_family": "tomophantom_foam_ellipsoid",
+      "dataset": "tomophantom_foam_ellipsoid_pm50_v1"
+    },
+    {
+      "id": "TomoPhantom ellipsoid foam ±60°",
+      "dataset_id": "tomophantom_foam_ellipsoid_pm60_v1",
+      "path": "data/datasets/simulated/tomophantom_foam_ellipsoid_pm60_v1",
+      "type": "simulated",
+      "tilt_min": -60.0,
+      "tilt_max": 60.0,
+      "missing_wedge_deg": 60.0,
+      "angular_step_deg": 1.0,
+      "num_projections": 121,
+      "has_ground_truth": true,
+      "citation": "Kazantsev et al., SoftwareX 8, 1–8 (2018), doi:10.1016/j.softx.2018.05.003",
+      "source": "TomoPhantom (Kazantsev et al., SoftwareX 2018), local generation",
+      "condition_label": "±60°",
+      "ground_truth_shape": [
+        256,
+        256,
+        256
+      ],
+      "sample_family": "tomophantom_foam_ellipsoid",
+      "dataset": "tomophantom_foam_ellipsoid_pm60_v1"
+    },
+    {
+      "id": "TomoPhantom ellipsoid foam ±70° · 2°",
+      "dataset_id": "tomophantom_foam_ellipsoid_pm70_step2_v1",
+      "path": "data/datasets/simulated/tomophantom_foam_ellipsoid_pm70_step2_v1",
+      "type": "simulated",
+      "tilt_min": -70.0,
+      "tilt_max": 70.0,
+      "missing_wedge_deg": 40.0,
+      "angular_step_deg": 2.0,
+      "num_projections": 71,
+      "has_ground_truth": true,
+      "citation": "Kazantsev et al., SoftwareX 8, 1–8 (2018), doi:10.1016/j.softx.2018.05.003",
+      "source": "TomoPhantom (Kazantsev et al., SoftwareX 2018), local generation",
+      "condition_label": "±70° · 2°",
+      "ground_truth_shape": [
+        256,
+        256,
+        256
+      ],
+      "sample_family": "tomophantom_foam_ellipsoid",
+      "dataset": "tomophantom_foam_ellipsoid_pm70_step2_v1"
+    },
+    {
+      "id": "TomoPhantom ellipsoid foam ±70° · 4°",
+      "dataset_id": "tomophantom_foam_ellipsoid_pm70_step4_v1",
+      "path": "data/datasets/simulated/tomophantom_foam_ellipsoid_pm70_step4_v1",
+      "type": "simulated",
+      "tilt_min": -70.0,
+      "tilt_max": 70.0,
+      "missing_wedge_deg": 40.0,
+      "angular_step_deg": 4.0,
+      "num_projections": 36,
+      "has_ground_truth": true,
+      "citation": "Kazantsev et al., SoftwareX 8, 1–8 (2018), doi:10.1016/j.softx.2018.05.003",
+      "source": "TomoPhantom (Kazantsev et al., SoftwareX 2018), local generation",
+      "condition_label": "±70° · 4°",
+      "ground_truth_shape": [
+        256,
+        256,
+        256
+      ],
+      "sample_family": "tomophantom_foam_ellipsoid",
+      "dataset": "tomophantom_foam_ellipsoid_pm70_step4_v1"
+    },
+    {
+      "id": "TomoPhantom ellipsoid foam ±70°",
+      "dataset_id": "tomophantom_foam_ellipsoid_pm70_v1",
+      "path": "data/datasets/simulated/tomophantom_foam_ellipsoid_pm70_v1",
+      "type": "simulated",
+      "tilt_min": -70.0,
+      "tilt_max": 70.0,
+      "missing_wedge_deg": 40.0,
+      "angular_step_deg": 1.0,
+      "num_projections": 141,
+      "has_ground_truth": true,
+      "citation": "Kazantsev et al., SoftwareX 8, 1–8 (2018), doi:10.1016/j.softx.2018.05.003",
+      "source": "TomoPhantom (Kazantsev et al., SoftwareX 2018), local generation",
+      "condition_label": "±70°",
+      "ground_truth_shape": [
+        256,
+        256,
+        256
+      ],
+      "sample_family": "tomophantom_foam_ellipsoid",
+      "dataset": "tomophantom_foam_ellipsoid_pm70_v1"
+    },
+    {
+      "id": "TomoPhantom ellipsoid foam ±80°",
+      "dataset_id": "tomophantom_foam_ellipsoid_pm80_v1",
+      "path": "data/datasets/simulated/tomophantom_foam_ellipsoid_pm80_v1",
+      "type": "simulated",
+      "tilt_min": -80.0,
+      "tilt_max": 80.0,
+      "missing_wedge_deg": 20.0,
+      "angular_step_deg": 1.0,
+      "num_projections": 161,
+      "has_ground_truth": true,
+      "citation": "Kazantsev et al., SoftwareX 8, 1–8 (2018), doi:10.1016/j.softx.2018.05.003",
+      "source": "TomoPhantom (Kazantsev et al., SoftwareX 2018), local generation",
+      "condition_label": "±80°",
+      "ground_truth_shape": [
+        256,
+        256,
+        256
+      ],
+      "sample_family": "tomophantom_foam_ellipsoid",
+      "dataset": "tomophantom_foam_ellipsoid_pm80_v1"
+    },
+    {
+      "id": "TomoPhantom gaussian foam ±40°",
+      "dataset_id": "tomophantom_foam_gaussian_pm40_v1",
+      "path": "data/datasets/simulated/tomophantom_foam_gaussian_pm40_v1",
+      "type": "simulated",
+      "tilt_min": -40.0,
+      "tilt_max": 40.0,
+      "missing_wedge_deg": 100.0,
+      "angular_step_deg": 1.0,
+      "num_projections": 81,
+      "has_ground_truth": true,
+      "citation": "Kazantsev et al., SoftwareX 8, 1–8 (2018), doi:10.1016/j.softx.2018.05.003",
+      "source": "TomoPhantom (Kazantsev et al., SoftwareX 2018), local generation",
+      "condition_label": "±40°",
+      "ground_truth_shape": [
+        256,
+        256,
+        256
+      ],
+      "sample_family": "tomophantom_foam_gaussian",
+      "dataset": "tomophantom_foam_gaussian_pm40_v1"
+    },
+    {
+      "id": "TomoPhantom gaussian foam ±50°",
+      "dataset_id": "tomophantom_foam_gaussian_pm50_v1",
+      "path": "data/datasets/simulated/tomophantom_foam_gaussian_pm50_v1",
+      "type": "simulated",
+      "tilt_min": -50.0,
+      "tilt_max": 50.0,
+      "missing_wedge_deg": 80.0,
+      "angular_step_deg": 1.0,
+      "num_projections": 101,
+      "has_ground_truth": true,
+      "citation": "Kazantsev et al., SoftwareX 8, 1–8 (2018), doi:10.1016/j.softx.2018.05.003",
+      "source": "TomoPhantom (Kazantsev et al., SoftwareX 2018), local generation",
+      "condition_label": "±50°",
+      "ground_truth_shape": [
+        256,
+        256,
+        256
+      ],
+      "sample_family": "tomophantom_foam_gaussian",
+      "dataset": "tomophantom_foam_gaussian_pm50_v1"
+    },
+    {
+      "id": "TomoPhantom gaussian foam ±60°",
+      "dataset_id": "tomophantom_foam_gaussian_pm60_v1",
+      "path": "data/datasets/simulated/tomophantom_foam_gaussian_pm60_v1",
+      "type": "simulated",
+      "tilt_min": -60.0,
+      "tilt_max": 60.0,
+      "missing_wedge_deg": 60.0,
+      "angular_step_deg": 1.0,
+      "num_projections": 121,
+      "has_ground_truth": true,
+      "citation": "Kazantsev et al., SoftwareX 8, 1–8 (2018), doi:10.1016/j.softx.2018.05.003",
+      "source": "TomoPhantom (Kazantsev et al., SoftwareX 2018), local generation",
+      "condition_label": "±60°",
+      "ground_truth_shape": [
+        256,
+        256,
+        256
+      ],
+      "sample_family": "tomophantom_foam_gaussian",
+      "dataset": "tomophantom_foam_gaussian_pm60_v1"
+    },
+    {
+      "id": "TomoPhantom gaussian foam ±70° · 2°",
+      "dataset_id": "tomophantom_foam_gaussian_pm70_step2_v1",
+      "path": "data/datasets/simulated/tomophantom_foam_gaussian_pm70_step2_v1",
+      "type": "simulated",
+      "tilt_min": -70.0,
+      "tilt_max": 70.0,
+      "missing_wedge_deg": 40.0,
+      "angular_step_deg": 2.0,
+      "num_projections": 71,
+      "has_ground_truth": true,
+      "citation": "Kazantsev et al., SoftwareX 8, 1–8 (2018), doi:10.1016/j.softx.2018.05.003",
+      "source": "TomoPhantom (Kazantsev et al., SoftwareX 2018), local generation",
+      "condition_label": "±70° · 2°",
+      "ground_truth_shape": [
+        256,
+        256,
+        256
+      ],
+      "sample_family": "tomophantom_foam_gaussian",
+      "dataset": "tomophantom_foam_gaussian_pm70_step2_v1"
+    },
+    {
+      "id": "TomoPhantom gaussian foam ±70° · 4°",
+      "dataset_id": "tomophantom_foam_gaussian_pm70_step4_v1",
+      "path": "data/datasets/simulated/tomophantom_foam_gaussian_pm70_step4_v1",
+      "type": "simulated",
+      "tilt_min": -70.0,
+      "tilt_max": 70.0,
+      "missing_wedge_deg": 40.0,
+      "angular_step_deg": 4.0,
+      "num_projections": 36,
+      "has_ground_truth": true,
+      "citation": "Kazantsev et al., SoftwareX 8, 1–8 (2018), doi:10.1016/j.softx.2018.05.003",
+      "source": "TomoPhantom (Kazantsev et al., SoftwareX 2018), local generation",
+      "condition_label": "±70° · 4°",
+      "ground_truth_shape": [
+        256,
+        256,
+        256
+      ],
+      "sample_family": "tomophantom_foam_gaussian",
+      "dataset": "tomophantom_foam_gaussian_pm70_step4_v1"
+    },
+    {
+      "id": "TomoPhantom gaussian foam ±70°",
+      "dataset_id": "tomophantom_foam_gaussian_pm70_v1",
+      "path": "data/datasets/simulated/tomophantom_foam_gaussian_pm70_v1",
+      "type": "simulated",
+      "tilt_min": -70.0,
+      "tilt_max": 70.0,
+      "missing_wedge_deg": 40.0,
+      "angular_step_deg": 1.0,
+      "num_projections": 141,
+      "has_ground_truth": true,
+      "citation": "Kazantsev et al., SoftwareX 8, 1–8 (2018), doi:10.1016/j.softx.2018.05.003",
+      "source": "TomoPhantom (Kazantsev et al., SoftwareX 2018), local generation",
+      "condition_label": "±70°",
+      "ground_truth_shape": [
+        256,
+        256,
+        256
+      ],
+      "sample_family": "tomophantom_foam_gaussian",
+      "dataset": "tomophantom_foam_gaussian_pm70_v1"
+    },
+    {
+      "id": "TomoPhantom gaussian foam ±80°",
+      "dataset_id": "tomophantom_foam_gaussian_pm80_v1",
+      "path": "data/datasets/simulated/tomophantom_foam_gaussian_pm80_v1",
+      "type": "simulated",
+      "tilt_min": -80.0,
+      "tilt_max": 80.0,
+      "missing_wedge_deg": 20.0,
+      "angular_step_deg": 1.0,
+      "num_projections": 161,
+      "has_ground_truth": true,
+      "citation": "Kazantsev et al., SoftwareX 8, 1–8 (2018), doi:10.1016/j.softx.2018.05.003",
+      "source": "TomoPhantom (Kazantsev et al., SoftwareX 2018), local generation",
+      "condition_label": "±80°",
+      "ground_truth_shape": [
+        256,
+        256,
+        256
+      ],
+      "sample_family": "tomophantom_foam_gaussian",
+      "dataset": "tomophantom_foam_gaussian_pm80_v1"
+    },
+    {
+      "id": "TomoPhantom paraboloid foam ±40°",
+      "dataset_id": "tomophantom_foam_paraboloid_pm40_v1",
+      "path": "data/datasets/simulated/tomophantom_foam_paraboloid_pm40_v1",
+      "type": "simulated",
+      "tilt_min": -40.0,
+      "tilt_max": 40.0,
+      "missing_wedge_deg": 100.0,
+      "angular_step_deg": 1.0,
+      "num_projections": 81,
+      "has_ground_truth": true,
+      "citation": "Kazantsev et al., SoftwareX 8, 1–8 (2018), doi:10.1016/j.softx.2018.05.003",
+      "source": "TomoPhantom (Kazantsev et al., SoftwareX 2018), local generation",
+      "condition_label": "±40°",
+      "ground_truth_shape": [
+        256,
+        256,
+        256
+      ],
+      "sample_family": "tomophantom_foam_paraboloid",
+      "dataset": "tomophantom_foam_paraboloid_pm40_v1"
+    },
+    {
+      "id": "TomoPhantom paraboloid foam ±50°",
+      "dataset_id": "tomophantom_foam_paraboloid_pm50_v1",
+      "path": "data/datasets/simulated/tomophantom_foam_paraboloid_pm50_v1",
+      "type": "simulated",
+      "tilt_min": -50.0,
+      "tilt_max": 50.0,
+      "missing_wedge_deg": 80.0,
+      "angular_step_deg": 1.0,
+      "num_projections": 101,
+      "has_ground_truth": true,
+      "citation": "Kazantsev et al., SoftwareX 8, 1–8 (2018), doi:10.1016/j.softx.2018.05.003",
+      "source": "TomoPhantom (Kazantsev et al., SoftwareX 2018), local generation",
+      "condition_label": "±50°",
+      "ground_truth_shape": [
+        256,
+        256,
+        256
+      ],
+      "sample_family": "tomophantom_foam_paraboloid",
+      "dataset": "tomophantom_foam_paraboloid_pm50_v1"
+    },
+    {
+      "id": "TomoPhantom paraboloid foam ±60°",
+      "dataset_id": "tomophantom_foam_paraboloid_pm60_v1",
+      "path": "data/datasets/simulated/tomophantom_foam_paraboloid_pm60_v1",
+      "type": "simulated",
+      "tilt_min": -60.0,
+      "tilt_max": 60.0,
+      "missing_wedge_deg": 60.0,
+      "angular_step_deg": 1.0,
+      "num_projections": 121,
+      "has_ground_truth": true,
+      "citation": "Kazantsev et al., SoftwareX 8, 1–8 (2018), doi:10.1016/j.softx.2018.05.003",
+      "source": "TomoPhantom (Kazantsev et al., SoftwareX 2018), local generation",
+      "condition_label": "±60°",
+      "ground_truth_shape": [
+        256,
+        256,
+        256
+      ],
+      "sample_family": "tomophantom_foam_paraboloid",
+      "dataset": "tomophantom_foam_paraboloid_pm60_v1"
+    },
+    {
+      "id": "TomoPhantom paraboloid foam ±70° · 2°",
+      "dataset_id": "tomophantom_foam_paraboloid_pm70_step2_v1",
+      "path": "data/datasets/simulated/tomophantom_foam_paraboloid_pm70_step2_v1",
+      "type": "simulated",
+      "tilt_min": -70.0,
+      "tilt_max": 70.0,
+      "missing_wedge_deg": 40.0,
+      "angular_step_deg": 2.0,
+      "num_projections": 71,
+      "has_ground_truth": true,
+      "citation": "Kazantsev et al., SoftwareX 8, 1–8 (2018), doi:10.1016/j.softx.2018.05.003",
+      "source": "TomoPhantom (Kazantsev et al., SoftwareX 2018), local generation",
+      "condition_label": "±70° · 2°",
+      "ground_truth_shape": [
+        256,
+        256,
+        256
+      ],
+      "sample_family": "tomophantom_foam_paraboloid",
+      "dataset": "tomophantom_foam_paraboloid_pm70_step2_v1"
+    },
+    {
+      "id": "TomoPhantom paraboloid foam ±70° · 4°",
+      "dataset_id": "tomophantom_foam_paraboloid_pm70_step4_v1",
+      "path": "data/datasets/simulated/tomophantom_foam_paraboloid_pm70_step4_v1",
+      "type": "simulated",
+      "tilt_min": -70.0,
+      "tilt_max": 70.0,
+      "missing_wedge_deg": 40.0,
+      "angular_step_deg": 4.0,
+      "num_projections": 36,
+      "has_ground_truth": true,
+      "citation": "Kazantsev et al., SoftwareX 8, 1–8 (2018), doi:10.1016/j.softx.2018.05.003",
+      "source": "TomoPhantom (Kazantsev et al., SoftwareX 2018), local generation",
+      "condition_label": "±70° · 4°",
+      "ground_truth_shape": [
+        256,
+        256,
+        256
+      ],
+      "sample_family": "tomophantom_foam_paraboloid",
+      "dataset": "tomophantom_foam_paraboloid_pm70_step4_v1"
+    },
+    {
+      "id": "TomoPhantom paraboloid foam ±70°",
+      "dataset_id": "tomophantom_foam_paraboloid_pm70_v1",
+      "path": "data/datasets/simulated/tomophantom_foam_paraboloid_pm70_v1",
+      "type": "simulated",
+      "tilt_min": -70.0,
+      "tilt_max": 70.0,
+      "missing_wedge_deg": 40.0,
+      "angular_step_deg": 1.0,
+      "num_projections": 141,
+      "has_ground_truth": true,
+      "citation": "Kazantsev et al., SoftwareX 8, 1–8 (2018), doi:10.1016/j.softx.2018.05.003",
+      "source": "TomoPhantom (Kazantsev et al., SoftwareX 2018), local generation",
+      "condition_label": "±70°",
+      "ground_truth_shape": [
+        256,
+        256,
+        256
+      ],
+      "sample_family": "tomophantom_foam_paraboloid",
+      "dataset": "tomophantom_foam_paraboloid_pm70_v1"
+    },
+    {
+      "id": "TomoPhantom paraboloid foam ±80°",
+      "dataset_id": "tomophantom_foam_paraboloid_pm80_v1",
+      "path": "data/datasets/simulated/tomophantom_foam_paraboloid_pm80_v1",
+      "type": "simulated",
+      "tilt_min": -80.0,
+      "tilt_max": 80.0,
+      "missing_wedge_deg": 20.0,
+      "angular_step_deg": 1.0,
+      "num_projections": 161,
+      "has_ground_truth": true,
+      "citation": "Kazantsev et al., SoftwareX 8, 1–8 (2018), doi:10.1016/j.softx.2018.05.003",
+      "source": "TomoPhantom (Kazantsev et al., SoftwareX 2018), local generation",
+      "condition_label": "±80°",
+      "ground_truth_shape": [
+        256,
+        256,
+        256
+      ],
+      "sample_family": "tomophantom_foam_paraboloid",
+      "dataset": "tomophantom_foam_paraboloid_pm80_v1"
+    },
+    {
+      "id": "TomoPhantom rod ±40°",
+      "dataset_id": "tomophantom_rod_pm40_v1",
+      "path": "data/datasets/simulated/tomophantom_rod_pm40_v1",
+      "type": "simulated",
+      "tilt_min": -40.0,
+      "tilt_max": 40.0,
+      "missing_wedge_deg": 100.0,
+      "angular_step_deg": 1.0,
+      "num_projections": 81,
+      "has_ground_truth": true,
+      "citation": "Kazantsev et al., SoftwareX 8, 1–8 (2018), doi:10.1016/j.softx.2018.05.003",
+      "source": "TomoPhantom (Kazantsev et al., SoftwareX 2018), local generation",
+      "condition_label": "±40°",
+      "ground_truth_shape": [
+        256,
+        256,
+        256
+      ],
+      "sample_family": "tomophantom_rod",
+      "dataset": "tomophantom_rod_pm40_v1"
+    },
+    {
+      "id": "TomoPhantom rod ±50°",
+      "dataset_id": "tomophantom_rod_pm50_v1",
+      "path": "data/datasets/simulated/tomophantom_rod_pm50_v1",
+      "type": "simulated",
+      "tilt_min": -50.0,
+      "tilt_max": 50.0,
+      "missing_wedge_deg": 80.0,
+      "angular_step_deg": 1.0,
+      "num_projections": 101,
+      "has_ground_truth": true,
+      "citation": "Kazantsev et al., SoftwareX 8, 1–8 (2018), doi:10.1016/j.softx.2018.05.003",
+      "source": "TomoPhantom (Kazantsev et al., SoftwareX 2018), local generation",
+      "condition_label": "±50°",
+      "ground_truth_shape": [
+        256,
+        256,
+        256
+      ],
+      "sample_family": "tomophantom_rod",
+      "dataset": "tomophantom_rod_pm50_v1"
+    },
+    {
+      "id": "TomoPhantom rod ±60°",
+      "dataset_id": "tomophantom_rod_pm60_v1",
+      "path": "data/datasets/simulated/tomophantom_rod_pm60_v1",
+      "type": "simulated",
+      "tilt_min": -60.0,
+      "tilt_max": 60.0,
+      "missing_wedge_deg": 60.0,
+      "angular_step_deg": 1.0,
+      "num_projections": 121,
+      "has_ground_truth": true,
+      "citation": "Kazantsev et al., SoftwareX 8, 1–8 (2018), doi:10.1016/j.softx.2018.05.003",
+      "source": "TomoPhantom (Kazantsev et al., SoftwareX 2018), local generation",
+      "condition_label": "±60°",
+      "ground_truth_shape": [
+        256,
+        256,
+        256
+      ],
+      "sample_family": "tomophantom_rod",
+      "dataset": "tomophantom_rod_pm60_v1"
+    },
+    {
+      "id": "TomoPhantom rod ±70° · 2°",
+      "dataset_id": "tomophantom_rod_pm70_step2_v1",
+      "path": "data/datasets/simulated/tomophantom_rod_pm70_step2_v1",
+      "type": "simulated",
+      "tilt_min": -70.0,
+      "tilt_max": 70.0,
+      "missing_wedge_deg": 40.0,
+      "angular_step_deg": 2.0,
+      "num_projections": 71,
+      "has_ground_truth": true,
+      "citation": "Kazantsev et al., SoftwareX 8, 1–8 (2018), doi:10.1016/j.softx.2018.05.003",
+      "source": "TomoPhantom (Kazantsev et al., SoftwareX 2018), local generation",
+      "condition_label": "±70° · 2°",
+      "ground_truth_shape": [
+        256,
+        256,
+        256
+      ],
+      "sample_family": "tomophantom_rod",
+      "dataset": "tomophantom_rod_pm70_step2_v1"
+    },
+    {
+      "id": "TomoPhantom rod ±70° · 4°",
+      "dataset_id": "tomophantom_rod_pm70_step4_v1",
+      "path": "data/datasets/simulated/tomophantom_rod_pm70_step4_v1",
+      "type": "simulated",
+      "tilt_min": -70.0,
+      "tilt_max": 70.0,
+      "missing_wedge_deg": 40.0,
+      "angular_step_deg": 4.0,
+      "num_projections": 36,
+      "has_ground_truth": true,
+      "citation": "Kazantsev et al., SoftwareX 8, 1–8 (2018), doi:10.1016/j.softx.2018.05.003",
+      "source": "TomoPhantom (Kazantsev et al., SoftwareX 2018), local generation",
+      "condition_label": "±70° · 4°",
+      "ground_truth_shape": [
+        256,
+        256,
+        256
+      ],
+      "sample_family": "tomophantom_rod",
+      "dataset": "tomophantom_rod_pm70_step4_v1"
+    },
+    {
+      "id": "TomoPhantom rod ±70°",
+      "dataset_id": "tomophantom_rod_pm70_v1",
+      "path": "data/datasets/simulated/tomophantom_rod_pm70_v1",
+      "type": "simulated",
+      "tilt_min": -70.0,
+      "tilt_max": 70.0,
+      "missing_wedge_deg": 40.0,
+      "angular_step_deg": 1.0,
+      "num_projections": 141,
+      "has_ground_truth": true,
+      "citation": "Kazantsev et al., SoftwareX 8, 1–8 (2018), doi:10.1016/j.softx.2018.05.003",
+      "source": "TomoPhantom (Kazantsev et al., SoftwareX 2018), local generation",
+      "condition_label": "±70°",
+      "ground_truth_shape": [
+        256,
+        256,
+        256
+      ],
+      "sample_family": "tomophantom_rod",
+      "dataset": "tomophantom_rod_pm70_v1"
+    },
+    {
+      "id": "TomoPhantom rod ±80°",
+      "dataset_id": "tomophantom_rod_pm80_v1",
+      "path": "data/datasets/simulated/tomophantom_rod_pm80_v1",
+      "type": "simulated",
+      "tilt_min": -80.0,
+      "tilt_max": 80.0,
+      "missing_wedge_deg": 20.0,
+      "angular_step_deg": 1.0,
+      "num_projections": 161,
+      "has_ground_truth": true,
+      "citation": "Kazantsev et al., SoftwareX 8, 1–8 (2018), doi:10.1016/j.softx.2018.05.003",
+      "source": "TomoPhantom (Kazantsev et al., SoftwareX 2018), local generation",
+      "condition_label": "±80°",
+      "ground_truth_shape": [
+        256,
+        256,
+        256
+      ],
+      "sample_family": "tomophantom_rod",
+      "dataset": "tomophantom_rod_pm80_v1"
+    },
+    {
+      "id": "TomoPhantom sphere ±40°",
+      "dataset_id": "tomophantom_sphere_pm40_v1",
+      "path": "data/datasets/simulated/tomophantom_sphere_pm40_v1",
+      "type": "simulated",
+      "tilt_min": -40.0,
+      "tilt_max": 40.0,
+      "missing_wedge_deg": 100.0,
+      "angular_step_deg": 1.0,
+      "num_projections": 81,
+      "has_ground_truth": true,
+      "citation": "Kazantsev et al., SoftwareX 8, 1–8 (2018), doi:10.1016/j.softx.2018.05.003",
+      "source": "TomoPhantom (Kazantsev et al., SoftwareX 2018), local generation",
+      "condition_label": "±40°",
+      "ground_truth_shape": [
+        256,
+        256,
+        256
+      ],
+      "sample_family": "tomophantom_sphere",
+      "dataset": "tomophantom_sphere_pm40_v1"
+    },
+    {
+      "id": "TomoPhantom sphere ±50°",
+      "dataset_id": "tomophantom_sphere_pm50_v1",
+      "path": "data/datasets/simulated/tomophantom_sphere_pm50_v1",
+      "type": "simulated",
+      "tilt_min": -50.0,
+      "tilt_max": 50.0,
+      "missing_wedge_deg": 80.0,
+      "angular_step_deg": 1.0,
+      "num_projections": 101,
+      "has_ground_truth": true,
+      "citation": "Kazantsev et al., SoftwareX 8, 1–8 (2018), doi:10.1016/j.softx.2018.05.003",
+      "source": "TomoPhantom (Kazantsev et al., SoftwareX 2018), local generation",
+      "condition_label": "±50°",
+      "ground_truth_shape": [
+        256,
+        256,
+        256
+      ],
+      "sample_family": "tomophantom_sphere",
+      "dataset": "tomophantom_sphere_pm50_v1"
+    },
+    {
+      "id": "TomoPhantom sphere ±60°",
+      "dataset_id": "tomophantom_sphere_pm60_v1",
+      "path": "data/datasets/simulated/tomophantom_sphere_pm60_v1",
+      "type": "simulated",
+      "tilt_min": -60.0,
+      "tilt_max": 60.0,
+      "missing_wedge_deg": 60.0,
+      "angular_step_deg": 1.0,
+      "num_projections": 121,
+      "has_ground_truth": true,
+      "citation": "Kazantsev et al., SoftwareX 8, 1–8 (2018), doi:10.1016/j.softx.2018.05.003",
+      "source": "TomoPhantom (Kazantsev et al., SoftwareX 2018), local generation",
+      "condition_label": "±60°",
+      "ground_truth_shape": [
+        256,
+        256,
+        256
+      ],
+      "sample_family": "tomophantom_sphere",
+      "dataset": "tomophantom_sphere_pm60_v1"
+    },
+    {
+      "id": "TomoPhantom sphere ±70° · 2°",
+      "dataset_id": "tomophantom_sphere_pm70_step2_v1",
+      "path": "data/datasets/simulated/tomophantom_sphere_pm70_step2_v1",
+      "type": "simulated",
+      "tilt_min": -70.0,
+      "tilt_max": 70.0,
+      "missing_wedge_deg": 40.0,
+      "angular_step_deg": 2.0,
+      "num_projections": 71,
+      "has_ground_truth": true,
+      "citation": "Kazantsev et al., SoftwareX 8, 1–8 (2018), doi:10.1016/j.softx.2018.05.003",
+      "source": "TomoPhantom (Kazantsev et al., SoftwareX 2018), local generation",
+      "condition_label": "±70° · 2°",
+      "ground_truth_shape": [
+        256,
+        256,
+        256
+      ],
+      "sample_family": "tomophantom_sphere",
+      "dataset": "tomophantom_sphere_pm70_step2_v1"
+    },
+    {
+      "id": "TomoPhantom sphere ±70° · 4°",
+      "dataset_id": "tomophantom_sphere_pm70_step4_v1",
+      "path": "data/datasets/simulated/tomophantom_sphere_pm70_step4_v1",
+      "type": "simulated",
+      "tilt_min": -70.0,
+      "tilt_max": 70.0,
+      "missing_wedge_deg": 40.0,
+      "angular_step_deg": 4.0,
+      "num_projections": 36,
+      "has_ground_truth": true,
+      "citation": "Kazantsev et al., SoftwareX 8, 1–8 (2018), doi:10.1016/j.softx.2018.05.003",
+      "source": "TomoPhantom (Kazantsev et al., SoftwareX 2018), local generation",
+      "condition_label": "±70° · 4°",
+      "ground_truth_shape": [
+        256,
+        256,
+        256
+      ],
+      "sample_family": "tomophantom_sphere",
+      "dataset": "tomophantom_sphere_pm70_step4_v1"
+    },
+    {
+      "id": "TomoPhantom sphere ±70°",
+      "dataset_id": "tomophantom_sphere_pm70_v1",
+      "path": "data/datasets/simulated/tomophantom_sphere_pm70_v1",
+      "type": "simulated",
+      "tilt_min": -70.0,
+      "tilt_max": 70.0,
+      "missing_wedge_deg": 40.0,
+      "angular_step_deg": 1.0,
+      "num_projections": 141,
+      "has_ground_truth": true,
+      "citation": "Kazantsev et al., SoftwareX 8, 1–8 (2018), doi:10.1016/j.softx.2018.05.003",
+      "source": "TomoPhantom (Kazantsev et al., SoftwareX 2018), local generation",
+      "condition_label": "±70°",
+      "ground_truth_shape": [
+        256,
+        256,
+        256
+      ],
+      "sample_family": "tomophantom_sphere",
+      "dataset": "tomophantom_sphere_pm70_v1"
+    },
+    {
+      "id": "TomoPhantom sphere ±80°",
+      "dataset_id": "tomophantom_sphere_pm80_v1",
+      "path": "data/datasets/simulated/tomophantom_sphere_pm80_v1",
+      "type": "simulated",
+      "tilt_min": -80.0,
+      "tilt_max": 80.0,
+      "missing_wedge_deg": 20.0,
+      "angular_step_deg": 1.0,
+      "num_projections": 161,
+      "has_ground_truth": true,
+      "citation": "Kazantsev et al., SoftwareX 8, 1–8 (2018), doi:10.1016/j.softx.2018.05.003",
+      "source": "TomoPhantom (Kazantsev et al., SoftwareX 2018), local generation",
+      "condition_label": "±80°",
+      "ground_truth_shape": [
+        256,
+        256,
+        256
+      ],
+      "sample_family": "tomophantom_sphere",
+      "dataset": "tomophantom_sphere_pm80_v1"
     }
   ],
   "rows": [

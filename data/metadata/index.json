@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "last_updated": "2026-12-05T19:07:58.819249",
+  "last_updated": "2026-12-05T20:08:34.442208",
   "datasets": {
     "test_dataset_v1": {
       "path": "datasets/simulated/test_dataset_v1",
@@ -167,20 +167,65 @@
         "data_completeness": 0.0
       },
       "metadata_path": "datasets/experimental/public/phaset3m_co3o4_v1/metadata.yaml"
+    },
+    "metallic_glass_v1": {
+      "path": "datasets/experimental/public/metallic_glass_v1",
+      "type": "experimental",
+      "has_ground_truth": false,
+      "size_mb": 0.0,
+      "tags": [
+        "experimental"
+      ],
+      "quality_metrics": {
+        "snr": 0.0,
+        "missing_wedge_angle": 0,
+        "data_completeness": 0.0
+      },
+      "metadata_path": "datasets/experimental/public/metallic_glass_v1/metadata.yaml"
+    },
+    "mea1_v1": {
+      "path": "datasets/experimental/public/mea1_v1",
+      "type": "experimental",
+      "has_ground_truth": false,
+      "size_mb": 0.0,
+      "tags": [
+        "experimental"
+      ],
+      "quality_metrics": {
+        "snr": 0.0,
+        "missing_wedge_angle": 0,
+        "data_completeness": 0.0
+      },
+      "metadata_path": "datasets/experimental/public/mea1_v1/metadata.yaml"
+    },
+    "hea1_v1": {
+      "path": "datasets/experimental/public/hea1_v1",
+      "type": "experimental",
+      "has_ground_truth": false,
+      "size_mb": 0.0,
+      "tags": [
+        "experimental"
+      ],
+      "quality_metrics": {
+        "snr": 0.0,
+        "missing_wedge_angle": 0,
+        "data_completeness": 0.0
+      },
+      "metadata_path": "datasets/experimental/public/hea1_v1/metadata.yaml"
     }
   },
   "statistics": {
-    "total_datasets": 11,
+    "total_datasets": 14,
     "by_type": {
       "simulated": 2,
-      "experimental": 9
+      "experimental": 12
     },
     "by_ground_truth": {
       "with_gt": 2,
-      "without_gt": 9
+      "without_gt": 12
     },
     "by_missing_wedge": {
-      "small": 10,
+      "small": 13,
       "medium": 0,
       "large": 1
     }
