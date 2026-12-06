@@ -31,3 +31,10 @@ Thumbs.db
 # Local protocol datasets (do not version; regenerate with convert/prepare scripts)
 datasets/simulated/aligned_model_*/
 datasets/experimental/
+
+# TomoPhantom generated datasets are versioned. Each file is at most 64 MB.
+!datasets/simulated/tomophantom_*/
+!datasets/simulated/tomophantom_*/**
+!datasets/simulated/tomophantom_*/**/*.hspy
+!datasets/simulated/tomophantom_*/**/*.npy
+!datasets/simulated/tomophantom_*/**/*.npz
